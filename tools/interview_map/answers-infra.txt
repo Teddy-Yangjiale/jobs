@@ -1,0 +1,80 @@
+## Prefill、Decode 与 TTFT/TPOT｜prefill|decode|ttft|tpot|itl|首token|每token延迟|生成速度|吞吐.{0,8}延迟
+Prefill 一次处理 prompt，构建各层 KV 并产出首 token，长输入常为计算/注意力瓶颈；Decode 自回归逐步读取历史 KV，每步算量小而读权重与 KV 多，小 batch 常受带宽/启动限制。TTFT 含排队与预填，TPOT/ITL 看后续生成间隔。分别按输入长、输出长、并发和命中率分桶测 P50/P99，避免混合平均值误判。
+
+## KV Cache 的容量与复用｜\bkv.?cache\b|kv缓存|缓存k|缓存q|缓存 kv|cache显存|kvcache|复用cache|复用缓存|显存怎么算|pagedattention
+每层存每 token 的 K 和 V，容量近似 `2 × 层数 × KV头数 × 头维 × 已缓存token数 × 每元素字节 × batch`，分片后按每卡实际 KV 头和额外页开销计算。Q 只用于本步查询；历史 K/V 会在之后重复使用。固定负载分别比较无缓存和缓存下的正确性、TTFT/TPOT、显存、命中率与驱逐。例题 32 层×32 KV 头×128×8192×FP16 为 4 GiB/序列，batch 32 为 128 GiB，未计元数据等。
+
+## PagedAttention 与物理页表｜paged.?attention|分页 kv|页表|copy.on.write|逻辑块|逻辑页|block table|物理块|block.{0,6}size
+把序列 KV 分成固定 token 大小的页，序列的块表把逻辑块映射到可复用物理块。访问位置 p 时 `logical=p//B`、`offset=p%B`，查表后计算实际 layer/head/slot 地址；仅已分配页可读。共享前缀页用引用计数，写入共享的未满页先 COW；释放只回收引用为零的页。页太大浪费尾块，太小增加查表和访存管理开销。
+
+## Continuous Batching、Chunked Prefill 与调度｜continuous batch|continues batch|chunk.{0,6}prefill|动态批|batching|token budget|滚动批|组batch|混排|调度每轮|连续批
+连续批处理在每个生成步收纳新请求、移除已完成请求，提高活跃 slot 利用率。Chunked Prefill 把长 prompt 按 token 预算拆分，避免单长请求阻塞 Decode；太小会增加轮次数和部分请求 TTFT。控制 token budget、KV 容量、队列优先级与老请求饥饿，线上用 P99 TTFT、TPOT、吞吐和 goodput 联合调参。
+
+## 沙盒多轮调度与 PD 分离｜沙盒会话|全部任务|总完成时间|prefill.{0,6}decode.{0,8}分离|\bpd分离|请求.{0,5}完成|优先decode|混合部署|kv传输
+Prefill 和 Decode 可以在不同资源池独立扩缩，但必须算传 KV、队列以及流量不均衡。对沙盒多轮场景，指标是所有会话尽早结束，应优先让快完成的 Decode 释放下一轮沙盒执行机会，同时以轻量 prefill 补足 token budget，维护长任务公平与 KV 上限。用按 epoch 的吞吐、等待空洞、完成时间 P95 及 makespan 与纯 Decode 优先对照。
+
+## 投机解码、MTP 与接受率｜投机|speculat|\bmtp\b|draft|接受率|加速比.{0,7}接受率
+草稿一次提议多个 token，目标模型以一次并行 forward 验证。贪心可按首个不同位置回退，随机采样要用接受比和残差重采样以保持目标分布。接受率高也可能慢，需把草稿、验证、KV 写入、批调度与回滚开销纳入。按 batch 和任务分桶扫 draft 长度，比较真实 wall-clock speedup、TPOT 与吞吐。MTP 可用模型额外头或内部机制提议多 token。
+
+## 推理服务框架与对照｜vllm|sglang|tensorrt.llm|nanovllm|radixattention|framework源|推理引擎|推理框架|modelrunner
+vLLM 常见机制有分页 KV、连续批处理、前缀复用和分块 prefill，SGLang 可通过 radix 树管理可共享前缀并调度。选型对齐模型、量化、硬件、模板和请求分布，比较 SLO 下的 goodput、显存、功能兼容和故障恢复。说清自己改的是 Scheduler、Cache Manager、ModelRunner 还是 kernel，用 profile 和贡献版本定位差异。
+
+## TPU/NPU/GPU 与架构切换｜npu|芯片架构|硬件架构|达芬奇|ampere|hopper|blackwell|tensor core|算力和带宽|片上.{0,4}内存|显卡.{0,5}架构
+先按计算核心、数据流、片上存储、HBM、DMA 与多卡互联对比，说明具体芯片、精度和 workload。GPU 常有 SIMT 通用线程、专用矩阵管线与分层存储，NPU 可能用固定数据流的矩阵/向量单元和显式搬运。大模型吞吐估权重/KV 工作集及每步 bytes、算量和带宽上限，按 roofline 判断实际限制；跨代新指令只有在组合形状、占用和内存支持满足时才收益。
+
+## FlashAttention 和 Online Softmax｜flash.?attention|\bfa[234]\b|online softmax|\blse\b|softmax.{0,8}合并|attention.{0,10}(?:分块|IO|显存|重算|加速)|超长.{0,8}softmax
+分块加载 Q/K/V 在片上算，避免在 HBM 写出完整注意力矩阵。对各块维护最大值 m、指数归一分母 l 和未归一输出 o，新块进来以新最大值重缩放旧统计。合并两个部分时 `m=max(m₁,m₂)`、`l=e^(m₁−m)l₁+e^(m₂−m)l₂`，o 同样重缩放，最后除 l；这是精确算式的稳定实现，浮点舍入可变。大一维 Softmax 可分块统计、全局归约、写回三阶段，mask 与空块要特殊处理。
+
+## 并行维度、通信与拓扑｜\b(?:dp|tp|pp|sp|cp|ep|pcp|dcp)\b|并行训练|张量并行|流水线并行|专家并行|数据并行|上下文并行|序列并行|量化并行|pipeline bubble|显存分片|并行策略
+DP 复制计算并做梯度或参数同步，TP 按层内矩阵切片频繁做 collective，PP 按层切并用 microbatch 减 bubble，EP 把 experts 分到不同卡并交换 token，CP/SP 拆序列或上下文。按单卡能否容下、通信在每层还是阶段发生、跨机带宽和批大小选；通常高频 collective 放快互联域。报告权重、激活、KV 中哪部分切分以及通信增加量，prefill/decode 分阶段比较。
+
+## Ring Attention、Ulysses 和 DCP｜ring attention|ulysses|all.?gather|ring.{0,6}方案|prefill cp|decode cp|\bdcp\b|\bpcp\b|seq.{0,6}切分|context parallel
+Ring 让站点保留 Q 分片、沿环轮转 K/V 并分块算，在线 softmax 合并。Ulysses 用 All-to-All 在序列和 head 维间重排，让站点各算部分头的全序列。Decode 长历史 KV 可以留在各卡，只传最新 Q，局部结果按 `(max,sum,weighted_value)` 合并。比较邻接链路与 all-to-all、可用 head 数、负载均衡和通信重叠；用参考单卡验证遮罩和数值。
+
+## MoE 路由、DeepEP 与负载｜\bmoe\b|router|router replay|deepep|专家|专家负载|router replay|aux loss|expert|dispatch.{0,6}combine|grouped gemm
+Router 按 token 选 Top-k experts 得权重，dispatch 将 token 发到专家，局部 grouped GEMM 后 combine 并还原顺序。EP 有 All-to-All 开销，偏流量专家会拖慢尾部，常用辅助负载损失、路由受控或分组容量，记录丢弃、负载分位和实际通信。讨论 Router Replay 时明确 rollout 与训练哪一侧重放路由，验证一致性，不把路由缓冲误当模型权重。
+
+## NCCL、通信带宽和 NVLink｜nccl|nvlink|nvswitch|\brdma\b|pcie|collective|all.reduce|all.to.all|通信.{0,8}(?:拓扑|开销|瓶颈|带宽|重叠|耗时)|跨机|交换机
+集合通信要看消息大小、并行度、网络拓扑、跨机链路与拥塞。环形 AllReduce 典型每 rank 传输约 `2(p−1)/p × N` 数据，实际时间还要算多步延迟；小包常受延迟，大包看有效带宽。把频繁 TP 组放快互联，跨机测 RDMA 与各级链路；用 nccl-tests 做基线，trace 识别通信/计算是否真的 overlap。
+
+## Roofline 与算子 Profiling｜roofline|profile|profiling|nsight|性能计数|\bmfu\b|算子.{0,9}(?:瓶颈|上限|优化|性能)|gpu.{0,7}利用率|显卡利用率|算力利用率|memory.bound|compute.bound|sm利用率|occupancy
+量化算子 FLOPs、实际读写 bytes 和设备峰值，以 `min(峰值 FLOP/s, 带宽×算术强度)` 为理论包络。时间线先查 launch 空洞、调度与通信，再用 kernel counters 查访存、Tensor Core、寄存器、共享内存和 warp stall。MFU 说明模型 FLOPs 定义与精度峰值。固定 warm-up、shape、dtype 和时钟，比基线的真实端到端性能。
+
+## GPU Kernel、GEMM 与 Tail Effect｜\bgemm\b|矩阵乘|tail effect|tile|cuda.{0,7}算子|算子融合|epilogue|双缓冲|tma|cp\.async|wgmma|tcgen05|tmem
+GEMM 按 M/N 分输出 tile，各线程块分步取 K 切片到共享内存，矩阵指令累加到寄存器或架构特定片上块，再做 epilogue 写回。用多级流水隐藏搬运，合并访存、对齐和可复用分块；TMA 可卸载规则 tensor tile 搬运，其他拷贝方式适合不同形状。较大 tile 提升复用也增加寄存器/shared memory；最后一波块铺不满产生 tail。用 profile 看带宽、pipe、occupancy 再选大小。
+
+## CUDA 执行模型与 shared bank 冲突｜bank conflict|warp|shared memory|合并访存|访存合并|thread block|block.{0,4}grid|\bsm\b|cuda编程|coalesc|hbm
+CUDA 以 grid/block/thread 发射，warp 是 SM 上的执行和访存组织单位。全局访存尽量让同 warp 的 lane 访问连续对齐地址以合并事务；共享内存不同地址同 bank 会拆为多次事务，同地址读可有广播例外。用 padding、swizzle 或重排索引改善；验证 occupancy、bank 冲突与有效带宽，避免为修一项引入寄存器溢出。
+
+## CUDA Streams、Graph 与死锁排查｜cuda graph|\bstream[s]?\b|stream.{0,6}并发|异步拷贝|capture|图捕获|launch overhead|多卡.{0,6}卡死
+同一 stream 提交有序，跨 stream 只能在依赖、资源和设备允许时重叠。CUDA Graph 捕获并复用固定依赖图减少 CPU launch 开销，动态 shape 可用 bucket、预分配或回退。Graph+TP 卡死时固定输入和 rank，分别关闭 Graph、异步 stream 或融合，核对所有 rank 的 collective 次序、event 依赖、buffer 生命周期和 capture 支持；修复做最小复现和模型回归。
+
+## 混合精度、FP8/FP4 与量化算法｜量化|\bfp8\b|\bfp4\b|nvfp4|mxfp4|mxfp8|\bint8\b|\bint4\b|smoothquant|\bawq\b|\bgptq\b|\bptq\b|精度损失|block.wise|\bbf16\b|\bfp16\b
+权重、激活、KV 可以分别量化，以组或块的 scale 控制动态范围。BF16 指数范围较大，FP16 精度/范围不同；FP8 与 block-scaled FP4/FP8 要说明格式、块大小、缩放口径与硬件支持。GPTQ 用重构误差近似优化，AWQ 关注激活显著权重，SmoothQuant 转移激活难度。对照 FP16/BF16 固定校准范围，报数值误差、任务分数、显存、吞吐及反量化开销。
+
+## Triton、CuTe 与算子验证｜triton|trition|\bcute\b|\bdsl\b|算子.{0,7}精度|国产 gpu.{0,5}对比|算子开发场景|kernel.{0,6}选择
+Triton 以程序实例和块表达访存/计算，CuTe 细粒度描述 layout、tile、数据搬运和 MMA。先根据 shape、dtype、对齐与设备匹配可用 kernel，建立 FP32/框架 baseline，再用相对/绝对误差和边界 shape 测 mask、越界和不规则 stride。固定 CUDA event 计时和 warm-up，比 vendor、旧实现与自研，定位 launch、访存和数值差。
+
+## PyTorch Dispatch、Dynamo 与 Inductor｜dispatch|dynamo|inductor|torch.compile|aten|图编译|\bfx\b|\bir\b|op注册|kernel.{0,4}选择|编译器优化
+PyTorch 调度根据设备、dtype 相关实现以及 autograd 等 dispatch key 选算子内核。`torch.compile` 常由 Dynamo 捕获 Python/Torch 图并生成 guard，AOTAutograd 可分解前后向，Inductor 进行 lowering、融合和代码生成。Graph break 或动态形状 may fallback/recompile；先对齐 eager 结果，再用 trace 比较编译时间、稳定态吞吐与额外缓存。
+
+## ZeRO、FSDP 与状态显存｜zero[ -]?[123]|deepspeed|\bfsdp\b|优化器显存|optimizer state|梯度累积|断点续训|checkpoint.{0,8}保存
+ZeRO-1 分 optimizer state，-2 再分梯度，-3 再分参数，计算时按需收集；FSDP 的 fully sharded 策略有相似思想。阶段越高峰值显存越低、通信与生命周期管理更复杂，还需考虑 activations、buffer 与层级 all-gather。恢复保存模型、优化器、scheduler、随机状态与数据游标，测试中断恢复与分片拓扑变更。
+
+## P99、性能异常和因果定位｜p99|尾延迟|延迟毛刺|延迟尖峰|性能抖动|延迟.{0,6}排查|卡顿|慢节点|straggler|30%|为什么.{0,6}掉速|观测指标
+先固定负载并按输入、输出长度、batch、instance 和域切桶，在端到端 trace 中拆队列、网络、Prefill、Decode、通信和工具。看前后资源、cache 命中、OOM、重试与版本变化，切换一项验证因果。多卡慢节点看 rank step time、collective wait、带宽和硬件异常。修复后做突发与长尾压测并比较 P50/P95/P99、成功率和吞吐。
+
+## K8s、Ray、GPU 配额和扩缩容｜k8s|kubernetes|rayjob|\bray\b|\bpod\b|daemonset|\bcri\b|quota|扩缩容|算力卡|管理.{0,6}卡|集群调度|资源回收|弹性调度|容器
+用资源规格与拓扑标签描述 GPU/NUMA、内存、网络和 workload 亲和性；训练需 gang scheduling/配额，推理按队列与 SLO 扩缩容。K8s 管生命周期、健康/故障与设备分配，Ray 负责应用层 worker 和调度；回收要处理 drain、任务 checkpoint、超时兜底和数据清理。DaemonSet 安装 CRI 场景验证幂等、权限边界和失败回报，而不是只靠容器重启。
+
+## 指标、日志、Trace 与告警｜告警|指标上报|工作流.{0,4}失败|可观测|日志|trace|排查.{0,5}命令|linux|压测|benchmark|基准测试
+metrics 看趋势与分位数，结构化日志给具体事件和原因，trace 按一个 request/logical step 串跨组件耗时。对失败、重试和超时计数，告警用 SLO 窗口、归属标签、去重抑制和可执行 runbook；保留维度上限防止爆卡。用故障注入和回归验证告警触发与恢复，压测固定设备、输入、预热和精度口径。
+
+## C++、生命周期、容器与内存｜c\+\+|cpp|std::|shared_ptr|unordered|vector|多态|析构|move|智能指针|linux.{0,4}内存|堆和栈|栈和堆|类的内存|\braii\b
+用 RAII 将资源生命周期绑定到对象，独占用 unique_ptr，确需共享才用 shared_ptr，weak_ptr 打破强环；所有权线程安全和被管理对象的线程安全是两层。`vector` 连续存储、随机访问 O(1)，扩容会搬迁并使迭代器失效；哈希表平均查询 O(1)，最坏可线性。现代 C++ 用移动与 noexcept 减少代价，讲清复制、析构、内存对齐和并发边界。
+
+## 高并发服务平台设计｜千万级|推理集群|服务平台|服务化|模型服务|部署.{0,8}架构|容量评估|高吞吐|租户隔离
+将入口网关、请求队列、调度器、推理池和 cache 元数据分层。统一鉴权/配额，按模型、租户和长度分队列，调度考虑负载和 cache 亲和性；用速率估算峰值和 SLO 下的 goodput，并给超时、健康探测、优雅 drain 和 OOM 降级。固定模型与流量回放压测，分别观测队列、首 token、每 token 和负载均衡。
+
+## 分布式存储、并发版本与共识｜\braft\b|\bcap\b|leader|副本一致|分布式系统|两阶段提交|一致性哈希|共识|分布式缓存
+CAP 描述网络分区期间一致性与可用性的取舍，需按操作定义。Raft 以任期选主、复制日志、多数提交和安全规则维持单一提交顺序。路由和缓存可接受短期不一致时讲清 TTL、版本、读修复和缓存雪崩。用节点失效、分区、重试与乱序演练，避免将多副本直接等同强一致。

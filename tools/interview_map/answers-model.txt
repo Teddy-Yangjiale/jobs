@@ -1,0 +1,113 @@
+## 预训练流程｜预训练.{0,12}流程|训练.{0,8}基座|让你pretrain|怎么.{0,3}预训练|如何.{0,3}预训练|模型具体是如何训练|预训练一个|从零训.{0,8}模型
+先定目标语言、领域、上下文长度、训练 token 和计算预算。清洗、去重、隔离评测之后训练 tokenizer，按域混合并打包，使用因果语言建模做 next-token CE。开跑前用小规模 loss 曲线和吞吐校准 LR、全局 token batch 和并行策略；训练中跟踪分域验证 loss、梯度和恢复演练，按阶段跑能力评估并保存可复现的 checkpoint、数据版本和配置。
+
+## 预训练数据配比｜数据配比|训练配比|数据均衡|预训练数据|语料|数据混合|配比质量|数据比例
+对每个来源按领域、语言、长度、难度和质量打标签，做版权与隐私处理、近重复去除，并在数据进入混合前隔离评测。以可复现采样权重和实际 token 占比控制配比。固定预算、结构和随机划分，做基线、移除一域和加权重的对照，按分域 loss、任务分数和跨域退化判断。检测到某类数据变少时，从来源、过滤通过率、截断与打包逐段找比例变化。
+
+## 数据构造和验收｜数据.{0,7}(?:清洗|质检|筛选|标注|构造|构建|采集|处理|来源)|语料来源|好数据|teacher生成|数据质量|数据怎么来|数据从哪|样本怎么.{0,3}选|数据合成|数据集|标注质量
+先固定任务输入、真实标签、失败类型和可接受输出，保留样本来源和变换版本。去重、脱敏、检查字段，按领域、难度和长短分层，再做规则校验与双人抽检。若是模型合成，保留可执行验证或独立人审，隔离生成模型与评测集。用按来源/模板拆分的 holdout 验证能力提升，看通过率、误删和分布变化。
+
+## 因果注意力和多头｜mha|multi[- ]head|q/k/v|qkv|scaled dot|attention.{0,10}(?:原理|机制|平方根)|att(?:et|en)tion机制|自注意力|decoder.only|softmax.{0,6}根号|causal attention|注意力机制
+将输入投影为 Q、K、V，拆为 `[B,H,T,D]`。每个头独立计算 `scores=(Q@Kᵀ)/√D`，加因果和 padding mask，对 key 维做 softmax，再乘 V。合并头维后接输出投影。缩放使点积方差在常见初始化下不随头维失控。训练按整个序列并行，推理可只算最新 query；全掩码行、数值稳定与广播维度要单测。
+
+## MHA、GQA、MQA 和 MLA｜gqa|mqa|\bmla\b|分组注意力|kv.{0,4}头|几种attention|attention架构
+MHA 通常每个 Q 头都有独立 K/V；MQA 让所有 Q 共用一组 K/V；GQA 在两者之间，让一个 KV 头服务一组 Q 头，常见索引是 `kv_h=q_h//(Hq/Hkv)`。KV 显存近似随 Hkv 线性变化，训练效果要验证。MLA 用压缩潜向量减少缓存并在注意力中应用因子化或吸收投影，位置相关部分可能另存；写 GQA 时可以先用分组索引避免在显存中复制 KV。
+
+## Transformer 残差与 Decoder｜transformer|encoder.decoder|decoder-only|残差|ffn|前馈网络|post.norm|pre.norm
+Transformer block 在 token 维通过注意力交换信息，通过 FFN 在每个位置做非线性通道变换，加残差和归一化。Decoder-only 保留因果 self-attention 用于自回归 next-token，encoder-decoder 还有双向 encoder 和 cross-attention 以条件化输出。深层模型讨论 Pre-Norm 时可从残差主干梯度路径解释，涉及尺寸与公式时画 `[B,T,D]`。
+
+## 归一化与 RMSNorm｜rmsnorm|layer.?norm|batch.?norm|归一化|group.?norm
+LayerNorm 沿样本的特征维减均值、除标准差再做可学习仿射。RMSNorm 用 `yᵢ=xᵢ γᵢ / sqrt(mean(x²)+ε)`，省略中心化；BatchNorm 的统计跨 batch/空间，训练和推理统计不同。写 GPU 版本时让线程对平方和分块归约，以 FP32 累加，再做缩放写回，测试非整块、eps、dtype 与误差。
+
+## RoPE 与长序列｜rope|旋转位置|位置编码|yarn|ntk.aware|位置插值|alibi|外推
+把相邻通道视为一对，按位置 p 和频率 ω 对 Q/K 做二维旋转 R(pω)。因 R(p)ᵀR(q)=R(q−p)，点积携带相对位移。训练窗口之外的角度和位置分布会变化；位置插值压缩位置范围，NTK 类方法按频率调整，YaRN 组合插值策略与注意力缩放。用分长度困惑度和长程任务检查短上下文是否退化，避免把支持长度等同于有效长度。
+
+## 稀疏与线性注意力｜sparse attention|线性注意力|linear attention|滑动窗口|\bswa\b|光看局部|\bSFA\b
+稀疏注意力只计算选定连接，例如滑窗、全局 token、块稀疏或动态选择，用算量换连接自由度。线性注意力用核特征或递推状态改写 QK 聚合，因果推理可维护状态，训练常按 chunk 并行。分别关注长程信息损失、动态稀疏选块成本、状态精度和硬件可用算子，比较真实长输入与输出阶段的吞吐。
+
+## 语言建模损失、PPL 和 Mask｜perplexity|困惑度|response mask|loss mask|标签遮罩|交叉熵|sft.{0,5}(?:loss|目标函数)|attention mask|mask.{0,4}实现
+将 token 序列错位一位，位置 t 的 logits 预测 t+1 token，按词表做 log-softmax 并取目标 token 的负对数。Attention mask 决定能看哪些位置，loss mask 决定哪些目标参与优化；Agent 多轮 SFT 通常只在 assistant 输出和目标工具动作上计分，环境 observation、padding 和纯输入可置 ignore_index。以有效标签数作分母；PPL=exp(平均 NLL)，同词表同统计口径才比较。
+
+## SFT 数据和优化｜\bsft\b|监督微调|指令微调|冷启动|训练到什么时候|sft数据|fake thinking|监督信号
+SFT 对人工或高质量合成响应最大化条件似然。准备覆盖任务、格式、困难程度和多轮工具行为的样本，核验轨迹与答案，做 train/eval 隔离和 assistant token mask。数据量随任务覆盖、重复和模型初始能力变化；用数据规模曲线、独立 holdout 和失败桶评估边际收益。新增 CoT 时验证中间推理与答案一致，并对真实推理任务单独测试。
+
+## SFT 转 RL 与全零奖励｜sft.{0,25}(?:转|进|进入|到|之后|切换|开始|继续).{0,15}rl|sft.{0,7}瓶颈|基座.{0,16}(?:零|0)|全组.{0,8}(?:全错|全零)|什么时候.{0,6}rl|何时.{0,6}rl
+先让 SFT 学会任务格式、工具协议与基本可行解，再看目标能力是否达到有效探索区间，检查 rollout 中成功样本比例、非零奖励组、输出格式与分难度的 pass@k。全零时先核验 verifier 和环境、移除误拒，再用难度课程、专家示例或分步反馈提高可学习信号。固定小型 holdout 跑一个短 RL 对照，观测奖励、真实完成率和退化，再决定放量。
+
+## KL 散度方向｜forward kl|reverse kl|kl散度|\bkl\b|mode.seek|mode.cover
+`KL(P||Q)=Σ P log(P/Q)`，用哪一个分布的期望很关键。蒸馏里常把 `KL(teacher||student)` 称为 Forward，学生要覆盖教师有质量的区域；`KL(student||teacher)` 称 Reverse，会惩罚学生把质量放在老师低概率区域。全词表精确计算，采样估计时注明采样分布；仅取 Top-k 时要注明是否重归一化、如何处理尾部质量。RL 的参考模型 KL 用于约束行为漂移，和新旧策略 ratio 职责不同。
+
+## OPD、离线蒸馏与自蒸馏｜\bopd\b|opsd|mopd|on.policy distill|\bgkd\b|在线蒸馏|离线蒸馏|知识蒸馏|软蒸馏|特权信息|teacher|student|蒸馏|distillation
+离线蒸馏先从教师生成或收集固定数据，学生学轨迹或软分布；OPD 用学生当前策略采样前缀，老师在这些实际会遇到的状态打分，再让学生的条件分布接近老师。可定义 `E_{x,y~π_s} Σₜ mₜ·KL(p_T(.|x,y_<t)||p_s(.|x,y_<t))`，具体方向与采样实现需声明。OPSD 可让教师条件看到答案、测试或完整上下文等特权信息，学生输入不含这些字段；须排查老师依赖不可推断线索的情况。多教师按领域、验证质量或可学习难度路由。
+
+## 蒸馏指标下降与复读｜kl.{0,12}下.{0,12}指标|loss.{0,15}下.{0,12}(?:评测|指标)|复读|截断.{0,12}opd|老师.{0,14}没.{0,5}提升|蒸馏.{0,12}失败|teacher.{0,15}没有.{0,4}提升|难样本
+训练损失仅反映选中的前缀、token 和监督目标。先把教师、学生基线与中间 checkpoint 固定到同一模板、解码和数据上，按错误类型检查截断、复读、工具格式和答案验证。逐项核查 KL 方向、temperature、字表和 loss mask；老师只在已有前缀上给信号，若学生从未到达可纠正状态，要改变采样、长度预算或后续监督。最后做不用蒸馏、换老师、换采样和分桶的短对照。
+
+## DPO 与偏好对｜\bdpo\b|chosen|rejected|偏好优化|偏好对|负样本
+DPO 用同 prompt 的优选/劣选响应对，计算 `Δ=(logπθ(y+)-logπθ(y−))−(logπref(y+)-logπref(y−))`，最小化 `-log σ(βΔ)`。它直接拟合相对偏好，通常无需在线 rollout 或显式奖励模型。相对 margin 提升并不保证优选样本绝对概率上升；若优选概率也下滑，查样本质量、长度偏置、reference、数据覆盖，可加小权重 SFT/NLL 约束并做对照。
+
+## PPO、旧策略与重要性比率｜\bppo\b|importance.{0,7}ratio|重要性|piold|πold|ratio|新老策略|新旧策略|actor critic|\bcritic\b
+用 rollout 时的旧策略生成轨迹并记录逐 token logprob；同一批的多次 minibatch 更新固定该行为日志。新策略对相同 token 计算 `r=exp(logπθ−logπold)`，PPO 最大化 `min(rA,clip(r,1−ε,1+ε)A)`，另用价值损失更新 critic。reference 常固定用于 KL，和 πold 的刷新频率不同。新的 rollout 才更新行为版本，异步时记录 policy version，监控 ratio 与滞后。
+
+## GAE、Return 与 λ｜\bgae\b|优势函数|lambda|λ|return.{0,10}advantage|advantage.{0,12}return|token.level reward|\badvantage\b
+一步 TD 误差 `δₜ=rₜ+γV(sₜ₊₁)−V(sₜ)`，GAE 为 `Aₜ=Σₖ(γλ)^k δₜ₊ₖ`，通常从序列末端反推，真正终止时不 bootstrap，截断按任务语义决定。价值目标常用 `Aₜ+V(sₜ)`。λ 小更依赖价值估计，向 1 靠近可降低一部分偏差但提高方差；区分任务最终奖励、参考 KL 或中间 reward，以及对有效动作 token 的 mask。
+
+## GRPO 和组内相对优势｜\bgrpo\b|group.?relative|组内|k分支
+同一 prompt 用行为策略采样 G 条响应，得到奖励 Rᵢ，按设定用 `(Rᵢ−mean(R))/(std(R)+ε)` 或仅中心化估优势。传统写法可把同一条 response 优势广播到有效动作 token，再结合新旧 ratio、裁剪、mask 与可选参考 KL 做更新，省去额外价值网络。组内奖相同几乎无相对梯度，组规模增加能改善探索但推高 rollout 预算。分清是否用长度归一化、组方差以及压缩剪裁。
+
+## DAPO、GSPO、Dr.GRPO｜\bdapo\b|\bgspo\b|dr.?grpo|\bvapo\b|maxrl|强化学习方法的区别
+DAPO 的核心改动包括非对称 clip 上界、过滤无信号组的动态采样、token-level loss 聚合和超长样本奖励整形。GSPO 用整条序列归一化 log-ratio 的指数来裁剪，适合讨论 MoE 的 token 路由不稳定。Dr.GRPO 讨论长度与组方差归一化引入的偏差。报清论文版本与对应变体；做对照要固定采样预算、训练数据和评测，分别看长度分布、有效组率和 pass@k。
+
+## Agent 多步信用分配｜信用分配|gigpo|pivotrl|pivot state|\bprm\b|\borm\b|步骤级|step.level|中间决策|两个优势
+轨迹奖励可区分成功与失败，但长程任务的关键步骤很难从终局信用定位。保留状态、动作、工具观测与后续结果，比较同起点不同动作的后续回报；可构造步骤级优势并与轨迹级优势结合，说明如何挑选可重复的关键状态以及如何防止同一失败被重复罚。ORM 看最终结果，PRM 评分过程证据。若状态很少碰巧相同，可做受控分支重放或按可验证状态签名分组，说明分组偏差和计算成本。
+
+## Reward 设计与规避奖励投机｜reward|奖励函数|奖励模型|rubric|发券率|满意度|成本|reward hacking|reward model|奖励分值|分支奖励
+先明确任务成功与硬约束，例如正确性可由单测或独立标注校验，格式、工具成本、预算与安全分别测。按任务组成 reward 或设置约束，权重先小规模校准并做逐项消融。检查模型是否靠投机信号涨分，如输出变长、重复引用或调用无效工具；对比人工审核与真实完成率，记录每个分项分布并测试边界。不同场景先分报，不用一个加权分数掩盖坏项。
+
+## Rollout、训推一致与框架｜rollout|训推一致|训推不一致|\bverl\b|openrlhf|rollout.{0,8}成本|训练.{0,5}效率|actor update|off.policy|on.policy
+Rollout worker 生成带 policy version 的轨迹，环境或 reward 服务评分，trainer 再更新 actor；有价值模型时另更新 critic。On-policy 强调行为版本接近当前策略，复用旧数据需考虑分布漂移和重要性权重。排查训练与推理偏差时先对齐分词、模板、mask、采样参数、权重、精度与 MoE 路由，再比较同一固定 batch 的逐 token logprob。监控有效 token/s、长度与版本滞后。
+
+## RL 稳定性与监控｜训练.{0,10}正常|训练.{0,12}(?:曲线|不稳定|监控|收敛)|熵|gradient norm|checkpoint.{0,7}选|rl.{0,12}输出长度|loss曲线|分数扎堆
+同步看策略/价值 loss、reward 分桶、KL、clip fraction、梯度范数、entropy、序列长度、截断率和有信号组比例。reward 上升且独立任务退化时优先检查 reward hacking、长度偏置和评测泄漏。小规模多种子、固定预算和 checkpoint 比较；选择通过 held-out 正确性、时延或成本门槛的 checkpoint，不按训练最高 reward 单点选。
+
+## LoRA 微调｜\blora\b|qlora|低秩|微调.{0,5}方法|p.tuning|全参微调
+冻结 W，用 `W'=W+(α/r)BA` 学习低秩更新。通常一边随机、另一边置零使初始更新为 0，同时保证至少一侧有梯度；两边都零会卡住。选 target module、rank 和 alpha 按预算做 held-out 对比。QLoRA 冻结量化底座并训练可微的低秩适配器，训练内存更小；部署时合并或分离适配器各有代价。
+
+## 采样参数与推理预算｜temperature|top.?p|top.?k|采样参数|beam search|\bpass@k\b|推理时扩展|test.time
+Temperature 用 logits/T 调分布尖锐程度；Top-k 留前 k 个，Top-p 取累计概率达到 p 的最小集合后重归一。生成任务的评测必须固定模板、采样 seed/策略、最大生成长度和停词。准确性比较时区分 pass@1 与多采样 pass@k；成本用实际生成 token、墙钟时间和重试次数记录。
+
+## 指标、评测集与 LLM Judge｜评测|评估|测评|指标|benchmark|llm.?as.?judge|judge|ground.truth|\bgt\b|bad.?case|准确率|成功率|消融|基线
+先根据目标拆分可验证成功、过程正确、成本和失败类别。对可执行输出用单测/规则，对开放任务制定 rubric，用双人抽样校准 judge 偏好，保留争议样本。评测集按时间、来源和难度切分，固定对照的模型、上下文、采样和工具状态，按桶报分和失败样本。说清分母、样本量与人机一致率；只用聚合分很难归因。
+
+## 幻觉、失败样本与可追溯性｜幻觉|badcase|bad case|错因|错误类型|引用|证据|可靠性|真实性|置信度|正确性
+先区分证据缺失、召回错误、仍有证据却生成错、工具失败和评估误判，保存可复现输入和 trace。要求引用真实证据并用核验器检查一致性；证据不足时返回未知或复查。验证按错误桶看修复前后，覆盖反例、干扰召回、相似实体及长输入，并检查误拒与额外延迟。
+
+## 训练与推理模式｜dropout|model.train|model.eval|frozen|冻结层|梯度.{0,5}保留|前向.{0,5}反向
+训练模式启用 Dropout 或更新 BatchNorm 等状态，eval 切换模块行为，`no_grad()` 禁止构建梯度图，二者独立。冻结参数用 `requires_grad_(False)`；仍要给冻结层前面的可训网络传梯度时不能把该层整个放在 `no_grad()`，梯度会对输入穿过它。验证参数梯度与输入梯度分别符合预期。
+
+## 优化器与批量｜adamw|\bsgd\b|学习率|warmup|batch.{0,6}micro|micro batch|mini batch|全局batch|梯度累积|梯度裁剪
+SGD 基本更新 `θ←θ−ηg`，AdamW 用一阶、二阶动量归一梯度并解耦权重衰减。训练批量按每卡 microbatch × 累积步数 × 数据并行卡数换算，序列长度不等时报告有效 token 数。调 LR、warmup、裁剪与精度时固定数据/预算做短跑，记录梯度范数、loss 和溢出。Adam 类还要预算盘存的权重、梯度、两个状态和可选 FP32 master 克隆。
+
+## ViT 与多模态输入｜\bvit\b|patch.{0,8}embedding|图像.{0,8}embedding|视觉编码|视觉特征|视觉塔|多模态位置|视觉token|qwen.?vl|qwen3vl|\bvlm\b|图像尺寸|音频如何
+ViT 把图切为 patch，经线性投影成 token，加二维位置后用 Transformer 提特征。VLM 常用 projector、resampler 或 cross-attention 把视觉 token 对接语言模型。高分辨率与视频可做分块、动态分辨率、帧采样和时空位置编码，按 OCR/小物体/长视频分桶评估，记录视觉 token 预算。音频可先用声学编码器产生时序 embedding，通过投影对接 LLM，设计对齐与时标。
+
+## 多模态融合与视觉依赖｜融合模块|融合方式|多模态融合|mmdit|视觉信息|视觉长程|长程视觉|大.*小脑|大小脑|端到端.{0,5}游戏|visual grounding|视觉依赖
+可比较早融合（统一 token）、晚融合（各自编码后融合）和 cross-attention，按对齐精度、时序预算、单模态缺失与部署代价选。证明模型真的依赖视觉要做文本-only、图像打乱或错配、遮蔽关键区域等固定任务对照，排除文本捷径。游戏长程任务再用动作合法性、完成率、恢复代价和跨地图泛化核验。
+
+## CLIP 与对比学习｜\bclip\b|图文对齐|对比学习|infonce
+将图像和文本编码到归一化向量，计算配对 batch 的相似度，缩放后同时做 image→text 和 text→image 的交叉熵。正确配对为正，其他通常为负，但同义/近似样本可能是假负例。报告 Recall@K、零样本分类和分域表现；数据重复、温度与 batch 内负例构成影响很大。
+
+## Diffusion、DiT 与 Flow Matching｜\bddpm\b|\bddim\b|flow matching|\bvae\b|\badaln\b|\bdit\b|扩散|去噪|视频生成|条件注入
+扩散训练用加噪样本学习噪声/速度等目标，采样从噪声沿时间步反推；DDIM 有可确定性路径并可减少步数。Flow Matching 直接拟合插值路径上的速度场并解 ODE。DiT 在 latent patch 上用 Transformer，VAE 负责潜空间编码/解码，条件可经 cross-attention 或 AdaLN 调制。视频再关注时间一致性、运动和局部重生成的掩码边界。
+
+## 端侧视觉、检测与速度消融｜mobilenet|目标检测|图像分割|视觉端侧|端侧.{0,5}(?:编码|encoder|视觉)|边缘设备|召回率.{0,5}检测|\bmap\b.*\biou\b|\biou\b|nms
+检测通常用 IoU 关联框，再对置信度排序计算 AP；NMS 抑制高重叠框但密集目标可能误抑制。端侧要同时看目标设备的时延、耗电、内存、模型大小与分桶准确率，而不是只按 FLOPs 选。比较 MobileNet 等轻量 baseline，分辨率、量化、算子支持和小目标/遮挡可作消融，强调真机数据。
+
+## VLA、模拟环境与交互数据｜\bvla\b|游戏环境|交互数据|轨迹.{0,4}数据|终端任务|terminal.bench|harbor|模仿学习
+以任务、初始状态、可观察输入、动作空间和结束条件定义环境。轨迹来自人示范、规则、模拟器或受控 agent，保存观察、动作结果、失败和版本，做重放与可执行验收。泛化按地图/任务/版本拆分，避免近重复任务跨集。长程要测持续成功和失败后的恢复，规模化时优先扩覆盖和真实难例，再扩同分布量。
+
+## 嵌入、Rerank 和查询分数｜embedding|rerank|向量模型|向量化|重排|bert|语义相似|相似度|命中召回|\bmrr\b|recall@|hit@
+Embedding 双塔独立编码文档与 query，向量索引快速召回；Reranker 联合编码候选或做更细粒度匹配，精度较高但成本大，通常只重排 Top-N。分数依据训练和距离定义，不直接读成概率。Recall@K 衡量相关项覆盖，Hit@K 看至少命中一个，MRR 看首个相关项倒数排名。先用人工标注 query 测召回，再看端到端引用与答案。
+
+## BPE、Tokenizer 和对齐｜\bbpe\b|tokenizer|分词|词表|tokenization|词法分析|编译器.{0,8}分词
+BPE 从字符或字节序列出发，统计相邻单元频次，反复合并最高频的 pair 并保存合并顺序；编码按学到的优先级合并，保留可逆字节或未知覆盖。评价压缩率、跨语言 token 成本与特殊 token，训推必须同版本。编译器的 lexer 则按语言词法模式（如 DFA 与最长匹配）输出有类型的 token，处理注释、字符串和错误位置。

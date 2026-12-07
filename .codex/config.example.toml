@@ -1,0 +1,6 @@
+[mcp_servers.xiaohongshu]
+command = 'C:/path/to/jobs/.venv/Scripts/python.exe'
+args = ["-X", "utf8", "-u", "xiaohongshu_mcp.py"]
+cwd = 'C:/path/to/jobs'
+enabled_tools = ["search_notes", "read_note", "list_author_notes"]
+tool_timeout_sec = 65
