@@ -15,8 +15,9 @@ ARTICLE_FIELDS = (
     "id", "role", "company", "date", "dateLabel", "displayDate", "interviewDate",
     "title", "stage", "position", "scope", "level", "summary", "source",
     "platform", "discovery", "author", "profile", "evidence", "find", "references",
+    "audit",
 )
-QUESTION_FIELDS = ("text", "round", "lane", "followup")
+QUESTION_FIELDS = ("text", "round", "lane", "followup", "auditState", "recordId")
 
 
 def keep_fields(record, fields):
@@ -35,6 +36,7 @@ def public_snapshot(data):
     return {
         "range": data["range"],
         "roles": data["roles"],
+        "anonymized": data.get("anonymized", False),
         "articles": articles,
         "profiles": {
             key: keep_fields(value, ("name", "url"))
@@ -46,10 +48,20 @@ def public_snapshot(data):
 
 def build_map(data, output=REPORT):
     study = study_data(public_snapshot(data))
+    for article in study["articles"]:
+        if not article.get("audit"):
+            continue
+        for index, question in enumerate(article["questions"], 1):
+            question.setdefault("recordId", index)
+        article["questions"] = [
+            question for question in article["questions"] if question.get("auditState") != "excluded"
+        ]
     embedded = json.dumps(study, ensure_ascii=False, separators=(",", ":"))
     embedded = embedded.replace("<", "\\u003c")
     template = (HERE / "study.html").read_text(encoding="utf-8")
-    output.write_text(template.replace("@@DATA@@", embedded), encoding="utf-8", newline="\n")
+    practice = (HERE / "practice.js").read_text(encoding="utf-8")
+    html = template.replace("@@PRACTICE@@", practice).replace("@@DATA@@", embedded)
+    output.write_text(html, encoding="utf-8", newline="\n")
     return study
 
 

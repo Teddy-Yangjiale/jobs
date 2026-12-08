@@ -91,6 +91,34 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 .empty{border:1px solid var(--line);padding:16px;border-radius:8px;background:#fff;color:var(--muted);margin-top:15px}
 .method{border-top:1px solid var(--line);padding-top:13px;margin-top:28px;color:var(--muted);font-size:13px}
 .method p{max-width:85ch}
+.audit{margin-top:14px;padding:11px 12px;background:#eaf1e9;border:1px solid #d6e4d8;border-radius:7px;font-size:13px}
+.audit p{margin:4px 0 0}
+.audit .source-date,.access-help{font-size:12px;color:var(--muted)}
+.access-help{margin:6px 0 0}
+.shortlist{padding:0;margin:4px 0 0;list-style:none}
+.shortlist li{border-bottom:1px solid #d6e4d8}
+.shortlist li:last-child{border-bottom:0}
+.short-item{display:block;background:transparent;border:0;padding:6px 0;text-align:left;color:var(--accent);width:100%;overflow-wrap:anywhere}
+.short-item:hover{text-decoration:underline}
+.short-item small{margin-right:9px;color:var(--muted)}
+.appendix{margin-top:18px}
+.appendix>summary{color:var(--accent);padding:8px 0}
+.appendix>p{color:var(--muted);font-size:13px}
+.question:focus{outline:2px solid #75aa9c;outline-offset:2px}
+.map-actions{display:flex;justify-content:flex-end;gap:7px;margin-bottom:12px}
+.map-actions a{text-decoration:none}
+.practice-mode .layout{grid-template-columns:190px minmax(0,1fr)}
+.practice-mode .interviews,.practice-mode .method{display:none}
+.practice-header{border-bottom:1px solid var(--line);margin:0 0 16px;padding-bottom:10px}
+.practice-header h1{margin-bottom:8px}
+.practice-card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:17px 19px;margin-top:12px;overflow-wrap:anywhere}
+.practice-card .answer{padding:9px 0}
+.practice-question{font-size:clamp(19px,2.2vw,27px);line-height:1.4;margin:8px 0 12px}
+.practice-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.practice-actions button:disabled{cursor:default;opacity:.6}
+.practice-instruction,.practice-time{color:var(--muted);font-size:13px}
+.practice-primary{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;font-weight:650;font-size:13px;padding:7px 12px}
+.practice-primary:hover{background:#174a3f}
 @media(max-width:1060px){.layout{grid-template-columns:153px minmax(194px,235px) minmax(0,1fr)}.roles{padding-inline:8px}.interviews{padding-inline:10px}}
 @media(max-width:760px){.layout{display:block}.roles,.interviews{position:static;height:auto;overflow:visible}.roles{padding:14px 16px}.brand{display:flex;justify-content:space-between;align-items:start;gap:8px;margin:0 0 8px;padding:0;border:0}.brand strong{font-size:20px}.brand small{margin:2px 0 0}.nav-label,.old,#role-list,#entry-list{display:none}.mobile-select{display:grid;gap:3px;font-size:12px}.roles .mobile-select select{color:var(--ink)}.interviews{border-right:0;border-bottom:1px solid var(--line);padding:13px 16px}.interviews h2{display:none}#matches{margin-bottom:8px}.filters{margin-bottom:7px}main{padding:17px 13px 42px}.question summary{padding-inline:10px;gap:8px}.answer{padding-left:15px}.article-actions .links{gap:5px 10px}}
 @media print{.roles,.interviews,.toolbar,.method{display:none}.layout{display:block}.question{break-inside:avoid}main{padding:0}}
@@ -103,7 +131,7 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
     <p class="nav-label">岗位</p>
     <nav id="role-list"></nav>
     <label class="mobile-select">岗位<select id="mobile-role"></select></label>
-    <div class="old"><a href="2026-09-01_to_2026-12-07-jobs.md">岗位总览</a><a href="2026-09-01_to_2026-12-07-interviews.md">面经总览</a></div>
+    <div class="old" id="related-reports"><a href="2026-09-01_to_2026-12-07-jobs.md">岗位总览</a></div>
   </aside>
   <aside class="interviews" aria-label="面经目录">
     <h2 id="side-role">面经目录</h2>
@@ -113,12 +141,15 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
     <details id="filter-panel" class="filters"><summary>筛选</summary><div class="filter-grid">
       <label>公司<select id="company"></select></label><label>轮次<select id="round"></select></label>
       <label>招聘类型<select id="level"></select></label><label>月份<select id="month"></select></label>
-      <label>来源<select id="origin"></select></label><button type="button" id="clear" class="quiet">清空筛选</button>
+      <label>来源<select id="origin"></select></label><label id="access-filter">入口可访问性<select id="access"></select></label>
+      <button type="button" id="clear" class="quiet">清空筛选</button>
     </div></details>
     <label class="mobile-select">面经<select id="mobile-article"></select></label>
     <nav id="entry-list" aria-label="当前岗位的面经"></nav>
   </aside>
   <main id="main"><div class="content">
+    <div class="map-actions" id="map-actions"><a class="quiet" href="resume-projects.html">简历项目库</a><button id="practice-toggle" type="button" class="quiet" aria-controls="practice" aria-pressed="false">快速练习</button></div>
+    <div id="practice" hidden></div>
     <div id="reader"></div>
     <details class="method"><summary>题目和参考回答的来源</summary><div id="method"></div></details>
   </div></main>
@@ -129,14 +160,22 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 const $=id=>document.getElementById(id);
 const data=JSON.parse($('data').textContent);
 $('date-range').textContent=data.range;
-const roleCounts=new Map(data.roles.map(role=>[role,data.articles.filter(a=>a.role===role).reduce((total,a)=>total+a.questions.length,0)]));
+const isMain=q=>!q.auditState||['direct','paraphrase','followup'].includes(q.auditState);
+const mainCount=questions=>questions.filter(({q})=>isMain(q)).length;
+const roleCounts=new Map(data.roles.map(role=>[role,data.articles.filter(a=>a.role===role).reduce((total,a)=>total+a.questions.filter(isMain).length,0)]));
 const known=new Map(data.articles.map(a=>[a.id,a]));
 const fragment=new URLSearchParams(location.hash.slice(1));
 const initialArticle=known.get(fragment.get('post'));
 const initialRole=data.roles.includes(fragment.get('role'))?fragment.get('role'):initialArticle?.role||'技术美术';
 const state={role:initialRole,article:initialArticle?.role===initialRole?initialArticle.id:'',profile:'',list:[]};
-const filters=['company','round','level','month','origin'];
-const labels={company:'全部公司',round:'全部轮次',level:'全部类型',month:'全部月份',origin:'全部来源'};
+const filters=['company','round','level','month','origin','access'];
+const labels={company:'全部公司',round:'全部轮次',level:'全部类型',month:'全部月份',origin:'全部来源',access:'全部入口'};
+const auditLabels={
+  archive:'已对照原帖存档',archive_keyed:'已对照先前按帖号保存的正文',
+  live_original:'本次打开原帖正文',live_secondary:'本次打开公开整理页',
+  indexed_secondary:'已查公开索引正文',unavailable:'正文待进一步核对'
+};
+const publicAccess='本次无需登录即打开';
 const created=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
 const btn=(label,cls,action)=>{const n=created('button',cls,label);n.type='button';n.addEventListener('click',action);return n};
 const link=(label,url)=>{const n=created('a','',label);n.href=url;n.target='_blank';n.rel='noopener noreferrer';return n};
@@ -161,13 +200,14 @@ function selectRole(role){
   document.querySelectorAll('.role').forEach(b=>b.setAttribute('aria-current',String(b.firstChild.textContent===role)));
   $('mobile-role').value=role;
   document.querySelector('.interviews').scrollTop=0;
+  resetPracticeForRole();
   window.scrollTo(0,0);
 }
 function rolePosts(){return data.articles.filter(a=>state.profile?a.profile===state.profile:a.role===state.role);}
 function hiringType(a){return a.scope?.split(' · ')[0]||a.level;}
 function options(){
   const all=rolePosts();
-  const sets={company:all.map(a=>a.company),round:all.flatMap(a=>a.questions.map(q=>q.round)),level:all.map(hiringType),month:all.map(a=>a.date.slice(0,7)),origin:all.flatMap(a=>[a.discovery,a.evidence,a.platform])};
+  const sets={company:all.map(a=>a.company),round:all.flatMap(a=>a.questions.map(q=>q.round)),level:all.map(hiringType),month:all.map(a=>a.date.slice(0,7)),origin:all.flatMap(a=>[a.discovery,a.evidence,a.platform]),access:all.some(a=>a.audit?.directOpen)?[publicAccess]:[]};
   for(const id of filters){
     const current=$(id).value;
     const values=unique(sets[id]).sort((a,b)=>a.localeCompare(b,'zh-CN'));
@@ -180,11 +220,12 @@ function matching(){
   const chosen=Object.fromEntries(filters.map(id=>[id,$(id).value]));
   return rolePosts().flatMap(a=>{
     if((chosen.company&&a.company!==chosen.company)||(chosen.level&&hiringType(a)!==chosen.level)||(chosen.month&&!a.date.startsWith(chosen.month))||(chosen.origin&&![a.platform,a.discovery,a.evidence].includes(chosen.origin)))return [];
+    if(chosen.access&&!a.audit?.directOpen)return [];
     const card=[a.title,a.company,a.author,a.position,a.scope,a.stage].join(' ').toLowerCase();
     const questions=a.questions.map((q,i)=>({q,i})).filter(({q})=>(!chosen.round||q.round===chosen.round)&&terms.every(t=>(card+' '+q.text.toLowerCase()).includes(t)));
     if(!questions.length&&(a.questions.length||chosen.round||!terms.every(t=>card.includes(t))))return [];
     return [{a,questions}];
-  }).sort(({a:x,questions:i},{a:y,questions:j})=>Number(!!j.length)-Number(!!i.length)||Number(y.scope==='实习同岗')-Number(x.scope==='实习同岗')||y.date.localeCompare(x.date));
+  }).sort(({a:x,questions:i},{a:y,questions:j})=>Number(mainCount(j)>0)-Number(mainCount(i)>0)||Number(y.scope==='实习同岗')-Number(x.scope==='实习同岗')||y.date.localeCompare(x.date));
 }
 function entries(){
   const list=$('entry-list');
@@ -195,15 +236,18 @@ function entries(){
     const entry=btn('','entry',()=>selectArticle(a.id));
     entry.dataset.article=a.id;
     entry.setAttribute('aria-current',String(a.id===state.article));
-    entry.append(created('span','entry-company',a.company),created('span','entry-title',a.title),created('span','entry-count',`${a.date.slice(0,10)} · ${questions.length?questions.length+' 题':'仅流程'}${a.scope?' · '+a.scope.split(' · ')[0]:''}`));
+    const count=mainCount(questions);
+    const category=count?count+' 道重点题':questions.length?'有补充记录':'流程／范围';
+    entry.append(created('span','entry-company',a.company),created('span','entry-title',a.title),created('span','entry-count',`${a.date.slice(0,10)} · ${category}${a.scope?' · '+a.scope.split(' · ')[0]:''}`));
     return entry;
   }));
-  $('mobile-article').replaceChildren(...state.list.map(({a,questions})=>new Option(`${a.company} · ${a.title} (${questions.length})`,a.id)));
+  $('mobile-article').replaceChildren(...state.list.map(({a,questions})=>new Option(`${a.company} · ${a.title} (${mainCount(questions)})`,a.id)));
   $('mobile-article').value=state.article;
-  const total=state.list.reduce((sum,e)=>sum+e.questions.length,0);
-  $('matches').textContent=`${state.list.filter(e=>e.questions.length).length} 篇含题面经 · ${total} 道题`+(state.profile?` · ${data.profiles[state.profile]?.name||'选中的作者'}`:'');
+  const total=state.list.reduce((sum,e)=>sum+mainCount(e.questions),0);
+  $('matches').textContent=`${state.list.length} 篇面经资料 · ${total} 道重点题`+(state.profile?` · ${data.profiles[state.profile]?.name||'选中的作者'}`:'');
 }
 function selectArticle(id){
+  if(practice.active)setPractice(false);
   state.article=id;
   document.querySelectorAll('.entry').forEach(entry=>entry.setAttribute('aria-current',String(entry.dataset.article===id)));
   $('mobile-article').value=id;
@@ -217,9 +261,10 @@ function update(goTop){
 }
 function setProfile(id){state.profile=id;resetFilters();options();update(false);}
 function sourceDetails(a){
-  const detail=created('details','source');detail.append(created('summary','','面经信息与原帖'));
+  const detail=created('details','source');detail.append(created('summary','',data.anonymized?'面经信息':'面经信息与原帖'));
   const list=created('dl');
-  const entries={'公司':a.company,'原帖岗位':a.position||a.role,'作者':a.author,'轮次':a.stage,'招聘类型':a.scope||a.level,'面试时间':a.interviewDate,'页面日期':a.dateLabel||a.date,'本篇考察范围':a.answerThemes?.join('、'),'发现方式':a.discovery,'来源层级':`${a.platform} · ${a.evidence}`};
+  const rounds=unique(a.questions.map(q=>q.round).filter(round=>round!=='练习'));
+  const entries={'公司':a.company,'原帖标题':a.audit?.originalTitle,'记录岗位':a.position||a.role,'作者':a.author,'轮次':rounds.join('、')||a.stage,'招聘类型':a.scope||a.level,'面试时间':a.interviewDate,'页面日期':a.dateLabel||a.date,'核对日期':a.audit?.date,'核对范围':auditLabels[a.audit?.mode],'发现方式':a.discovery,'来源层级':`${a.platform} · ${a.evidence}`};
   for(const [label,value] of Object.entries(entries))if(value)list.append(created('dt','',label),created('dd','',value));
   detail.append(list);
   const refs=created('div','links');
@@ -239,6 +284,9 @@ function answerPanel(q){
   bar.append(created('strong','','参考回答'));
   if(!['参考解答','逐题详解'].includes(answer.mode))bar.append(created('span','mode',answer.mode));
   out.append(bar);
+  if(q.auditState==='paraphrase')out.append(created('p','mode','题目依据正文归纳。'));
+  if(q.auditState==='pending')out.append(created('p','context','目前保留作备考线索。可见正文与这条旧问法还无法充分对应。'));
+  if(q.auditState==='practice')out.append(created('p','mode','来自公开题库或复习材料。'));
   const references=new Set(answer.refs||[]);
   if(answer.anchor)out.append(created('p','context','承接同轮的问题 · '+answer.anchor));
   if(answer.text)for(const paragraph of answer.text.split(/\|\|/))out.append(created('p','',paragraph));
@@ -268,39 +316,94 @@ function questionsInRound(questions){
   return groups;
 }
 function questionBlock({q,i},opened){
-  const detail=created('details','question');detail.open=opened;detail.id=`question-${i+1}`;
+  const detail=created('details','question');detail.open=opened;detail.id=`question-${q.recordId||i+1}`;detail.tabIndex=-1;
   const summary=created('summary');
   const title=created('span','',q.text);
-  if(q.followup)title.prepend(created('span','follow-tag','追问'));
+  if(q.followup||q.auditState==='followup')title.prepend(created('span','follow-tag','追问'));
   summary.append(created('span','q-number',String(i+1).padStart(2,'0')),title);
   detail.append(summary,answerPanel(q));
   return detail;
+}
+function jumpToQuestion(id){
+  const target=$('question-'+id);
+  if(!target)return;
+  target.open=true;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+}
+function auditPanel(a,questions){
+  if(!a.audit)return null;
+  const audit=created('section','audit');
+  const status=a.audit.mode==='archive'&&a.evidence==='第三方整理'?'已对照收录帖存档':auditLabels[a.audit.mode];
+  audit.append(created('strong','',status));
+  const date=a.audit.archiveDate?` · 存档 ${a.audit.archiveDate}`:` · ${a.audit.date}`;
+  audit.append(created('span','source-date',date+(a.audit.directOpen?' · 已在未登录浏览器打开来源页':'')));
+  if(a.audit.note)audit.append(created('p','',a.audit.note));
+  const featured=(a.audit.shortlist||[]).map(id=>questions.find(({q})=>q.recordId===id)).filter(Boolean);
+  if(featured.length){
+    const list=created('ul','shortlist');list.setAttribute('aria-label','本篇优先复习题');
+    for(const {q} of featured){
+      const item=btn('','short-item',()=>jumpToQuestion(q.recordId));
+      item.append(created('small','',q.round),created('span','',q.text));
+      const li=created('li');li.append(item);list.append(li);
+    }
+    audit.append(list);
+  }
+  return audit;
+}
+function appendExtras(root,entries,label,description){
+  if(!entries.length)return;
+  const detail=created('details','appendix');
+  detail.append(created('summary','',`${label} · ${entries.length} 条`),created('p','',description));
+  for(const [round,items] of questionsInRound(entries)){
+    detail.append(created('h3','subhead',round));
+    for(const item of items)detail.append(questionBlock(item,false));
+  }
+  root.append(detail);
 }
 function render(){
   const root=$('reader');root.replaceChildren();
   const entry=state.list.find(x=>x.a.id===state.article);
   if(!entry){root.append(created('h1','',state.role),created('p','empty','没有匹配的面经。可以清空筛选或换一个关键词。'));return;}
   const {a,questions}=entry;
+  const main=questions.filter(({q})=>isMain(q));
   const header=created('header','article-header');
   header.append(created('p','path',`${a.role} / ${a.company}`),created('h1','',a.title));
   const meta=created('div','meta');
-  for(const value of [a.scope||a.level,a.author,a.displayDate||a.date,`${a.questions.length} 道题`])if(value)meta.append(created('span',value===(a.scope||a.level)&&a.scope?'close-role':'',value));
+  for(const value of [a.scope||a.level,a.author,a.displayDate||a.date,a.platform,`${a.questions.filter(isMain).length} 道重点题`])if(value)meta.append(created('span',value===(a.scope||a.level)&&a.scope?'close-role':'',value));
   header.append(meta);
-  if(a.summary)header.append(created('p','intro',a.summary));
-  const links=created('div','links');links.append(link(a.evidence==='候选人原帖'?'打开原帖':'查看收录来源',a.source));
-  if(a.find)links.append(link('站内搜原帖',a.find));
-  const actions=created('div','article-actions');actions.append(links);
-  header.append(actions,sourceDetails(a));root.append(header);
-  if(!questions.length){root.append(created('p','empty','这篇资料可核对到流程或考察范围，正文未给出可整理的题目。'));return;}
-  const toolbar=created('div','toolbar');
-  toolbar.append(created('p','',questions.length===a.questions.length?'按轮次打开题目，查看参考回答。':`显示本篇 ${questions.length} / ${a.questions.length} 道题`));
-  const buttons=created('div');buttons.append(btn('展开全部','quiet',()=>root.querySelectorAll('.question').forEach(x=>x.open=true)),btn('收起全部','quiet',()=>root.querySelectorAll('.question').forEach(x=>x.open=false)));toolbar.append(buttons);root.append(toolbar);
+  if(a.summary&&!a.audit?.note&&!a.audit?.shortlist?.length)header.append(created('p','intro',a.summary));
+  const links=created('div','links');
+  const isXhs=a.platform==='小红书';
+  if(a.audit?.originalUrl)links.append(link('打开牛客原帖',a.audit.originalUrl));
+  const externalLabel=isXhs?'在小红书打开':a.evidence==='候选人原帖'?'打开原帖':'打开收录来源';
+  if(a.source)links.append(link(externalLabel,a.source));
+  if(isXhs&&a.find)links.append(link('小红书搜原帖标题',a.find));
+  if(links.childElementCount){
+    const actions=created('div','article-actions');actions.append(links);
+    header.append(actions);
+  }
+  if(isXhs&&!data.anonymized)header.append(created('p','access-help','下方题目可离线读。看原帖时可用已登录小红书的浏览器，若直接链接跳转，可尝试站内搜原帖标题。'));
+  header.append(sourceDetails(a));root.append(header);
+  const audit=auditPanel(a,main);
+  if(audit)root.append(audit);
+  if(!main.length)root.append(created('p','empty',questions.length?'这组记录中暂没有可直接练习的题目，详见下方补充。':'这篇资料可核对到流程或考察范围。'));
+  if(main.length){
+    const toolbar=created('div','toolbar');
+    toolbar.append(created('p','',`${main.length} 道重点题 · 按轮次查看参考回答`));
+    const buttons=created('div');
+    buttons.append(btn('展开重点题','quiet',()=>root.querySelectorAll('.round .question').forEach(x=>x.open=true)),btn('收起重点题','quiet',()=>root.querySelectorAll('.round .question').forEach(x=>x.open=false)));
+    toolbar.append(buttons);root.append(toolbar);
+  }
   let first=true;
-  for(const [round,items] of questionsInRound(questions)){
+  for(const [round,items] of questionsInRound(main)){
     const section=created('section','round');const heading=created('h2','',round);heading.append(created('span','',`${items.length} 题`));section.append(heading);
     for(const item of items){section.append(questionBlock(item,first));first=false;}
     root.append(section);
   }
+  appendExtras(root,questions.filter(({q})=>q.auditState==='background'),'流程、背景与仅有考点','这些条目只记录背景、流程或简要考点。');
+  appendExtras(root,questions.filter(({q})=>q.auditState==='practice'),'练习题','题库或复习材料提取出的练习。');
+  appendExtras(root,questions.filter(({q})=>q.auditState==='pending'),'待进一步核实的旧记录','可见正文不足以确认这些旧问法。保留作备考线索。');
 }
 
 for(const id of filters)$(id).onchange=()=>update(false);
@@ -309,8 +412,25 @@ $('clear').onclick=()=>{resetFilters();state.profile='';options();update(false);
 $('clear-profile').onclick=()=>setProfile('');
 $('mobile-role').onchange=e=>selectRole(e.target.value);
 $('mobile-article').onchange=e=>selectArticle(e.target.value);
-$('method').append(created('p','','面试问法依据候选人公开原帖及标注出处的收录资料。参考回答结合具体问法、同轮题目和适用的技术原理编写。涉及个人经历、业务数据与内部实现时，请按真实情况替换。'),created('p','','只有不完整问法的项目沿用原帖记录，回答会说明缺失的条件。页面可离线使用，原帖和技术资料链接需要网络。'));
+$('method').append(created('p','','重点题依据可见原文、原帖存档或标注出处的公开整理，按原轮次展示。整理后的问法用于复习。参考回答由本项目编写，个人经历与实测数据用自己的实际记录。'));
+if(data.anonymized){
+  $('search').placeholder='公司、岗位或题目';
+  $('access-filter').style.display='none';
+  $('method').append(created('p','','公开版可离线阅读，保留公司、岗位、轮次和来源平台。原帖对应关系由本地资料保管。'));
+}else{
+  const overview=created('a','','面经总览');overview.href='2026-09-01_to_2026-12-07-interviews.md';
+  $('related-reports').append(overview);
+  const jobs=created('a','quiet','本轮新增岗位');jobs.href='2026-12-08-job-supplement.md';
+  $('map-actions').insertBefore(jobs,$('practice-toggle'));
+  $('method').append(created('p','','本页可离线阅读。小红书原帖使用官网访问规则。入口筛选中的免登录记录是本次打开来源页的实测结果，部分网站另设全文或订阅权限。'));
+}
 if(data.focus?.description)$('method').append(created('p','',data.focus.description));
+if(!data.anonymized&&data.articles.some(a=>a.audit?.date==='2026-12-08')){
+  const auditLink=created('a','','查看 12 月 8 日逐帖复核清单');
+  auditLink.href='2026-12-08-interview-source-audit.md';
+  $('method').append(auditLink);
+}
+@@PRACTICE@@
 menu();options();update(false);
 </script>
 </body>

@@ -219,7 +219,10 @@ def contextual_anchor(pos, a, all_scores, topics):
 
 def study_data(data):
     topics=topics_from_files()
-    manual=direct_answers('visual-answers.txt') | direct_answers('case-answers.txt')
+    manual={}
+    for name in ('visual-answers.txt','case-answers.txt','detailed-answers.txt'):
+        for article_id, answers in direct_answers(name).items():
+            manual.setdefault(article_id, {}).update(answers)
     counts=Counter()
     for article in data['articles']:
         scores=[topic_scores(q,article,topics) for q in article['questions']]
@@ -228,7 +231,7 @@ def study_data(data):
             article['answerThemes']=[topics[i].name for i,_ in theme_weights.most_common(3)]
         for index, q in enumerate(article['questions']):
             text=q['text']
-            answer=manual.get(article['id'],{}).get(index)
+            answer=manual.get(article['id'],{}).get(q.get('recordId', index + 1) - 1)
             if answer:
                 if article['role'] in {'技术美术','图形渲染'}:
                     refs=[key for pattern,key in FOCUS_REF if re.search(pattern,text,re.I)]
@@ -271,7 +274,7 @@ def study_data(data):
             q['answer']=built
             counts[mode]+=1
         for q in list(article['questions']):
-            if CHITCHAT.search(q['text']) and q['answer']['mode']!='逐题详解':
+            if not article.get('audit') and CHITCHAT.search(q['text']) and q['answer']['mode']!='逐题详解':
                 counts[q['answer']['mode']]-=1
                 counts['移除原帖闲聊']+=1
                 article['questions'].remove(q)

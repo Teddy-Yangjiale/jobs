@@ -4,12 +4,15 @@
 
 ## 查岗位和面经
 
-- [下载 HTML 面经地图](reports/interview-map.html) · 在 GitHub 文件页点 **Download raw file**，下载后用浏览器打开。按岗位选面经，再按轮次展开题目和参考回答。当前收录 2,438 道题，保留面经来源及校招近岗标记。
+- [面经地图](reports/interview-map.html) · 按岗位选面经，再按轮次展开重点题和参考回答。每篇标明核对范围、来源平台和招聘类型。
+- [简历项目库](reports/resume-projects.html) · 首批 100 份简历，覆盖九个岗位方向，含 243 段项目或经历及 625 道配有参考答案的模拟题。
 - [岗位详表（2026 年 9 月 1 日至 12 月 7 日）](reports/2026-09-01_to_2026-12-07-jobs.md) · 岗位职责、任职要求和申请入口。
 - [面经总览（2026 年 9 月 1 日至 12 月 7 日）](reports/2026-09-01_to_2026-12-07-interviews.md) · 按岗位查来源与考察范围。
 - [首轮岗位表](reports/2026-12-07.md)和[首轮面经](reports/2026-12-07-interviews.md)
 
-面经地图可以离线阅读。若要打开原帖、技术资料或岗位申请页，需要联网，部分站点要求登录。岗位表是核对时的快照，申请时以原招聘页为准。
+在 GitHub 的两个 HTML 文件页分别点 **Download raw file**，放在同一个目录后用浏览器打开，两个页面可互相跳转。公开版的原图、原帖对应关系和完整 OCR 保存在本地。
+
+- **快速练习** · 在 HTML 选岗位，点「快速练习」。先口答再展开解析，标记「不会／不熟／会了」，按到期时间复习。浏览器支持时会保存进度。
 
 ## 在 Codex 继续调研
 
@@ -29,6 +32,26 @@ Copy-Item .codex/config.example.toml .codex/config.toml
 
 在 Codex 信任该项目后，新开一个项目聊天加载配置。小红书 MCP 提供 `search_notes`、`read_note` 和 `list_author_notes` 三个只读工具。搜索返回首屏可见笔记，图片题目可打开原帖核对。出现站点验证时，按浏览器里的官网提示处理。
 
+### 更新简历项目库
+
+用小红书 `search_notes` 按岗位找候选帖，候选列表写入本地的 `.local/resume-library/candidates.json`。每条包含原帖 `url` 和搜索命中的候选 `roles`，正式匹配方向由核对项目后确定。采集窗口单独保存小红书登录状态。完成官网登录后关闭窗口，再采集图片。
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install -r tools/resume_library/requirements.txt
+.\.venv\Scripts\python.exe -X utf8 xiaohongshu_mcp.py login --resume-profile
+.\.venv\Scripts\python.exe -X utf8 -m tools.resume_library.collect --limit 12
+.\.venv\Scripts\python.exe -X utf8 -m tools.resume_library.library ocr
+.\.venv\Scripts\python.exe -X utf8 -m tools.resume_library.library draft
+~~~
+
+装有中文 OCR 语言包的 Windows 也可用 `python -m tools.resume_library.library ocr --engine windows`。两个识别引擎都在本机处理图片。
+
+已有图片时，用 `python -m tools.resume_library.library stage 第一页.png 第二页.png` 按一份简历导入多页。原帖链接、图片、OCR 明细和审核稿保存在 `.local/resume-library`。
+
+在本地 `review.json` 逐份对照图片和 `ocr.json`，从项目或经历提取职责、流程和明示结果。每段经历标注 OCR 证据的 `page` 和 `line`，均从 1 起算。给技术选型标明 `explicit`、`inferred` 或 `unknown`，说明替代方案及验证方法。`simulations` 按目标岗位填写，每个岗位至少三道模拟题，每道包含 `project`（所属项目序号）、`question`、`answer`、`followUp` 和 `followUpAnswer`。
+
+检查项目描述的匿名化后，将 `anonymous_reviewed` 设为 `true`，将状态设为 `reviewed`。执行 `python -m tools.resume_library.library build`，已核对的项目和题目才会出现在 `reports/resume-projects.html`。
+
 ## 重新生成 HTML
 
 HTML 生成器、题目快照和参考回答素材位于 [`tools/interview_map`](tools/interview_map)。在项目根目录运行以下命令即可重建 `reports/interview-map.html`，重建过程使用 Python 标准库。
@@ -36,3 +59,5 @@ HTML 生成器、题目快照和参考回答素材位于 [`tools/interview_map`]
 ```powershell
 python tools/interview_map/build.py
 ```
+
+从本地来源版更新公开题目快照时，使用 `tools/interview_map/anonymize.py` 导出到单独的发布目录。用 `--key-file` 指向 `.local` 下的本机密钥，后续导出可保留公开条目的编号。

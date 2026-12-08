@@ -47,11 +47,11 @@ def valid_note_url(value: str) -> bool:
 
 
 @asynccontextmanager
-async def browser_context(*, visible: bool = False):
+async def browser_context(*, visible: bool = False, profile: Path = PROFILE):
     async with async_playwright() as playwright:
         try:
             context = await playwright.chromium.launch_persistent_context(
-                str(PROFILE),
+                str(profile),
                 channel="chrome",
                 headless=not visible,
                 args=["--disable-sync"],
@@ -241,8 +241,8 @@ async def list_author_notes(url: str, ctx: Context, limit: int = 36) -> dict[str
         return {"status": "page_unavailable", "message": "小红书作者主页加载失败。"}
 
 
-async def login() -> None:
-    async with browser_context(visible=True) as context:
+async def login(*, profile: Path = PROFILE) -> None:
+    async with browser_context(visible=True, profile=profile) as context:
         context_closed = asyncio.Event()
         context.on("close", lambda _: context_closed.set())
         page = context.pages[0] if context.pages else await context.new_page()
@@ -255,7 +255,10 @@ async def login() -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("action", nargs="?", choices=["serve", "login"], default="serve")
-    if parser.parse_args().action == "login":
-        asyncio.run(login())
+    parser.add_argument("--resume-profile", action="store_true", help="使用简历采集窗口的独立登录状态")
+    args = parser.parse_args()
+    if args.action == "login":
+        profile = PROFILE.with_name("xiaohongshu-resume-profile") if args.resume_profile else PROFILE
+        asyncio.run(login(profile=profile))
     else:
         mcp.run(transport="stdio")
