@@ -2,15 +2,20 @@
 
 这个项目整理 BOSS 直聘和企业招聘官网的实习岗位，并收录小红书、牛客等平台的面经。覆盖基础模型、后训练、视觉算法、Agent 开发、Agentic RL、技术美术、图形渲染、AI Infra 和高性能计算。
 
-## 查岗位和面经
+## 在线使用
 
-- [面经地图](reports/interview-map.html) · 按岗位选面经，再按轮次展开重点题和参考回答。每篇标明核对范围、来源平台和招聘类型。
-- [简历项目库](reports/resume-projects.html) · 首批 100 份简历，覆盖九个岗位方向，含 243 段项目或经历及 625 道配有参考答案的模拟题。
+**[打开技术实习准备站](https://teddy-yangjiale.github.io/jobs/)**，浏览器直接使用。
+
+- [面经地图](https://teddy-yangjiale.github.io/jobs/interview-map.html) · 从岗位总览进入，按公司和轮次查看题目、参考回答和快速练习。
+- [简历项目库](https://teddy-yangjiale.github.io/jobs/resume-projects.html) · 浏览 100 份匿名简历、243 段项目与经历及 625 道模拟题。
+
+## 查阅资料
+
 - [岗位详表（2026 年 9 月 1 日至 12 月 7 日）](reports/2026-09-01_to_2026-12-07-jobs.md) · 岗位职责、任职要求和申请入口。
 - [面经总览（2026 年 9 月 1 日至 12 月 7 日）](reports/2026-09-01_to_2026-12-07-interviews.md) · 按岗位查来源与考察范围。
 - [首轮岗位表](reports/2026-12-07.md)和[首轮面经](reports/2026-12-07-interviews.md)
 
-在 GitHub 的两个 HTML 文件页分别点 **Download raw file**，放在同一个目录后用浏览器打开，两个页面可互相跳转。公开版的原图、原帖对应关系和完整 OCR 保存在本地。
+离线使用时，可将 [面经地图 HTML](reports/interview-map.html) 和 [简历项目库 HTML](reports/resume-projects.html) 下载到同一个目录。原图、原帖对应关系和完整 OCR 保存在本地。
 
 - **快速练习** · 在 HTML 选岗位，点「快速练习」。先口答再展开解析，标记「不会／不熟／会了」，按到期时间复习。浏览器支持时会保存进度。
 
