@@ -10,6 +10,8 @@ from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from tools.study_math import embed_study_math
+
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = ROOT / ".local" / "resume-library"
 TEMPLATE = Path(__file__).with_name("site.html")
@@ -312,7 +314,8 @@ def build_site(intake, ocr, reviews, *, candidate_count=0):
         "decisionStatuses": STATUS,
     }
     embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return TEMPLATE.read_text(encoding="utf-8").replace("@@DATA@@", embedded)
+    template = embed_study_math(TEMPLATE.read_text(encoding="utf-8"), data)
+    return template.replace("@@DATA@@", embedded)
 
 
 def build_from_private():

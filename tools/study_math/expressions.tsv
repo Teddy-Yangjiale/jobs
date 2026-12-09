@@ -1,0 +1,67 @@
+√d_k	\sqrt{d_k}
+√dk	\sqrt{d_k}
+d_k	d_k
+`scores=(Q@Kᵀ)/√D`	\mathrm{scores}=\frac{QK^{\mathsf{T}}}{\sqrt{D}}
+score=QKᵀ/√d	\mathrm{score}=\frac{QK^{\mathsf{T}}}{\sqrt{d}}
+pi_theta/pi_old	\frac{\pi_\theta}{\pi_{\mathrm{old}}}
+`(Rᵢ−mean(R))/(std(R)+ε)`	\frac{R_i-\operatorname{mean}(R)}{\operatorname{std}(R)+\epsilon}
+`yᵢ=xᵢ γᵢ / sqrt(mean(x²)+ε)`	y_i=\frac{x_i\gamma_i}{\sqrt{\operatorname{mean}(x^2)+\epsilon}}
+`KL(P||Q)=Σ P log(P/Q)`	\mathrm{KL}(P\Vert Q)=\sum_x P(x)\log\frac{P(x)}{Q(x)}
+`KL(teacher||student)`	\mathrm{KL}(\mathrm{teacher}\Vert\mathrm{student})
+`KL(student||teacher)`	\mathrm{KL}(\mathrm{student}\Vert\mathrm{teacher})
+`E_{x,y~π_s} Σₜ mₜ·KL(p_T(.|x,y_<t)||p_s(.|x,y_<t))`	\mathbb{E}_{x,y\sim\pi_s}\sum_t m_t\,\mathrm{KL}\bigl(p_T(\cdot\mid x,y_{<t})\Vert p_s(\cdot\mid x,y_{<t})\bigr)
+`E_{y~π_S}Σₜ mₜ KL(p_T(·|x,y_<t)||p_S(·|x,y_<t))`	\mathbb{E}_{y\sim\pi_S}\sum_t m_t\,\mathrm{KL}\bigl(p_T(\cdot\mid x,y_{<t})\Vert p_S(\cdot\mid x,y_{<t})\bigr)
+KL=E_p[log p−log q]	\mathrm{KL}=\mathbb{E}_p[\log p-\log q]
+KL=E_q[log q−log p]	\mathrm{KL}=\mathbb{E}_q[\log q-\log p]
+`Δ=(logπθ(y+)-logπθ(y−))−(logπref(y+)-logπref(y−))`	\Delta=\bigl(\log\pi_\theta(y^+)-\log\pi_\theta(y^-)\bigr)-\bigl(\log\pi_{\mathrm{ref}}(y^+)-\log\pi_{\mathrm{ref}}(y^-)\bigr)
+`-log σ(βΔ)`	-\log\sigma(\beta\Delta)
+`r=exp(logπθ−logπold)`	r=\exp\bigl(\log\pi_\theta-\log\pi_{\mathrm{old}}\bigr)
+`min(rA,clip(r,1−ε,1+ε)A)`	\min\bigl(rA,\operatorname{clip}(r,1-\epsilon,1+\epsilon)A\bigr)
+`δₜ=rₜ+γV(sₜ₊₁)−V(sₜ)`	\delta_t=r_t+\gamma V(s_{t+1})-V(s_t)
+`Aₜ=Σₖ(γλ)^k δₜ₊ₖ`	A_t=\sum_k(\gamma\lambda)^k\,\delta_{t+k}
+`Aₜ+V(sₜ)`	A_t+V(s_t)
+`W'=W+(α/r)BA`	W'=W+\frac{\alpha}{r}BA
+`θ←θ−ηg`	\theta\gets\theta-\eta g
+`m=max(m₁,m₂)`	m=\max(m_1,m_2)
+`l=e^(m₁−m)l₁+e^(m₂−m)l₂`	\ell=e^{m_1-m}\ell_1+e^{m_2-m}\ell_2
+M=max(m_i)	M=\max_i m_i
+l=Σ l_i exp(m_i−M)	\ell=\sum_i\ell_i\exp(m_i-M)
+o=Σ o_i exp(m_i−M)	o=\sum_i o_i\exp(m_i-M)
+R(p)ᵀR(q)=R(q−p)	R(p)^{\mathsf{T}}R(q)=R(q-p)
+RRF score=Σ 1/(k+rank)	\mathrm{score}_{\mathrm{RRF}}=\sum_i \frac{1}{k+\mathrm{rank}_i}
+Σ_v 1/(depth(v)+1)	\sum_v\frac{1}{\operatorname{depth}(v)+1}
+dp[i]=Σ dp[i−j]	\mathrm{dp}[i]=\sum_{j=1}^{\min(i,k)}\mathrm{dp}[i-j]
+1≤j≤min(i,k)	1\le j\le \min(i,k)
+m(m+1)/2≥N	\frac{m(m+1)}{2}\ge N
+y_hat=Xw+b	\hat y=Xw+b
+J=mean((y_hat−y)^2)/2	J=\frac{\operatorname{mean}((\hat y-y)^2)}{2}
+e=X_b w+b−y_b	e=X_b w+b-y_b
+dw=X_bᵀe/B	\mathrm{d}w=\frac{X_b^{\mathsf{T}}e}{B}
+db=sum(e)/B	\mathrm{d}b=\frac{\sum_i e_i}{B}
+`e=Xw+b−y`	e=Xw+b-y
+`2Xᵀe/n`	\frac{2X^{\mathsf{T}}e}{n}
+`2mean(e)`	2\operatorname{mean}(e)
+`1/(depth+1)`	\frac{1}{\mathrm{depth}+1}
+α+β+γ=1	\alpha+\beta+\gamma=1
+αa₀+βa₁+γa₂	\alpha a_0+\beta a_1+\gamma a_2
+a=(Σ λᵢ aᵢ/wᵢ)/(Σ λᵢ/wᵢ)	a=\frac{\sum_i\lambda_i a_i/w_i}{\sum_i\lambda_i/w_i}
+`max(R·V,0)^n`	\max(R\cdot V,0)^n
+`max(N·H,0)^m`	\max(N\cdot H,0)^m
+`H=normalize(L+V)`	H=\operatorname{normalize}(L+V)
+H=normalize(L+V)	H=\operatorname{normalize}(L+V)
+`R·V`	R\cdot V
+`N·H`	N\cdot H
+`B=sign·cross(N,T)`	B=\mathrm{sign}\cdot\operatorname{cross}(N,T)
+`T *= exp(-σₜ·Δs)`	T\gets T\exp(-\sigma_t\cdot\Delta s)
+`|m+t*d|²=r²`	\lVert m+t d\rVert^2=r^2
+`t≥0`	t\ge 0
+`floor((n−kernel)/stride)+1`	\left\lfloor\frac{n-\mathrm{kernel}}{\mathrm{stride}}\right\rfloor+1
+`2(p−1)/p × N`	\frac{2(p-1)}{p}\times N
+2×L×H_kv×d_head×字节数	2\times L\times H_{\mathrm{kv}}\times d_{\mathrm{head}}\times\text{字节数}
+50,000×2×H_kv×d_head×dtype_bytes	50{,}000\times 2\times H_{\mathrm{kv}}\times d_{\mathrm{head}}\times\mathrm{dtype\_bytes}
+C_in×K_h×K_w	C_{\mathrm{in}}\times K_h\times K_w
+C_out	C_{\mathrm{out}}
+2MNK	2MNK
+PPL=exp(平均 NLL)	\mathrm{PPL}=\exp(\text{平均 NLL})
+K=1	K=1
+K=4	K=4

@@ -87,6 +87,8 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 .subhead{margin:12px 0 2px;font-size:13px;color:var(--accent)}
 .answer .context,.answer .hint{background:#f1f6f0;padding:7px 10px;border-left:2px solid #829f8c;font-size:12px;color:#385246}
 .answer pre{background:#edf2ec;border:1px solid var(--line);padding:10px;overflow:auto;max-width:100%;white-space:pre;font-size:13px;line-height:1.5}
+.study-math{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;font-weight:400}
+.study-math-block{display:block;margin:.5em 0}
 .answer .references{font-size:12px;margin-top:9px}
 .empty{border:1px solid var(--line);padding:16px;border-radius:8px;background:#fff;color:var(--muted);margin-top:15px}
 .method{border-top:1px solid var(--line);padding-top:13px;margin-top:28px;color:var(--muted);font-size:13px}
@@ -159,6 +161,7 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 'use strict';
 const $=id=>document.getElementById(id);
 const data=JSON.parse($('data').textContent);
+@@STUDY_TEXT@@
 $('date-range').textContent=data.range;
 const isMain=q=>!q.auditState||['direct','paraphrase','followup'].includes(q.auditState);
 const mainCount=questions=>questions.filter(({q})=>isMain(q)).length;
@@ -177,6 +180,7 @@ const auditLabels={
 };
 const publicAccess='本次无需登录即打开';
 const created=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
+const prose=(tag,cls,value)=>{const n=created(tag,cls);n.append(studyText(value));return n};
 const btn=(label,cls,action)=>{const n=created('button',cls,label);n.type='button';n.addEventListener('click',action);return n};
 const link=(label,url)=>{const n=created('a','',label);n.href=url;n.target='_blank';n.rel='noopener noreferrer';return n};
 const unique=items=>Array.from(new Set(items.filter(Boolean)));
@@ -288,17 +292,17 @@ function answerPanel(q){
   if(q.auditState==='pending')out.append(created('p','context','目前保留作备考线索。可见正文与这条旧问法还无法充分对应。'));
   if(q.auditState==='practice')out.append(created('p','mode','来自公开题库或复习材料。'));
   const references=new Set(answer.refs||[]);
-  if(answer.anchor)out.append(created('p','context','承接同轮的问题 · '+answer.anchor));
-  if(answer.text)for(const paragraph of answer.text.split(/\|\|/))out.append(created('p','',paragraph));
+  if(answer.anchor)out.append(prose('p','context','承接同轮的问题 · '+answer.anchor));
+  if(answer.text)out.append(studyText(answer.text,true));
   const topics=answer.topics||[];
   for(const i of topics){
     const {title,text,code,language,refs}=data.answerTopics[i];
     if(topics.length>1)out.append(created('h3','subhead',title));
-    out.append(created('p','',text));
+    out.append(studyText(text,true));
     if(code){const pre=created('pre');const snippet=created('code','',code);snippet.dataset.language=language;pre.append(snippet);out.append(pre);}
     for(const url of refs)references.add(url);
   }
-  if(answer.hint)out.append(created('p','hint',answer.hint));
+  if(answer.hint)out.append(prose('p','hint',answer.hint));
   if(references.size){
     const row=created('div','links references');row.setAttribute('aria-label','技术资料');
     for(const key of references){const ref=data.answerReferences[key];if(ref)row.append(link(ref[0],ref[1]));}
@@ -318,7 +322,7 @@ function questionsInRound(questions){
 function questionBlock({q,i},opened){
   const detail=created('details','question');detail.open=opened;detail.id=`question-${q.recordId||i+1}`;detail.tabIndex=-1;
   const summary=created('summary');
-  const title=created('span','',q.text);
+  const title=prose('span','',q.text);
   if(q.followup||q.auditState==='followup')title.prepend(created('span','follow-tag','追问'));
   summary.append(created('span','q-number',String(i+1).padStart(2,'0')),title);
   detail.append(summary,answerPanel(q));
@@ -344,7 +348,7 @@ function auditPanel(a,questions){
     const list=created('ul','shortlist');list.setAttribute('aria-label','本篇优先复习题');
     for(const {q} of featured){
       const item=btn('','short-item',()=>jumpToQuestion(q.recordId));
-      item.append(created('small','',q.round),created('span','',q.text));
+      item.append(created('small','',q.round),prose('span','',q.text));
       const li=created('li');li.append(item);list.append(li);
     }
     audit.append(list);

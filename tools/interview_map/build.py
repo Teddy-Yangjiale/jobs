@@ -3,11 +3,15 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 
 from study_answers import study_data
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.study_math import embed_study_math
+
 SNAPSHOT = HERE / "interviews.json"
 REPORT = ROOT / "reports" / "interview-map.html"
 
@@ -60,7 +64,7 @@ def build_map(data, output=REPORT):
     embedded = embedded.replace("<", "\\u003c")
     template = (HERE / "study.html").read_text(encoding="utf-8")
     practice = (HERE / "practice.js").read_text(encoding="utf-8")
-    html = template.replace("@@PRACTICE@@", practice).replace("@@DATA@@", embedded)
+    html = embed_study_math(template, study).replace("@@PRACTICE@@", practice).replace("@@DATA@@", embedded)
     output.write_text(html, encoding="utf-8", newline="\n")
     return study
 

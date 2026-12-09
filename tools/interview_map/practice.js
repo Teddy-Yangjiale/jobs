@@ -129,7 +129,7 @@ function practiceCard(item){
   card.id='practice-card';
   card.tabIndex=-1;
   const context=[a.company,q.round,practice.position+1+'/'+practice.queue.length].join(' · ');
-  card.append(created('p','path',context),created('h2','practice-question',q.text));
+  card.append(created('p','path',context),prose('h2','practice-question',q.text));
   if(practice.revealed){
     card.append(answerPanel(q));
     const assessment=created('div','practice-actions');

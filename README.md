@@ -54,9 +54,10 @@ Copy-Item .codex/config.example.toml .codex/config.toml
 
 ## 重新生成 HTML
 
-HTML 生成器、题目快照和参考回答素材位于 [`tools/interview_map`](tools/interview_map)。在项目根目录运行以下命令即可重建 `reports/interview-map.html`，重建过程使用 Python 标准库。
+HTML 生成器、题目快照和参考回答素材位于 [`tools/interview_map`](tools/interview_map)。安装项目依赖后，在项目根目录运行以下命令即可重建 `reports/interview-map.html`。生成的 HTML 内置公式，可离线使用。
 
 ```powershell
+python -m pip install -r requirements.txt
 python tools/interview_map/build.py
 ```
 

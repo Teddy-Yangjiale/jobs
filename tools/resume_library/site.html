@@ -62,6 +62,8 @@
       .filters button{width:auto;font-size:.84rem;padding:6px 8px}
       .filters button .count{margin-left:3px}
     }
+    .study-math{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;font-weight:400}
+    .study-math-block{display:block;margin:.5em 0}
   </style>
 </head>
 <body>
@@ -89,6 +91,7 @@
   <script type="application/json" id="dataset">@@DATA@@</script>
   <script>
     const data = JSON.parse(document.getElementById("dataset").textContent);
+    @@STUDY_TEXT@@
     const filters = document.getElementById("filters");
     const search = document.getElementById("search");
     const list = document.getElementById("list");
@@ -106,7 +109,7 @@
 
     function labeled(label, value, className) {
       const node = element("p", "", className);
-      node.append(element("strong", label), " ", value);
+      node.append(element("strong", label), " ", studyText(value));
       return node;
     }
 
@@ -153,8 +156,12 @@
     function renderQuestion(item, caseItem) {
       const drill = element("details", "", "drill");
       const follow = element("details");
-      follow.append(element("summary", "追问 · " + item.followUp), labeled("追问参考答案", item.followUpAnswer));
-      drill.append(element("summary", item.question), labeled("对应项目", caseItem.projects[item.project - 1].name, "meta"),
+      const title = element("summary");
+      title.append(studyText(item.question));
+      const followTitle = element("summary");
+      followTitle.append(studyText("追问 · " + item.followUp));
+      follow.append(followTitle, labeled("追问参考答案", item.followUpAnswer));
+      drill.append(title, labeled("对应项目", caseItem.projects[item.project - 1].name, "meta"),
         labeled("参考答案", item.answer), follow);
       return drill;
     }
@@ -174,8 +181,9 @@
       if (item.edited) source.push("编辑于 " + item.edited);
       if (item.partialDate) source.push(item.partialDate + "（年份待核对）");
       if (!item.posted && !item.partialDate?.startsWith("发布于")) source.push("发布日期待核对");
-      panel.append(element("h2", item.title), element("p", [...source, ...item.roles].join(" · "), "meta"),
-        element("p", item.summary, "intro"));
+      const intro = element("p", "", "intro");
+      intro.append(studyText(item.summary));
+      panel.append(element("h2", item.title), element("p", [...source, ...item.roles].join(" · "), "meta"), intro);
       const projects = element("section", "", "block");
       projects.append(element("h2", "项目与经历"));
       for (const project of item.projects) projects.append(renderProject(project));
