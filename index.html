@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按技术岗位查面经、练习题目，并浏览匿名简历中的项目和技术选型。">
+  <title>技术实习准备</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Microsoft YaHei", sans-serif;
+      color: #172b25;
+      background: #f2f5f0;
+    }
+    body { margin: 0; }
+    main { width: min(52rem, calc(100% - 2.5rem)); margin: 0 auto; padding: 12vh 0 3rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0; letter-spacing: -.035em; }
+    .intro { color: #475b52; margin: .65rem 0 2rem; line-height: 1.7; }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+    a {
+      display: grid;
+      gap: .5rem;
+      padding: 1.5rem;
+      border: 1px solid #c7d6cd;
+      border-radius: .75rem;
+      background: #fff;
+      color: #174a3f;
+      text-decoration: none;
+    }
+    a:hover { background: #f8fcf8; border-color: #4c7e6c; }
+    a:focus-visible { outline: 3px solid #2c6759; outline-offset: 3px; }
+    a span { color: #475b52; line-height: 1.6; }
+    strong { font-size: 1.3rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>技术实习准备</h1>
+    <p class="intro">按岗位查面经和参考答案，结合真实简历中的项目练习技术追问。</p>
+    <nav aria-label="备考资料">
+      <a href="interview-map.html">
+        <strong>面经地图</strong>
+        <span>按公司、岗位和轮次阅读面经，打开快速练习。</span>
+      </a>
+      <a href="resume-projects.html">
+        <strong>简历项目库</strong>
+        <span>浏览匿名项目经历，查看技术选型、模拟题及追问答案。</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
