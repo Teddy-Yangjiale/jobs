@@ -1,4 +1,24 @@
 {
+  "video-editing": {
+    "title": "Wan VACE 用视频、掩膜与参考图做局部编辑",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "Diffusers 的 WanVACEPipeline 可以接收视频、掩膜与参考图作为条件。先对齐帧数、分辨率与掩膜坐标，再在目标范围内编辑。",
+    "verification": "用同一视频和 seed，比较不同时间窗、边界与无掩膜基线。分别评目标内容、保留区及跨帧稳定性。",
+    "followup": "输入有遮挡或主体快速移动时，先检查逐帧掩膜与时间边界；生成结果不等同保留区像素完全一致。",
+    "source": ["Diffusers Wan VACE 文档", "https://huggingface.co/docs/diffusers/api/pipelines/wan#diffusers.WanVACEPipeline"]
+  },
+  "mmdit": {
+    "title": "Stable Diffusion 3 的分模态参数与联合注意力",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "MMDiT 分别参数化图像和文本流，再用联合注意力传递信息，图像分支承担去噪预测。报告包含文字和图像组合上的评测。",
+    "verification": "固定初始噪声、采样器与步数，换掉文本条件或限制跨模态交互，核对构图、书写和生成耗时的变化。",
+    "followup": "分流参数不等于信息隔离，联合注意力的计算成本仍随两路 token 总量变化。",
+    "source": ["Stable Diffusion 3 MMDiT 论文", "https://arxiv.org/abs/2403.03206"]
+  },
   "judge": {
     "title": "MT-Bench 裁判与人工对照",
     "roles": [],

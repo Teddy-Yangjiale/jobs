@@ -8,10 +8,10 @@ FIELDS = ("why", "implementation", "diagnosis", "verification", "spoken")
 BASE = Path(__file__).resolve().parent
 
 
-def load_post_training_answers():
+def load_walkthroughs(filename):
     answers = {}
     group = None
-    for number, line in enumerate((BASE / "post-training-answers.txt").read_text(encoding="utf-8").splitlines(), 1):
+    for number, line in enumerate((BASE / filename).read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
         heading = re.fullmatch(r"\[([^\]]+)\]", line)
@@ -20,10 +20,10 @@ def load_post_training_answers():
             continue
         parts = [part.strip() for part in line.split("｜")]
         if not group or len(parts) != len(FIELDS) + 2 or not all(parts) or not parts[0].isdigit():
-            raise ValueError(f"Invalid post-training answer at line {number}")
+            raise ValueError(f"Invalid answer in {filename} at line {number}")
         key = group, int(parts[0])
         if key in answers:
-            raise ValueError(f"Duplicate post-training answer for {key}")
+            raise ValueError(f"Duplicate answer for {key} in {filename}")
         answers[key] = {
             "mode": "逐题详解",
             "development": parts[1],
