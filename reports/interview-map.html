@@ -164,7 +164,7 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
   <main id="main"><div class="content">
     <div class="map-actions" id="map-actions">
       <a class="quiet site-home" href="https://teddy-yangjiale.github.io/jobs/">返回网站首页</a>
-      <a class="quiet" href="resume-projects.html">简历项目库</a>
+      <a class="quiet" id="resume-library-link" href="resume-projects.html">简历项目库</a>
       <button id="practice-toggle" type="button" class="quiet" aria-controls="practice" aria-pressed="false">快速练习</button>
     </div>
     <div id="practice" hidden></div>
@@ -266,6 +266,7 @@ function menu(){
 }
 function syncNavigation(){
   const home=!state.role;
+  $('resume-library-link').hash=home?'':new URLSearchParams({role:state.role}).toString();
   document.body.classList.toggle('home-mode',home);
   $('home-nav').setAttribute('aria-current',String(home));
   $('interview-index').hidden=home;

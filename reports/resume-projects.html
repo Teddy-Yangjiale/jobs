@@ -71,7 +71,7 @@
     <header class="header">
       <nav class="header-links" aria-label="站点导航">
         <a href="https://teddy-yangjiale.github.io/jobs/">返回网站首页</a>
-        <a href="interview-map.html">返回面经地图</a>
+        <a id="interview-map-link" href="interview-map.html">返回面经地图</a>
       </nav>
       <h1>简历项目库</h1>
       <p class="muted">按目标岗位看项目、经历和技术选型，再用项目追问练习面试。</p>
@@ -141,6 +141,7 @@ function studyText(value, paragraphs = false) {
 }
 
     const filters = document.getElementById("filters");
+    const interviewMapLink = document.getElementById("interview-map-link");
     const search = document.getElementById("search");
     const list = document.getElementById("list");
     const panel = document.getElementById("panel");
@@ -176,6 +177,7 @@ function studyText(value, paragraphs = false) {
     }
 
     function renderFilters() {
+      interviewMapLink.hash = role === allRoles ? "" : new URLSearchParams({ role }).toString();
       filters.replaceChildren();
       for (const name of [allRoles, ...data.roles]) {
         const count = name === allRoles ? data.cases.length : data.cases.filter(item => item.roles.includes(name)).length;
