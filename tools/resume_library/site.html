@@ -15,7 +15,7 @@
     :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .shell{max-width:1400px;margin:0 auto;padding:26px clamp(16px,4vw,56px) 48px}
     .header{border-bottom:1px solid var(--line);padding:0 0 21px;margin-bottom:22px}
-    .header a{display:inline-block;font-size:.88rem;margin-bottom:13px}
+    .header-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:13px;font-size:.88rem}
     h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.04em}
     h2,h3,h4,p{margin:0}
     h2{font-size:1.35rem;line-height:1.35}
@@ -69,7 +69,10 @@
 <body>
   <div class="shell">
     <header class="header">
-      <a href="interview-map.html">返回面经地图</a>
+      <nav class="header-links" aria-label="站点导航">
+        <a href="https://teddy-yangjiale.github.io/jobs/">返回网站首页</a>
+        <a href="interview-map.html">返回面经地图</a>
+      </nav>
       <h1>简历项目库</h1>
       <p class="muted">按目标岗位看项目、经历和技术选型，再用项目追问练习面试。</p>
       <p id="metrics" class="metrics" aria-label="试点进展"></p>
