@@ -3,6 +3,8 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
+from development_cases import QUESTION_STATES, load_cases, load_expanded_answers, public_case, select_case
+
 BASE = Path(__file__).parent
 
 REFERENCES = {
@@ -219,6 +221,8 @@ def contextual_anchor(pos, a, all_scores, topics):
 
 def study_data(data):
     topics=topics_from_files()
+    development_cases=load_cases()
+    expanded_answers=load_expanded_answers()
     manual={}
     for name in ('visual-answers.txt','case-answers.txt','detailed-answers.txt'):
         for article_id, answers in direct_answers(name).items():
@@ -231,7 +235,14 @@ def study_data(data):
             article['answerThemes']=[topics[i].name for i,_ in theme_weights.most_common(3)]
         for index, q in enumerate(article['questions']):
             text=q['text']
-            answer=manual.get(article['id'],{}).get(q.get('recordId', index + 1) - 1)
+            expanded=next((body for prefix, body in expanded_answers if text.startswith(prefix)), None)
+            topical_index=next(iter(scores[index]), None)
+            primary_topic=topics[topical_index].name if topical_index is not None and scores[index][topical_index]>=8 else ''
+            development='' if UNAVAILABLE.search(text) else select_case(q,article['role'],primary_topic,development_cases)
+            extra={'development':development} if development else {}
+            if q.get('auditState','direct') not in QUESTION_STATES|{'pending'}:
+                expanded=None
+            answer=expanded or manual.get(article['id'],{}).get(q.get('recordId', index + 1) - 1)
             if answer:
                 if article['role'] in {'技术美术','图形渲染'}:
                     refs=[key for pattern,key in FOCUS_REF if re.search(pattern,text,re.I)]
@@ -241,7 +252,9 @@ def study_data(data):
                         refs.append('qwen35')
                     if 'LangGraph' in text or 'Command(resume=' in answer:
                         refs.append('langgraph')
-                q['answer']={'mode':'逐题详解','text':answer,'refs':refs}
+                q['answer']={'mode':'逐题详解','text':answer,'refs':refs,**extra}
+                if expanded:
+                    q['answer']['expanded']=True
                 counts['逐题详解']+=1
                 continue
             selected=chosen_topics(scores[index],topics,q)
@@ -260,7 +273,7 @@ def study_data(data):
             else:
                 mode='项目作答示例' if personal and len(text)>12 else '条件式作答'
                 sections=[]
-            built={'mode':mode}
+            built={'mode':mode,**extra}
             if sections:
                 built['topics']=sections
                 if mode=='结合前后题':
@@ -280,5 +293,6 @@ def study_data(data):
                 article['questions'].remove(q)
     data['answerTopics']=[{'title':t.name,'text':t.text,'code':t.code,'language':t.language,'refs':REF_MATCH.get(t.name,())} for t in topics]
     data['answerReferences']=REFERENCES
+    data['developmentCases']={key:public_case(case) for key,(case,_,_) in development_cases.items()}
     data['answerCounts']=dict(counts)
     return data

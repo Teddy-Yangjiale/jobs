@@ -90,6 +90,10 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 .study-math{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;font-weight:400}
 .study-math-block{display:block;margin:.5em 0}
 .answer .references{font-size:12px;margin-top:9px}
+.development-case{margin:14px 0 5px;padding:10px 13px;border:1px solid #d7e4da;border-radius:7px;background:#f4f8f3}
+.development-case h3{margin:0;font-size:14px;color:var(--accent)}
+.development-case .label{font-weight:650;color:var(--accent);margin-right:.5em}
+.development-case a{font-size:12px}
 .empty{border:1px solid var(--line);padding:16px;border-radius:8px;background:#fff;color:var(--muted);margin-top:15px}
 .method{border-top:1px solid var(--line);padding-top:13px;margin-top:28px;color:var(--muted);font-size:13px}
 .method p{max-width:85ch}
@@ -335,6 +339,18 @@ function answerPanel(q){
     out.append(studyText(text,true));
     if(code){const pre=created('pre');const snippet=created('code','',code);snippet.dataset.language=language;pre.append(snippet);out.append(pre);}
     for(const url of refs)references.add(url);
+  }
+  const example=data.developmentCases?.[answer.development];
+  if(example){
+    const section=created('section','development-case');
+    section.append(created('h3','','开发案例 · '+example.title));
+    for(const [label,value] of [['实现',example.implementation],['建议复现',example.verification],['追问与边界',example.followup]]){
+      const paragraph=created('p');
+      paragraph.append(created('span','label',label),studyText(value));
+      section.append(paragraph);
+    }
+    section.append(link(example.source[0],example.source[1]));
+    out.append(section);
   }
   if(answer.hint)out.append(prose('p','hint',answer.hint));
   if(references.size){

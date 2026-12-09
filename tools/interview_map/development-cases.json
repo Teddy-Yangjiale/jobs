@@ -1,0 +1,528 @@
+{
+  "sft-mask": {
+    "title": "TRL 对话 SFT 的标签掩码",
+    "roles": ["基础模型", "后训练", "视觉算法", "Agentic RL"],
+    "match": "手撕.{0,12}SFT.{0,8}loss|assistant.only|分段.{0,8}(?:loss|mask)|action.{0,12}response.{0,12}loss|SFT.{0,18}(?:mask|目标函数|数据|样本|指标|token)",
+    "topics": ["SFT 数据和优化", "语言建模损失、PPL 和 Mask", "动作与自然语言分段损失"],
+    "implementation": "TRL 支持 prompt-completion 和多轮对话。assistant-only 模式依靠对话模板的生成区间产出掩码。开发时把 system、user、tool observation 和 padding 的监督标签置为 -100。助手生成的工具参数和最终回答可以拆为两类有效标签，各自统计 token 数和损失。",
+    "verification": "用一条含两次工具调用的日志打印位置、角色、token、label。手工计算有效位置的交叉熵，检查自回归右移只发生一次。再测末轮截断、通用停止符与两条样本拼接，确认第二条不会误用第一条上下文。",
+    "followup": "loss 下降时，分别测工具可执行率和最终任务正确率。如果只增加格式合规，先核对训练有效 token 和评测评分器，再谈能力变化。",
+    "source": ["TRL SFT 实现与配置", "https://huggingface.co/docs/trl/sft_trainer"]
+  },
+  "lora": {
+    "title": "PEFT 的 LoRA adapter 保存与部署",
+    "roles": ["基础模型", "后训练", "视觉算法", "Agentic RL"],
+    "match": "\\bq?lora\\b|低秩微调|低秩分支",
+    "topics": ["LoRA 微调"],
+    "implementation": "PEFT 给命中的线性层挂低秩分支，保留基座参数，更新 adapter。默认无操作初始化一侧随机、另一侧为零。开发时要将基座 revision、target_modules 和 tokenizer 与 adapter 一起登记，推理服务才能加载到相同位置。合并前后用同精度和相同输入对照 logits。",
+    "verification": "第一轮打印可训练参数的层名与数目，跑一个 step 后检查两类参数哪些发生更新。用同一基座评估 adapter 加载和合并路径，记录差异、峰值显存以及重载后的输出。做 rank 消融时固定数据、训练和验证设置。",
+    "followup": "QLoRA 主要降低冻结基座的权重存储开销，长序列激活仍可能决定峰值。先分阶段读显存，再考虑 checkpointing、序列长度与 microbatch。",
+    "source": ["PEFT LoRA 文档", "https://huggingface.co/docs/peft/main/package_reference/lora"]
+  },
+  "dpo": {
+    "title": "TRL DPO 的偏好对与参考模型",
+    "roles": ["基础模型", "后训练", "视觉算法", "Agentic RL"],
+    "match": "\\bdpo\\b|偏好对如何|偏好数据怎么",
+    "topics": ["DPO 与偏好对"],
+    "implementation": "DPOTrainer 按同一 prompt 的 chosen 和 rejected 读取 completion log-prob，并拿固定 reference 做相对比较。一个训练对提供四个条件对数概率。工程里先核验两边是同一个上下文、截断仍保留回答、参考模型固定在预期 checkpoint，再观察优化。",
+    "verification": "挑一条长度相近的回答对手算四个 log-prob。交换两条标签，检查 loss 是否按方向变化。在独立集同时记录 chosen 与 rejected 的绝对 log-prob、回答长度、正确率及盲评偏好。",
+    "followup": "如果 chosen、rejected 概率都下降，margin 仍可能增大。先排查长度、模板和数据质量，用等长对照或受控 SFT 辅助项验证原因。",
+    "source": ["TRL DPO Trainer 源码", "https://github.com/huggingface/trl/blob/main/trl/trainer/dpo_trainer.py"]
+  },
+  "rollout-alignment": {
+    "title": "TRL 异步 GRPO 的生成端与训练端对账",
+    "roles": ["后训练", "Agentic RL", "AI Infra", "高性能计算"],
+    "match": "训推一致|logprob.{0,12}(?:不一致|对齐|偏差)|异步.{0,10}(?:GRPO|rollout)|rollout.{0,12}(?:异步|策略版本|加速)",
+    "topics": ["Rollout、训推一致与框架", "Agentic RL 的推理与训练吞吐", "训练环境、异步流水与成本"],
+    "implementation": "TRL 异步实现记录生成端 log-prob 作为旧策略，并将训练端重算结果放进重要性比率。任务流水线把请求生成、奖励判定和优化更新分开。记录 policy_version、原始 token IDs、生成端 log-prob、答案截断与有监督的动作掩码，重放时才能逐 token 对齐。",
+    "verification": "先冻结权重和输入，用零版本差的 rollout 比较生成、重算的逐 token log-prob。若此时仍有偏差，核对 dtype、模板、温度和推理后处理。随后只改权重同步间隔，统计 staleness 分布、ratio、有效训练 token 和独立成功率。",
+    "followup": "采样 tokens/s 上去之后，过旧轨迹可能被丢弃。要分开报告生成吞吐和真正贡献梯度的吞吐，并检查训练成本和收敛。",
+    "source": ["TRL 异步 GRPO 实现说明", "https://github.com/huggingface/trl/blob/main/docs/source/async_grpo_trainer.md"]
+  },
+  "dapo": {
+    "title": "DAPO 的组采样与长输出处理",
+    "roles": ["基础模型", "后训练", "视觉算法", "Agentic RL"],
+    "match": "\\bdapo\\b|动态采样",
+    "topics": ["DAPO、GSPO、Dr.GRPO"],
+    "implementation": "DAPO 把动态采样、非对称 clip、token 粒度的损失聚合和超长处理放入同一训练系统。动态采样筛除组内准确率为零或满分的题组，并采更多候选以凑够有效组。token 粒度聚合改变长短回答在同一批次中的相对权重。",
+    "verification": "每次只开一项，固定基座和评测，分别对齐生成预算和训练有效 token。报告全对、全错和混合组比例、截断率、输出长度分布及样本吞吐。模型遇到截断时，用更长独立评测区分推理能力不足与生成预算不足。",
+    "followup": "丢组会改变训练的题目难度分布，采样花费也会上升。给出按题目难度分层的结果，以及每步到底多用了多少生成样本。",
+    "source": ["DAPO 论文与消融", "https://arxiv.org/abs/2503.14476"]
+  },
+  "grpo": {
+    "title": "TRL GRPO 的组内奖励与实际训练信号",
+    "roles": ["基础模型", "后训练", "视觉算法", "Agentic RL"],
+    "match": "手撕.{0,10}grpo|全零奖励|group size|组内(?:奖励|优势|全同)|reward.{0,12}(?:方差|集中)",
+    "topics": ["GRPO 和组内相对优势", "SFT 转 RL 与全零奖励", "PPO、旧策略与重要性比率", "低方差奖励与组内采样", "RL 稳定性与监控"],
+    "implementation": "TRL 对同题的多条 completion 分别打分，按组计算相对优势。实现时一条轨迹要保留 prompt、终态奖励、有效动作 token 和生成侧信息。frac_reward_zero_std 用于发现组内奖励全同。此时居中的任务优势为零，配置中的 KL 等项仍需单独核对。",
+    "verification": "先用四条输出手算一组全错、全对和正负混合的奖励。再抽查全错是不是解析失败、超长或确实太难。逐步对比每组方差、平均输出长度、奖励各分项和独立答案正确率。",
+    "followup": "组规模加倍会改采样成本和有效组比例。用相同总生成 token 对比，并确认奖励提升没有只来自更容易被解析的答案。",
+    "source": ["TRL GRPO 目标与训练指标", "https://huggingface.co/docs/trl/grpo_trainer"]
+  },
+  "distillation": {
+    "title": "GKD 让教师评价学生真正访问到的前缀",
+    "roles": ["基础模型", "后训练", "视觉算法", "Agentic RL", "高性能计算"],
+    "match": "\\b(?:opd|opsd|gkd)\\b|在线蒸馏|on.policy.{0,8}蒸馏|teacher.{0,14}(?:蒸馏|student)|forward kl|reverse kl",
+    "topics": ["OPD、离线蒸馏与自蒸馏", "蒸馏指标下降与复读", "KL 散度方向"],
+    "implementation": "GKD 可以混合固定序列与学生自己的生成序列，并在对应前缀上让教师给 token 分布。实现时先固定教师，再对齐 tokenizer、prompt、有效 token 位置和教师支持集。学生写错中间步骤后仍需要监督，学生访问到的状态正是离线数据容易遗漏的地方。",
+    "verification": "固定教师、学生起点、训练 token 和推理设置，分别测教师离线样本与学生在线轨迹。用同一序列记录首个分歧 token、目标分布、尾部概率质量与终态正确率。对照全词表、Top-k 重归一和单动作估计。",
+    "followup": "跨 tokenizer 时直接按 token 下标对齐会比较不同事件。教师若只提供文本输出，可以做轨迹蒸馏或 SFT，完整分布的 KL 需要额外可得的教师信号。",
+    "source": ["GKD 论文与实验", "https://arxiv.org/abs/2306.13649"]
+  },
+  "pretrain-data": {
+    "title": "Dolma 的文档管线和预训练数据审计",
+    "roles": ["基础模型", "后训练", "视觉算法"],
+    "match": "预训练.{0,12}(?:数据|配比|过滤|去重)|语料.{0,12}(?:清洗|配比|污染)",
+    "topics": ["预训练流程", "预训练数据配比", "训练清洗、数据配方与安全", "测试集、采样策略和防污染"],
+    "topic_match": "训练|语料|清洗|去重|数据构建|数据集|污染",
+    "implementation": "Dolma 提供对文档做标注、过滤和混合的工具，支持从多来源语料构造训练集。生产时给原始文档记录来源和版本，经过规则及标签选取，再按来源、语种和领域统计过滤前后的有效 token。去重放在划分与训练消费前核查。",
+    "verification": "先抽查边缘文档是否被误删，再按来源测近重复比与域分布。比较配方时固定 tokenizer、训练 token 和优化设置，同时记录每个域的 loss、独立基准和可能污染的交集。",
+    "followup": "总体 loss 容易受容易域占比影响。把域内曲线和下游分桶都报告，说明哪一类数据花掉预算、哪一类贡献有证据。",
+    "source": ["AllenAI Dolma 工具与数据管线", "https://github.com/allenai/dolma"]
+  },
+  "sdpa": {
+    "title": "PyTorch 缩放点积注意力的 mask 与后端对照",
+    "roles": ["基础模型", "后训练", "视觉算法", "AI Infra", "高性能计算"],
+    "match": "手撕.{0,10}mha|scaled.dot.product|注意力.{0,12}(?:根号|平方根)|attention.{0,10}(?:除以|√)",
+    "topics": ["缩放点积注意力与 QKV 切分", "因果注意力和多头", "Transformer 残差与 Decoder"],
+    "implementation": "PyTorch SDPA 根据设备、dtype 和形状选择可用注意力后端。实现一个多头层时先验证 [B,H,T,d] 形状，用缩放点积、mask、softmax 和 V 得到各头输出，再拼接投影。用同一个小输入写朴素版本做数值对拍。",
+    "verification": "检查 attention mask 的 True 表示能参与注意力，而上游某些 padding mask 的布尔语义相反。覆盖非方形 Q/K 长度、全 padding 边界、自回归前缀和不同 dtype。对照实际选用后端及误差幅度。",
+    "followup": "优化基线用已正确运行的实现。出现速度变快但输出变动时，先核对 mask 对齐和 dropout，再检查低精度误差。",
+    "source": ["PyTorch SDPA API", "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html"]
+  },
+  "clip": {
+    "title": "CLIP 的图文嵌入和零样本评测",
+    "roles": ["基础模型", "视觉算法", "后训练"],
+    "match": "\\bclip\\b.{0,15}(?:图|对比|loss)|图文对比|零样本.{0,8}分类",
+    "topics": ["CLIP 与对比学习", "跨域视觉、伪相关和泛化"],
+    "topic_match": "图|视觉|对比学习|嵌入|相似度|零样本",
+    "implementation": "OpenAI CLIP 在模型里对图像与文本的嵌入做归一化，使用相似度乘学习到的尺度得到 logits。落地的零样本分类通常把类名组成文本模板，离线算类向量。查询图像走同一预处理再比较向量。",
+    "verification": "冻结骨干，固定真实标签和图片样本，分别改变模板、裁剪策略和背景。对照同类不同背景与不同类相同背景，检查模型主要用物体还是用背景捷径。记录类别级 Precision、Recall 和误判例。",
+    "followup": "线上换 backbone 或归一化规则会使旧向量空间失配。版本化编码器及输入规范，再安排索引切换。",
+    "source": ["OpenAI CLIP 模型源码", "https://github.com/openai/CLIP/blob/main/clip/model.py"]
+  },
+  "sam": {
+    "title": "SAM 缓存图像特征与坐标回映",
+    "roles": ["视觉算法", "后训练", "图形渲染", "技术美术"],
+    "match": "\\bsam\\b|空间掩膜|透明掩膜|mask标签.{0,8}格式|分割.{0,12}(?:坐标|点击|掩膜)|多模态定位",
+    "topics": ["多模态定位、空间掩膜和标注"],
+    "implementation": "SAM Predictor 先通过 set_image 准备图像特征，点或框变化时复用该特征解码。工程中区分原图坐标、缩放后的提示坐标与低分辨率 mask，输出按记录的尺寸还原。缓存跟随图像版本，换图必须让上一帧特征失效。",
+    "verification": "用横竖图、非方形图和接近边缘的框做对拍。把相同提示映射到变换前后，记录 mask IoU、点落在区域内的比例、首轮编码与后续点击延迟。画图检查错位是 resize、padding 还是坐标定义。",
+    "followup": "时间优化要拆冷启动与暖缓存。短点击延迟只代表同图交互，批量处理不同图片仍会产生编码开销。",
+    "source": ["Segment Anything 预测器源码", "https://github.com/facebookresearch/segment-anything/blob/main/segment_anything/predictor.py"]
+  },
+  "diffusion-scheduler": {
+    "title": "Diffusers 把去噪网络与采样器解耦",
+    "roles": ["视觉算法", "技术美术", "后训练"],
+    "match": "\\bdiffusion\\b|\\bflow matching\\b|扩散.{0,12}(?:采样|步数|调度)|少步生成",
+    "topics": ["Diffusion、DiT 与 Flow Matching", "视频局部重生成"],
+    "implementation": "Diffusers 的 scheduler 负责时间步和从当前状态到下一步的更新，去噪网络负责每步的预测。替换采样器时要核对预测类型、时间步序列和模型训练约定。工程上把种子、模型版本、步数、分辨率与引导参数记录到产物。",
+    "verification": "固定同一批条件和种子，分别做同等步数和同等耗时对照。按小目标、文字区域或时序一致性分桶，记录失败样本及耗时。局部重绘再检查遮罩外像素，确认改动被限制在预期区域。",
+    "followup": "图像观感上升可以伴随文字错误和局部细节消失。质量与延迟用同批样本成对观察，再决定降低步数是否可用。",
+    "source": ["Diffusers Scheduler 使用与配置", "https://huggingface.co/docs/diffusers/using-diffusers/schedulers"]
+  },
+  "workflow-checkpoint": {
+    "title": "LangGraph 的中断恢复和可重入节点",
+    "roles": ["Agent 开发", "Agentic RL", "后训练"],
+    "match": "checkpoint|langgraph.{0,13}(?:interrupt|恢复)|状态.{0,10}(?:恢复|暂停)|人工审批|失败与回滚",
+    "topics": ["状态、Checkpoint 与可恢复任务", "固定编排、授权与恢复"],
+    "implementation": "LangGraph 用 checkpointer 和 thread_id 持久化执行状态，interrupt 让流程等待人工输入。恢复时可能从包含中断的节点开头重跑。实现在发出外部动作前写入明确的任务状态，动作携带业务幂等键，重入时先查询回执再决定继续。",
+    "verification": "把外部工具替换为会记调用次数的本地服务，在调用前、服务已成功但响应丢失、审批过期三处注入故障。检查重复恢复后的调用数、状态、回执与最终业务对象。",
+    "followup": "快照保存模型前后的上下文，外部副作用由应用的状态机与服务接口确认。遇到消息至少一次投递时分别解释这两个层次。",
+    "source": ["LangGraph 中断与恢复", "https://docs.langchain.com/oss/python/langgraph/interrupts"]
+  },
+  "mcp-tools": {
+    "title": "MCP 工具目录与应用端的确定性校验",
+    "roles": ["Agent 开发", "Agentic RL", "后训练", "技术美术"],
+    "match": "\\bmcp\\b|工具.{0,14}(?:数量过多|动态注册|权限|目录)|tool_call.{0,12}(?:执行|检查)|200.{0,6}(?:tool|工具)",
+    "topics": ["MCP 接入、动态工具和协议状态", "Function Calling 与工具可靠性", "动态工具目录、重叠工具与权限"],
+    "implementation": "MCP 把工具发现和执行分成 tools/list 与 tools/call，工具暴露输入 schema。应用先按任务与用户授权筛候选，再让模型生成结构化参数，执行端以真实业务状态二次校验并记回执。工具变化时依据协议通知更新目录。",
+    "verification": "准备同名或描述相近的工具和缺字段样本，检查候选召回、误选、参数失败和真实工具成功率。用仅有读取权限的账号，核对模型生成的写入建议会走授权检查。",
+    "followup": "schema 能判断字段形状，权限和数据有效性依赖业务。用完整工具回执来验证执行结果，再决定状态是否进入下一步。",
+    "source": ["MCP Tools 协议", "https://modelcontextprotocol.io/specification/latest/server/tools"]
+  },
+  "rag-rrf": {
+    "title": "Elasticsearch RRF 混合检索和逐阶段归因",
+    "roles": ["Agent 开发", "视觉算法", "后训练", "高性能计算"],
+    "match": "\\brrf\\b|混合检索|rag.{0,14}(?:入库|链路|召回)|向量检索.{0,15}(?:型号|编号|漏)|父子块检索|不存在的参数.{0,12}定位",
+    "topics": ["RAG 链路与 GraphRAG", "混合检索、索引与 Query", "嵌入、Rerank 和查询分数", "图谱、查询质量和检索归因"],
+    "implementation": "Elasticsearch 的 RRF 通过名次融合多个检索器结果，避免直接相加未校准的 BM25 和向量分数。项目里把型号和编号保留在可精确过滤的字段中，并在每个阶段记录候选的来源、名次、文档版本和可见权限，最终以片段 ID 关联引用。",
+    "verification": "构造同义问法、近似型号和跨版本答案三类用例，比较 BM25、向量、融合、重排四个开关。用人工标注测 Recall@K，再单独查引用是否真正支持输出。标明命中但拼接时被截掉的证据。",
+    "followup": "回答错时沿文档解析、索引版本、召回、重排、上下文、生成和引用逐段判责。端到端分数用于确认影响，分段证据用于选出该改哪一层。",
+    "source": ["Elasticsearch RRF 实现与使用", "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion"]
+  },
+  "cache-invalidation": {
+    "title": "Redis 客户端缓存失效与断线竞态",
+    "roles": ["Agent 开发", "AI Infra", "高性能计算"],
+    "match": "redis.{0,16}(?:缓存|一致性|失效)|cache aside|缓存.{0,10}(?:双写|读到旧|失效)",
+    "topics": ["Redis 与缓存一致性"],
+    "implementation": "Redis client tracking 可向客户端发送键失效通知。开发时把本地缓存值和连接的有效状态一起管理。通知通道断开期间，保存的本地值可能过期。连接恢复后要在重新使用本地数据前确认或清空。",
+    "verification": "用两个客户端编写确定性的交叉读写，再断开通知连接，修改键并重连。记录回源次数、陈旧读取和断线后的第一次请求。若用 cache-aside 写主库再删缓存，另测删除与并发填充的先后顺序。",
+    "followup": "TTL 给出陈旧窗口的边界。需要读到最近提交结果的场景，要说明读库策略、版本校验和业务允许的时效。",
+    "source": ["Redis 客户端缓存参考", "https://redis.io/docs/latest/develop/reference/client-side-caching/"]
+  },
+  "transaction": {
+    "title": "PostgreSQL 隔离级别和并发写入复测",
+    "roles": ["Agent 开发", "AI Infra"],
+    "match": "postgres|库存.{0,12}(?:事务|并发)|条件更新",
+    "topics": ["数据库索引、事务和一致性", "数据库快照读和当前读", "秒杀的库存一致性"],
+    "topic_match": "^(?!.*MySQL).*(?:一致性|事务|冲突|库存|快照)",
+    "implementation": "PostgreSQL Read Committed 为每个语句取快照，Repeatable Read 维持事务快照。保留库存可以用包含库存下限的条件 UPDATE，把检查和扣减变成一次写入。相同请求加唯一业务键，失败序列按数据库的具体错误类型决定是否重试整个事务。",
+    "verification": "开两个会话，让它们先同时看到一件库存。分别跑先读后写、事务锁和条件更新，记录每步可见版本与受影响行数。再模拟重试并核对订单唯一和库存下界。",
+    "followup": "数据库隔离语义因实现而异。面试先报产品和隔离级别，再用一张并发时间线解释成立条件。",
+    "source": ["PostgreSQL 事务隔离", "https://www.postgresql.org/docs/current/transaction-iso.html"]
+  },
+  "project-replay": {
+    "title": "本项目快速练习的版本化记录与回归",
+    "roles": ["基础模型", "后训练", "Agent 开发", "Agentic RL", "AI Infra", "高性能计算"],
+    "match": "项目.{0,14}(?:可复现|如何验证|如何回归)|真实.{0,14}开发经历",
+    "topics": ["消融、端到端归因与数值口径"],
+    "implementation": "本面经工具给练习进度使用面经 ID 和稳定题目序号组成的键。这样，即使筛掉不符合核对范围的题，已有状态仍能关联原题。两个公开页面经历过岗位参数和默认首页的调整，验证时使用浏览器逐方向来回跳转。",
+    "verification": "对照无岗位、单岗位和具体条目三种链接。键入筛选、切换角色、返回再刷新，检查当前角色与原有进度是否保留。对比发布前后的匿名数据内容，再以线上实际浏览器点击确认部署正确。",
+    "followup": "讲自己的经历时，可以拿一条改动的输入、状态、输出和用例填进去。若没有指标提升，用通过的回归和可复现故障说明收益。",
+    "source": ["本项目练习状态与题目键源码", "https://github.com/Teddy-Yangjiale/jobs/blob/a905377/tools/interview_map/practice.js"]
+  },
+  "ocr-provenance": {
+    "title": "本项目简历 OCR 的抽取、去重与发布验证",
+    "roles": ["视觉算法", "Agent 开发", "基础模型", "后训练"],
+    "match": "ocr.{0,14}(?:怎么|校验|误差|流程)|抽取.{0,8}证据|截图.{0,10}(?:结构化|去重)",
+    "topics": ["分块、PDF、OCR 与重叠"],
+    "implementation": "本项目先分候选、图片、OCR 和通过核对的简历。每条经历引用内部页和行，人工审核素材类型、重复版本及 OCR 文字。生成器只从已核对条目输出指定字段，并检查图片哈希和文字指纹相近的候选。",
+    "verification": "使用同一简历不同版本和只有封面的候选，核对重复是否被合并或排除。对照发布产物结构与本地审核文件，复查公开对象只有匿名项目与题目。共 100 份是实际发布条目数。",
+    "followup": "图片成功获取、OCR 有文本、审阅后可用是三个不同分母。任何自动抽取结果都应能反查来源和复核状态。",
+    "source": ["本项目 OCR 与匿名构建源码", "https://github.com/Teddy-Yangjiale/jobs/blob/a905377/tools/resume_library/library.py"]
+  },
+  "eval-harness": {
+    "title": "lm-evaluation-harness 的任务配置、评分器和逐题样本",
+    "roles": ["基础模型", "后训练", "视觉算法", "Agent 开发", "Agentic RL"],
+    "match": "评测.{0,12}(?:污染|真值|置信|框架|指标)|\\bllm judge\\b|llm.as.judge|评分器|裁判.{0,10}(?:偏差|校准)|评估.{0,8}数据集|构建.{0,8}rag.{0,8}评测",
+    "topics": ["指标、评测集与 LLM Judge", "Agent 评测、裁判校准与归因", "人工验收、发布门槛和线上迭代"],
+    "implementation": "lm-evaluation-harness 用任务配置描述数据、输入模板和计分。复盘坏例时开启逐题记录，保留原始生成、提取的答案和得分。可执行判定尽量独立于模型文本。需要裁判时，给同一组样本独立人工标注，再对照模型裁判的判断。",
+    "verification": "固定任务版本、few-shot 示例、模板和生成预算。对每题配对统计前后变化，分别看提取失败、条件未满足和答案错误。对 LLM Judge 交换候选顺序、匹配输出长度，抽查与人工严重分歧的题。",
+    "followup": "先判分数变化是否来自模型输出，还是评估规则变化。换 tokenizer、裁判或 prompt 时各自留对照，结果才能复现。",
+    "source": ["lm-evaluation-harness 任务与评测源码", "https://github.com/EleutherAI/lm-evaluation-harness"]
+  },
+  "terminal-task": {
+    "title": "Terminal-Bench 用隔离环境和测试确认任务完成",
+    "roles": ["Agent 开发", "Agentic RL", "后训练"],
+    "match": "terminal.?bench|可执行.{0,8}(?:奖励|验证)|工具轨迹.{0,10}(?:真实标签|评分)|\\bverifier\\b",
+    "topics": ["长程工具轨迹、过程奖励和 SFT", "Reward 设计与规避奖励投机", "Coding Agent 工作流与验证", "Agent 多步信用分配", "Agent 的质量门槛与工程验证"],
+    "implementation": "Terminal-Bench 的任务定义执行环境、目标指令与测试。开发时让 agent 在独立的工作区操作，每次从相同环境镜像启动。测试从文件或进程的终态判断完成度，把工具输出和最终声明分别记录。训练用的环境反馈也沿用这一证据边界。",
+    "verification": "用参考解、空操作、看似完成却缺少目标文件的输出和部分正确方案验证测试。分别记录环境启动失败、命令超时和可归因的策略错误。训练与评测按任务族留出，评测阶段保留独立测试。",
+    "followup": "任务通过率能说明当前测试覆盖下的完成度。要研究多步信用分配，额外记录首次偏离与可恢复状态，再比较终局奖励和分步反馈。",
+    "source": ["Terminal-Bench 开源实现", "https://github.com/harbor-framework/terminal-bench-1"]
+  },
+  "kv-prefix": {
+    "title": "vLLM 分页 KV 与可共享前缀",
+    "roles": ["基础模型", "后训练", "Agent 开发", "AI Infra", "高性能计算"],
+    "match": "paged.?attention|分页.{0,8}(?:kv|缓存)|前缀.{0,8}(?:缓存|复用)|prefix cach|block table",
+    "topics": ["KV Cache 的容量与复用", "PagedAttention 与物理页表", "Prompt Cache 与 KV 复用"],
+    "implementation": "vLLM V1 的 KV 管理器按块分配，用前一块哈希、当前块 token 和附加身份构造复用键。只有完整块可以成为可匹配的前缀。每个请求持有逻辑块表，缓存状态带引用和可回收顺序。实现分支写入时要明确哪些共享页只读、哪些尾页归请求独占。",
+    "verification": "用两条完全同前缀、在中间分叉及只重合最后一截的请求验证可复用 token。固定模型、负载和缓存大小，记录命中 token、被驱逐后重算、TTFT 与显存峰值。比较开关缓存后的 token 结果。",
+    "followup": "算量收益要以重复命中 token 和少做的 prefill 衡量。缓存键还应覆盖模型、adapter、多模态内容及隔离条件，否则错误复用会改变输出。",
+    "source": ["vLLM V1 Prefix Caching 设计", "https://docs.vllm.ai/en/stable/design/prefix_caching/"]
+  },
+  "inference-scheduling": {
+    "title": "vLLM 用 token 预算调度 prefill 与 decode",
+    "roles": ["AI Infra", "高性能计算", "基础模型", "后训练", "Agent 开发"],
+    "match": "contin[ua]o?u?s.{0,4}batch|chunked.{0,4}prefill|prefill.{0,18}decode|ttft.{0,10}tpot|批次.{0,10}调度",
+    "topics": ["Prefill、Decode 与 TTFT/TPOT", "Continuous Batching、Chunked Prefill 与调度", "推理服务框架与对照", "推理时延、吞吐与容量模型", "P99、性能异常和因果定位"],
+    "implementation": "vLLM 的 chunked prefill 按 token 预算切开较长的 prefill，并与 decode 请求共同调度。生产 trace 要记录到达、可运行、首 token、每 token 及结束。否则总时延里排队、计算和应用传输互相混在一起。",
+    "verification": "固定模型、并发到达序列、输出长度与缓存设定。比较长输入和短聊天混跑时不同 token budget。分别看 TTFT、TPOT、完成请求数、P95、排队长度与抢占。预热后重复测量并保留一组空载基线。",
+    "followup": "加大 budget 可能改善长输入吞吐，也可能让短 decode 等待更久。用同一 SLA 下可完成的请求数决定线上设置，并展示短长请求分桶。",
+    "source": ["vLLM 调度与性能调优", "https://docs.vllm.ai/en/stable/configuration/optimization/"]
+  },
+  "speculation": {
+    "title": "vLLM 投机解码的起草、批量验证和回退",
+    "roles": ["AI Infra", "高性能计算", "基础模型"],
+    "match": "投机解码|speculative|\\bmtp\\b|接受率.{0,12}(?:提高|吞吐|速度)",
+    "topics": ["投机解码、MTP 与接受率", "DSpark、DFlash 与动态验证"],
+    "implementation": "vLLM 支持多种 proposal 方法，再用目标模型验证候选 token。实际一轮包括起草时间、目标批量验证和拒绝后的修正。开启解码优化前，要确认采样及后处理语义、缓存分支状态和目标模型回退都能对齐。",
+    "verification": "先用 greedy 对比逐 token 输出，之后固定采样配置测多请求统计。记录每轮候选数、各位置接受比例、每轮真正提交 token 与三段时间。短文本、代码和低吞吐交互分桶，对照目标模型单独运行。",
+    "followup": "接受率高只是收益的一部分。起草开销、验证 batch 形状和高并发减少的可用算力都可能改变端到端结果。",
+    "source": ["vLLM Speculative Decoding", "https://docs.vllm.ai/en/stable/features/speculative_decoding/"]
+  },
+  "parallel-serving": {
+    "title": "vLLM 多卡部署的 TP、PP 与 DP",
+    "roles": ["基础模型", "AI Infra", "高性能计算", "后训练"],
+    "match": "(?:tp|dp|pp|cp).{0,14}(?:并行|区别|跨机)|并行.{0,10}(?:维度|部署|拓扑)|多卡.{0,10}部署",
+    "topics": ["并行维度、通信与拓扑", "大模型多卡部署与量化"],
+    "implementation": "vLLM 提供 tensor、pipeline 与 data 等并行路径。TP 切一个模型在同一步执行的矩阵或头，PP 切层跨 stage，DP 启用副本服务不同请求。部署前分别核算每 rank 权重、KV、激活和通信缓冲。",
+    "verification": "保持集群卡数与请求轨迹相同，比较更高 TP、更多 DP 副本与不同跨机拓扑。分别看副本单请求延迟、全局吞吐、KV 余量与通信等待。把互联和跨机环境写入结果表。",
+    "followup": "当 TP 继续增大但通信占比上升，增加独立副本可能更适合吞吐目标。长请求容纳和副本间缓存复用还要单测。",
+    "source": ["vLLM Parallelism and Scaling", "https://docs.vllm.ai/en/stable/serving/parallelism_scaling/"]
+  },
+  "quantization": {
+    "title": "vLLM 量化后端与精度、显存和性能对照",
+    "roles": ["AI Infra", "高性能计算", "基础模型", "后训练"],
+    "match": "\\b(?:fp8|fp4|awq|gptq|smoothquant|int8)\\b|量化.{0,10}(?:精度|位宽|权重|显存|低比特)|(?:权重|模型|低精度|激活|KV).{0,9}量化",
+    "topics": ["混合精度、FP8/FP4 与量化算法", "浮点格式、比例因子与低精度"],
+    "topic_match": "^(?!.*量化每一步).*(?:量化|精度|位宽|权重|浮点|因子|int[48]|fp[48])",
+    "implementation": "vLLM 量化支持因方法、目标张量和设备能力而异。工程评估分别量化权重、激活或 KV，记录比例因子的粒度及标定集。选定后端后核对是否走预期 kernel，避免将自动回退路径也纳入预期收益。",
+    "verification": "用高精度基线与同样的输入做小张量误差对照，再在短长文本上测端到端。记录 tokens/s、TTFT/TPOT、权重与 KV 显存、平均精度及最差切片。检查 outlier、长历史和小 batch。",
+    "followup": "节省字节数可能增加反量化和比例因子的开销。题目问能不能提速时，先给 GPU、shape、batch 与实际算子数据。",
+    "source": ["vLLM Quantization 支持与实现", "https://docs.vllm.ai/en/stable/features/quantization/"]
+  },
+  "nccl": {
+    "title": "NCCL Tests 对通信等待的分离压测",
+    "roles": ["AI Infra", "高性能计算", "基础模型"],
+    "match": "\\bnccl\\b|nvlink|all.?reduce|通信带宽|环形.{0,6}通信",
+    "topics": ["NCCL、通信带宽和 NVLink", "分布式通信集合精算", "环形 AllReduce 与进程显存", "跨分片注意力与通信重叠"],
+    "implementation": "NVIDIA nccl-tests 将 collective 单独测量，并描述算法带宽和总线带宽的换算。环形 AllReduce 的每 rank 传输分两阶段，每阶段均有固定步数。真实模型则还会叠加计算、队列与跨机拥塞。",
+    "verification": "扫小消息到大消息，固定 rank 映射，分单节点与跨节点测 latency、algbw、busbw。随后用同配置对齐训练或推理 trace，寻找 collective 是否与计算重叠。加入慢 rank 验证最长路径如何变化。",
+    "followup": "比较成绩时写清楚消息字节对应每 rank 还是整个集群。理论拓扑上限和应用有效吞吐需要分别给出。",
+    "source": ["NVIDIA nccl-tests 性能公式", "https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md"]
+  },
+  "triton-gemm": {
+    "title": "Triton GEMM 的分块、边界和库基线",
+    "roles": ["AI Infra", "高性能计算", "基础模型"],
+    "match": "gemm|算子.{0,14}(?:瓶颈|调优|融合)|roofline|occupancy|\\bncu\\b|\\bnsys\\b",
+    "topics": ["GPU Kernel、GEMM 与 Tail Effect", "Triton、CuTe 与算子验证", "Roofline 与算子 Profiling", "CUDA 执行模型与 shared bank 冲突"],
+    "implementation": "Triton GEMM 教程用 program ID 映射输出块，按 K 维循环读入分块，处理末端越界并选择线程配置。对实际模型做调优时先记录 stride、dtype、累加精度、batch 和 epilogue，再选 tile 和并行度。",
+    "verification": "先以 PyTorch 或同精度库路径验证误差，覆盖不整除和非连续输入。以同 GPU、shape、精度、预热条件比较 cuBLAS 或等价库时间，分开记录 kernel 与端到端。结合 profiler 检查访存、启动与计算等待。",
+    "followup": "较高 occupancy 可能帮助隐藏延迟，也可能牺牲寄存器带来的数据复用。最终依据有效吞吐、数值误差与当时的瓶颈判断修改是否划算。",
+    "source": ["Triton 矩阵乘法教程与参考实现", "https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html"]
+  },
+  "cuda-graph": {
+    "title": "PyTorch CUDA Graph 的固定输入槽和回退",
+    "roles": ["AI Infra", "高性能计算", "基础模型"],
+    "match": "cuda graph|cudagraph|图捕获|graph.{0,10}(?:重放|回放)|eager.{0,8}graph",
+    "topics": ["Eager、Graph 和批次气泡", "CUDA Streams、Graph 与死锁排查", "推理变长和静态形状"],
+    "topic_match": "graph|eager|捕获|重放|回放|静态形状|launch",
+    "implementation": "PyTorch CUDA Graph 在 capture 之后重放同一批 GPU 操作，需要维持捕获中使用的张量地址。工程里给常见 batch 和段长准备固定输入槽，实际请求将数据复制进去，对桶外或不支持的操作回退到 eager。",
+    "verification": "预热后分别测 eager 和 graph，固定 GPU、shape 和算子版本。轮流输入两批互不相同的 token，检查重放是否读到旧缓冲。记录 CPU launch 时间、GPU kernel 时间、P95 和 capture 专用显存。",
+    "followup": "更多 shape 桶减少回退，但会增加内存与预热时间。按线上长度分布挑桶，并单列回退率。",
+    "source": ["PyTorch CUDA Graph 语义和用法", "https://docs.pytorch.org/docs/2.15/notes/cuda.html#cuda-graphs"]
+  },
+  "nanite": {
+    "title": "Unreal Nanite 的对照关卡与性能预算",
+    "roles": ["技术美术", "图形渲染"],
+    "match": "nanite|虚拟化几何|几何.{0,9}lod",
+    "topics": [],
+    "implementation": "Unreal 的 Nanite 使用自己的几何格式和可见细节选择，支持细粒度流送。验证资产时，把相同网格、材质、光照和相机轨迹做成两份关卡，只改变是否启用 Nanite。检查目标平台和材质特性的支持情况。",
+    "verification": "在同平台抓帧，把 geometry、阴影、材质着色和流送等时间分开。同一镜头报告 GPU ms、显存驻留、可见几何或可用的 Nanite 统计，再对比最细处视觉差异。覆盖遮挡和薄片构成的高重叠场景。",
+    "followup": "Draw Call 或三角数下降以后，表面着色、过绘制和其他渲染 pass 仍可能限制帧时间。把预算拆到实际 GPU pass 再解释收益。",
+    "source": ["Epic Nanite 文档与性能注意事项", "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine"]
+  },
+  "unity-list": {
+    "title": "Unity ListView 虚拟化与行组件复用",
+    "roles": ["技术美术", "图形渲染", "Agent 开发"],
+    "match": "滚动列表|虚拟列表|列表.{0,12}对象池|\\blistview\\b",
+    "topics": [],
+    "implementation": "Unity UI Toolkit 的 ListView 用 makeItem 创建行，bindItem 把数据绑定到可见行，滚出后重用元素。项目里同时管理行数据、异步缩略图请求和绑定版本。重用时取消旧订阅并清理行状态，每次异步回填先验证仍绑定同一项。",
+    "verification": "固定 1,000 条数据和快速滚动路径，在目标设备用 Profiler 对照一次性全建、普通对象池和虚拟列表。测活跃元素数、UI 布局和渲染耗时、GC.Alloc 与慢帧。特意让首批图片下载变慢，重测是否串图。",
+    "followup": "变高行需要从可视区域找到对应索引。先确认要支持固定高还是动态高，再选择复用、前缀高度或引擎现成虚拟化。",
+    "source": ["Unity ListView 虚拟化与绑定", "https://docs.unity3d.com/Manual/UIE-uxml-element-ListView.html"]
+  },
+  "unity-assets": {
+    "title": "Unity Addressables 的可追踪资源生命周期",
+    "roles": ["技术美术", "图形渲染"],
+    "match": "addressable|资源.{0,8}(?:加载|生命周期|卸载)|\\bc#\\b.{0,8}\\bgc\\b",
+    "topics": [],
+    "implementation": "Addressables 根据操作和依赖跟踪引用计数。开发时在组件或场景域内记录加载句柄，组件销毁时把成功、失败和延迟完成用同一所有权规则回收。涉及打包依赖时将 Bundle 生命周期纳入分析。",
+    "verification": "重复打开和退出同一关卡，在 Unity Profiler 比较托管堆、纹理、Mesh 与依赖 Bundle 的驻留。并发加载共享依赖，单独释放其中一项，核对另一项仍正常。覆盖卸载早于异步完成的路径。",
+    "followup": "C# GC 负责托管对象，Unity 原生对象与资产依赖有各自的释放路径。答题先说明谁持有句柄、在哪一层释放。",
+    "source": ["Unity Addressables 内存管理", "https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/MemoryManagement.html"]
+  },
+  "ik-retarget": {
+    "title": "Unreal IK Retargeter 的骨链手脚接触",
+    "roles": ["技术美术", "图形渲染"],
+    "match": "\\bik\\b|重定向|retarget|骨骼.{0,10}(?:比例|动画)",
+    "topics": [],
+    "implementation": "Unreal IK Rig 以链而非固定一对一骨名表达动作，Retargeter 对齐来源角色、目标角色的骨链与参考姿态。先配置 root 和骨链，再调整腿臂的策略与 IK 目标。特殊手持、脚落地和跨比例角色使用独立接触测试。",
+    "verification": "用同一组走、跑、转身与持物动画比较原始与重定向输出，记录世界坐标中的脚滑、穿地、手端误差和 root motion。分别关闭 IK 约束和修正参考姿态试验。",
+    "followup": "修好参考姿态只能解决一类约束。角色比例、root 位移、地面法线和动画混合都可能引入脚滑，逐层定位。",
+    "source": ["Epic IK Rig Retargeting", "https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine"]
+  },
+  "render-texture": {
+    "title": "Unity RenderTexture 作为地表交互的历史输入",
+    "roles": ["技术美术", "图形渲染"],
+    "match": "雪地交互|草地交互|render[ _]?texture|地表.{0,8}交互",
+    "topics": [],
+    "implementation": "Unity RenderTexture 可以作为 GPU 绘制结果供材质采样。构建脚印或倒伏示例时，把世界平面坐标映射到纹理，写位移强度、方向与更新时间。历史累积与衰减采用两张缓冲交替，材质把场数据转成顶点形变或法线变化。",
+    "verification": "用同一角色运动路径测局部写入、相机移动时坐标同步、跨边界、衰减和内存。临时按通道可视化，区分错位来自世界坐标映射、存储格式还是材质采样。对低端设备测 GPU ms。",
+    "followup": "分辨率决定足迹细节和带宽成本。移动交互窗口、页管理或逐帧局部擦写要结合对象速度和覆盖范围取舍。",
+    "source": ["Unity RenderTexture API", "https://docs.unity3d.com/ScriptReference/RenderTexture.html"]
+  },
+  "asset-import": {
+    "title": "Unity AssetPostprocessor 的批量导入规则",
+    "roles": ["技术美术", "图形渲染"],
+    "match": "figma|编辑器工具|资源.{0,8}(?:导入|检查|批处理)|美术.{0,8}管线",
+    "topics": [],
+    "implementation": "Unity AssetPostprocessor 提供按资产导入阶段执行的回调，用于统一纹理和模型的导入设置。做 UI 或美术工具时给源节点和生成 Prefab 保留稳定映射，区分生成字段与手工字段。重复执行应只更新变化的资产。",
+    "verification": "准备设计节点改名、资源删除、多人合并和重复导入等用例。对比生成前后的层级、引用、图集和各分辨率截图。用无修改重复执行检查幂等，并确认异常不会留下半更新的产物。",
+    "followup": "能导入只是第一步，设计与引擎的布局、字体度量及锚点还需校准。保留无法自动映射时的人工复核入口。",
+    "source": ["Unity AssetPostprocessor API", "https://docs.unity3d.com/ScriptReference/AssetPostprocessor.html"]
+  },
+  "software-raster": {
+    "title": "TinyRenderer 的像素覆盖、透视插值和 Z-buffer",
+    "roles": ["图形渲染", "技术美术", "高性能计算"],
+    "match": "光栅|z.buffer|重心|渲染管线|深度.{0,8}测试|三角形.{0,8}内部|透视.{0,10}插值",
+    "topics": [],
+    "implementation": "TinyRenderer 的软件光栅化在三角形包围盒覆盖像素并求屏幕重心系数。使用顶点的齐次 w 对重心权重加权和归一，再把纹理坐标等属性交给片元阶段。每像素深度缓冲保存已有结果以判断遮挡。",
+    "verification": "用两个重叠三角形随机交换提交顺序，核对深度结果一致。用芯片或 CPU 渲染棋盘格对照仿射与透视插值。测试反向绕序、退化三角形、视口边界和不同深度初值。",
+    "followup": "教学渲染器便于隔离错误。要达到硬件接口一致性还要处理裁剪、像素中心、覆盖规则和所选深度约定。",
+    "source": ["TinyRenderer rasterize 实现", "https://github.com/ssloy/tinyrenderer/blob/master/our_gl.cpp"]
+  },
+  "agent-memory": {
+    "title": "LangGraph 的对话状态与跨会话记忆",
+    "roles": ["Agent 开发", "Agentic RL", "后训练"],
+    "match": "记忆.{0,10}(?:怎么|管理|压缩|存储|检索|召回)|跨.{0,4}(?:会话|session)|上下文压缩",
+    "topics": ["会话记忆与上下文压缩", "历史压缩、跨会话记忆与快照"],
+    "implementation": "LangGraph 把线程状态的 checkpointer 与跨线程 store 分开。搭会话系统时给用户、项目和会话分别设置键，短期保留最近消息与工具回执，长期记忆保存可追溯事实、时间和版本。压缩内容按任务预算注入，保留原消息供必要时重读。",
+    "verification": "构造同用户偏好撤销、重复事实、不同用户同名实体和压缩后恢复四类输入。对照不压缩、滑窗和结构摘要，比依据保留、错误引用与 token。工具结果要和原调用 ID 成对。",
+    "followup": "删除一条用户事实时，要一起验证摘要、缓存和向量索引撤销生效，并检查旧线程刷新后不会读回已经失效的状态。",
+    "source": ["LangGraph 短期与长期记忆", "https://docs.langchain.com/oss/python/langgraph/add-memory"]
+  },
+  "skill-loading": {
+    "title": "Agent Skills 的目录、分层加载与任务回归",
+    "roles": ["基础模型", "Agent 开发", "Agentic RL", "AI Infra", "高性能计算"],
+    "match": "\\bskills?\\b.{0,14}(?:路由|加载|工具|workflow|如何)|skill.{0,10}tool",
+    "topics": ["Skill、Tool 与 Workflow", "Skill 路由与成长", "Harness、Runtime 与框架选型"],
+    "implementation": "Agent Skills 规格用 SKILL.md 保存元数据和步骤，可附引用、脚本及素材。运行时先用标题和描述完成发现，在命中任务后按需读取，减少每轮反复的说明文本。脚本执行依应用设置的权限和参数范围，确定性任务另有明确返回值。",
+    "verification": "一批任务包含相似技能、无适用技能、复合技能和全文过长。记录召回、命中、过度加载、结构化执行和实际完成率。版本变化时回放同样的任务，独立检查返回、费用和人工接管。",
+    "followup": "技能统一指引，工作流描述程序状态，工具执行动作。做过项目后应给出一个从用户输入、技能选择到工具回执的实际例子。",
+    "source": ["Agent Skills 公开规格", "https://agentskills.io/specification"]
+  },
+  "multi-agent": {
+    "title": "LangChain 多 Agent 的子任务边界与上下文交接",
+    "roles": ["Agent 开发", "Agentic RL", "AI Infra", "高性能计算"],
+    "match": "多.{0,2}agent|子.{0,2}agent|并行.{0,9}(?:工具|调度)|多个意图",
+    "topics": ["多 Agent、子代理与共享上下文", "多 Agent 的任务与结果契约", "并行工具、依赖与调度"],
+    "implementation": "LangChain 文档展示子 Agent、handoff 和路由等组合方式。一个开发方案让主控提供明确任务契约、允许工具和上下文范围。子任务返回结构化结果及证据，主控基于依赖做合并。需要上下文一致的步骤按依赖串行。",
+    "verification": "挑业务中可分解与不可分解的各一组任务。用同模型、相同调用额度对照单 Agent 和并行角色，报告通过率、关键路径 P95、token、失败后恢复与合并冲突。用伪慢工具验证超时和取消。",
+    "followup": "并行收益来自独立子任务。主控推理、每个子 Agent 冷启动和冲突复核也应计入端到端成本。",
+    "source": ["LangChain Multi-agent 架构与案例", "https://docs.langchain.com/oss/python/langchain/multi-agent"]
+  },
+  "dcp-ring": {
+    "title": "vLLM Decode Context Parallel 的 KV 分片",
+    "roles": ["AI Infra", "高性能计算", "基础模型"],
+    "match": "ring.{0,8}attention|\\bulysses\\b|\\bdcp\\b|上下文并行|kv.{0,14}(?:未传输|聚合|分片)",
+    "topics": ["Ring Attention、Ulysses 和 DCP", "注意力分片传输的字节数"],
+    "implementation": "vLLM DCP 处理 decode 的上下文分片及 KV 冗余。根据模型的 KV 头数与 TP 并行度安排上下文的持有方式，再归并分片上的注意力结果。对极短 query，局部最大值、指数和与加权 V 可以组成全局 softmax，避免每步把长历史读到单卡。",
+    "verification": "固定模型和输入，在相同卡数对照不同 TP 与 DCP 分组，明确每张卡的 KV 字节与每次集体通信量。做极端 logits 的数值对拍，按长短上下文报 TTFT、TPOT、容量和通信等待。",
+    "followup": "Ring Attention 的环形轮转、Ulysses 的序列/head 重排及 DCP 的 decode 分片有不同通信图。画出数据从哪里到哪里，再比较同一阶段和拓扑。",
+    "source": ["vLLM Context Parallel Deployment", "https://docs.vllm.ai/en/stable/serving/context_parallel_deployment/"]
+  },
+  "flash": {
+    "title": "FlashAttention 的片上分块与参考算子对照",
+    "roles": ["基础模型", "后训练", "AI Infra", "高性能计算"],
+    "match": "flash.?attention|online softmax|在线 softmax|fa[23].{0,8}(?:迁移|优化)",
+    "topics": ["FlashAttention 和 Online Softmax"],
+    "implementation": "FlashAttention 将注意力按 Q/K/V 块计算，维护在线 softmax 的稳定统计，减少 HBM 中间矩阵。工程里按 dtype、头维、是否 causal 和设备能力选择内核。可同时保留朴素实现或框架 math backend 用于数值参考。",
+    "verification": "逐组测长短序列、非整块、不同 mask 和 dtype。训练对齐前向输出与反向梯度，推理测单 query 长历史状态。用固定输入对照显存和速度，避免把更换精度的效果算到内核优化。",
+    "followup": "迁移 Hopper 时重新理解数据布局、TMA 或线程分工。先保留同测例的正确性，再看片上资源、重叠和对实际长请求的收益。",
+    "source": ["FlashAttention 参考实现", "https://github.com/Dao-AILab/flash-attention"]
+  },
+  "fsdp": {
+    "title": "PyTorch FSDP2 的分片与峰值显存",
+    "roles": ["基础模型", "后训练", "视觉算法", "AI Infra", "高性能计算"],
+    "match": "\\bfsdp\\b|deepspeed|\\bzero[123]?\\b|训练.{0,8}显存",
+    "topics": ["ZeRO、FSDP 与状态显存", "训练期显存峰值与 OOM", "激活内存和重计算"],
+    "implementation": "FSDP2 的 fully_shard 对参数分片，在计算前按相应模块 all-gather，梯度在反向路径 reduce-scatter。实现中选择分片单元以控制临时完整权重大小，并和激活重计算配合。",
+    "verification": "固定 token 数、GPU 数与 microbatch，分别记录参数、梯度、优化器、激活与暂存缓冲在 forward/backward/step 的峰值。检查 gather 和后续 compute 的重叠，用单卡小参考对比 loss 及梯度，再评估保存和恢复一致性。",
+    "followup": "分片稳态内存下降，all-gather 的瞬时峰值与通信时延仍需保护。用阶段测量检验实际峰值。",
+    "source": ["PyTorch FSDP2 fully_shard", "https://docs.pytorch.org/docs/stable/distributed.fsdp.fully_shard.html"]
+  },
+  "deep-ep": {
+    "title": "DeepEP 的专家路由数据搬运",
+    "roles": ["基础模型", "后训练", "Agentic RL", "AI Infra", "高性能计算"],
+    "match": "deepep|\\bmoe\\b.{0,14}(?:路由|通信|负载)|专家.{0,14}(?:路由|负载|通信)",
+    "topics": ["MoE 路由、DeepEP 与负载"],
+    "topic_match": "moe|专家|dispatch|all.to.all|deepep",
+    "implementation": "DeepEP 提供 MoE 专家并行的 dispatch 和 combine。路由后的 token 发送给 expert 所在 rank，算完把结果送回并还原到原来位置。实现需要保存 token 到 expert 和 rank 的路由关系、有效偏移和合并权重。",
+    "verification": "造均匀和极不均匀的 expert 负载，核对还原顺序与权重一致。分别测每 rank token 数、最慢 expert、dispatch/combine 时间和通信计算重叠。固定拓扑对照切换路由或并行配置带来的变化。",
+    "followup": "专家平均负载低也会受最慢 rank 限制。给直方图和最大/均值比，再看利用率能否解释 P95。",
+    "source": ["DeepSeek DeepEP 源码与接口", "https://github.com/deepseek-ai/DeepEP"]
+  },
+  "safe-area": {
+    "title": "Unity 安全区的像素与锚点转换",
+    "roles": ["技术美术", "图形渲染"],
+    "match": "安全区|safe.?area|刘海屏",
+    "topics": [],
+    "implementation": "Unity 运行时提供 Screen.safeArea。项目可抽出接收安全矩形和画布尺寸的布局函数，编辑器预览用预设矩形替换运行时输入。在根容器把安全区域转成归一化 anchor，下层控件继续使用已有排版。标注 Canvas Scaler 和父容器坐标约定。",
+    "verification": "用竖屏、左右横屏、比例变化和安全区等于屏幕四组截图做像素对照。真机日志打印矩形和容器尺寸，检查是否使用了同一坐标空间。复测编辑器切换预览不会留下素材差异。",
+    "followup": "安全区约束交互和文字等需要避让的层。背景可使用全屏规则，项目要给各层提供覆盖约定。",
+    "source": ["Unity Screen.safeArea", "https://docs.unity3d.com/ScriptReference/Screen-safeArea.html"]
+  },
+  "timeline": {
+    "title": "Unity Timeline 多轨事件与可复现表现调优",
+    "roles": ["技术美术", "图形渲染"],
+    "match": "timeline|时间轴|攻击判定|打击感|动作.{0,8}编排",
+    "topics": [],
+    "implementation": "Unity Timeline 按轨组织动画、音频和信号。实现技能时用数据定义表演和反馈关键点，输入与实际战斗判定交给独立时间源。可播放具体预设，并与取消、加速、受击和网络状态不同步等实际边界联调。",
+    "verification": "把动作、音效、特效、判定每次触发的时间导出。低帧率、慢放、连按、被取消和倒带都跑一遍。验证打击判定区间启闭一致，美术调关键帧后自动检查资源引用和重复事件。",
+    "followup": "同一帧跨过多个关键点时需要按实际时间区间补触发，重复求值需要幂等。在面试里展示一条技能的时间图与回归。",
+    "source": ["Unity Timeline 用户手册", "https://docs.unity3d.com/Packages/com.unity.timeline@1.8/manual/index.html"]
+  },
+  "lru": {
+    "title": "Python OrderedDict 配合索引做 LRU",
+    "roles": ["基础模型", "后训练", "Agent 开发", "AI Infra", "高性能计算"],
+    "match": "\\blru\\b|最近最少使用",
+    "topics": ["LRU 与常数时间访问"],
+    "implementation": "Python 的 OrderedDict 提供 move_to_end 和 popitem(last=False)。手写实现用哈希表定位双向链表节点，命中时从当前位置摘下再接到最近端，满容量时删除尾端并删哈希项。并发需保护删除、查表和移动拥有一致原子边界。",
+    "verification": "对照 OrderedDict 跑随机 put/get 序列，覆盖容量零、重复 put、命中最旧节点和空缓存。每次操作后校对哈希项数、链表长度与节点唯一性。服务用同一访问分布测命中率和锁竞争。",
+    "followup": "时间 O(1) 指通常哈希行为和固定节点操作。真实服务还要说明对象大小、回收成本以及热点被长序列冲掉的情况。",
+    "source": ["Python OrderedDict 实现接口", "https://docs.python.org/3/library/collections.html#ordereddict-objects"]
+  },
+  "rope": {
+    "title": "RoPE 的位置偏移与 KV 缓存增量对拍",
+    "roles": ["基础模型", "后训练", "视觉算法", "AI Infra", "高性能计算"],
+    "match": "\\brope\\b|旋转位置编码|位置编码.{0,8}外推",
+    "topics": ["RoPE 与长序列"],
+    "implementation": "RoFormer 对 Q 和 K 施加随绝对位置变化的旋转，两个位置的点积因此表达相对位置。实现可将头维配对成二维分量，生成相应频率的 sin/cos，并检查各模型使用相邻还是半分配对。增量推理从真实 token 位置接续已有缓存。",
+    "verification": "用同一序列对照整段前向和上一截进入缓存后的增量前向。覆盖左 padding、不同 batch 的位置偏移和训练长度以内与以外的远距离检索。用分长度正确率核对缩放配方和位置截断。",
+    "followup": "公式允许对新位置计算角度，长上下文有效能力还取决于训练分布与缩放。上线选长度要基于实际数据而非仅由最大位置配置决定。",
+    "source": ["RoFormer 的 RoPE 原理", "https://arxiv.org/abs/2104.09864"]
+  },
+  "gqa": {
+    "title": "Transformers Llama 中 KV 头的分组复用",
+    "roles": ["基础模型", "后训练", "视觉算法", "AI Infra", "高性能计算"],
+    "match": "\\b(?:gqa|mqa|mla)\\b.{0,16}(?:\\bmha\\b|区别|缓存|显存)|\\bmha\\b.{0,16}\\bgqa\\b",
+    "topics": ["MHA、GQA、MQA 和 MLA"],
+    "implementation": "Transformers 的 Llama 实现将查询头和 KV 头数分别配置。在参考注意力中可按分组扩展 K/V 参与计算，高效内核通常直接按组索引。缓存按实际 KV 头数存放，查询头在该步计算使用。",
+    "verification": "用 Hq=8、Hkv=2 的玩具张量核对每四个 Q 对应同一 KV 组。把显式扩展与直接索引对拍，再在相同模型、长度和 dtype 比显存。记录计算内核是否复制了临时 KV 以及 TP 切分如何处理少量 KV 头。",
+    "followup": "GQA 节省的是缓存头数。若模型精度要求、kernel 兼容性和并行拓扑发生变化，还需用同一基线复测输出质量和显存。",
+    "source": ["Transformers Llama 注意力源码", "https://github.com/huggingface/transformers/blob/main/src/transformers/models/llama/modeling_llama.py"]
+  },
+  "qwen-vl": {
+    "title": "Qwen3-VL 输入打包与视频时序的证据检查",
+    "roles": ["视觉算法", "后训练", "基础模型"],
+    "match": "qwen3.?vl.{0,14}(?:架构|输入|视觉|mha)|视觉.{0,10}token|多模态.{0,12}(?:打包|时序|输入)",
+    "topics": ["ViT 与多模态输入", "多模态融合与视觉依赖"],
+    "implementation": "Qwen3-VL 的公开实现包含视觉输入处理、视觉特征注入和多维位置编码。搭建评测时需保留原图尺寸、处理后的视觉网格、视频时间信息和最终 token 数，分开核对图像端与语言端的 mask。",
+    "verification": "在相同问题下用原图、遮掉关键区域、换成干扰图三组，记录目标 grounding 和最终答案。用不同长宽与不同帧率的等内容视频对拍，检查证据时间戳及文本输出是否随着视觉改变。",
+    "followup": "低分辨率和更少帧能够省 token，但对小目标、高频时序和图中文字的影响需要单列。推理结果要与输入预算一起说明。",
+    "source": ["Qwen3-VL 公开项目与实现说明", "https://github.com/QwenLM/Qwen3-VL"]
+  },
+  "gpu-scheduler": {
+    "title": "Kubernetes Device Plugin 暴露和隔离 GPU",
+    "roles": ["AI Infra", "高性能计算", "Agent 开发"],
+    "match": "k8s|kubernetes|device.plugin|daemonset.{0,12}(?:gpu|node)|gpu.{0,8}(?:配额|调度|扩缩容)",
+    "topics": ["K8s、Ray、GPU 配额和扩缩容"],
+    "implementation": "Kubernetes 通过设备插件让节点向调度器公布可分配 GPU 扩展资源。实际部署先确认驱动、插件状态和节点标签，再让推理 Pod 请求相匹配资源。Pod 就绪检查必须覆盖模型热加载和设备环境。",
+    "verification": "准备正常节点、缺少设备资源节点与实例重启三类环境，查 Pod 事件、调度等待、节点可分配数量和首个在线请求。再用同一请求轨迹比较扩容前后 P95 与排队。",
+    "followup": "可分配 GPU 数只解决资源隔离和调度。GPU 内核繁忙、显存余量、冷启动和通信拓扑还要通过节点及应用指标核验。",
+    "source": ["Kubernetes GPU 调度与设备插件", "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/"]
+  },
+  "serving-benchmark": {
+    "title": "vLLM bench serve 分开量首 token 与生成速率",
+    "roles": ["AI Infra", "高性能计算", "Agent 开发", "后训练"],
+    "match": "怎么.{0,12}(?:压测|测量).{0,12}(?:延迟|吞吐)|并发.{0,10}压测|推理.{0,12}容量估算|\\bgoodput\\b",
+    "topics": ["芯片与吞吐上限估算", "推理时延、吞吐与容量模型", "多机推理、Roofline 和压测", "Agent 可观测性与慢请求"],
+    "implementation": "vLLM 的在线 bench 可以控制请求率、样本长度和响应指标。开发时选择可复现的工作负载并记录到达时刻，用流式首个 token 与后续 token 时间分开拆首 token 延迟和生成间隔。把请求整体完成和满足 SLA 的完成量分别计算。",
+    "verification": "固定请求比例，分别扫低、中、过载到达率。关闭缓存做容量基线，再恢复真实前缀布置。记录实际并发、首 token、TPOT、端到端 P95 和错误数。确保跑崩的请求也进入分母。",
+    "followup": "离线一次性提交可测引擎吞吐。业务有到达间隔和等待目标时，报告在线 SLA 下的成功吞吐和具体输入长度分布。",
+    "source": ["vLLM 在线推理基准参数", "https://docs.vllm.ai/en/stable/cli/bench/serve/"]
+  },
+  "shading": {
+    "title": "TinyRenderer 的镜面高光调试",
+    "roles": ["技术美术", "图形渲染"],
+    "match": "phong|blinn|高光.{0,10}(?:原理|如何)|法线贴图|\\btbn\\b",
+    "topics": [],
+    "implementation": "TinyRenderer 示例在片元阶段求法线及光照并计算镜面贡献。写不同高光模型时保留同一法线、光源、摄像机与空间约定，单独切换用于高光的角度项。若带法线纹理，先把法线从纹理区间解码再按 TBN 转换。",
+    "verification": "画同一球体的漫反射、高光和法线通道。匹配高光半峰宽后绕圈移动光源，用截图验证镜面方向和背光抑制。再用镜像 UV、非均匀缩放和边界角度检查坐标。",
+    "followup": "不同模型的指数口径很难直接比较，先以相同可视高光宽度校准，再比较控制量和成本。",
+    "source": ["TinyRenderer 光照实现", "https://github.com/ssloy/tinyrenderer/blob/master/main.cpp"]
+  }
+}
