@@ -109,6 +109,14 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 .question:focus{outline:2px solid #75aa9c;outline-offset:2px}
 .map-actions{display:flex;justify-content:flex-end;gap:7px;margin-bottom:12px}
 .map-actions a{text-decoration:none}
+.home-nav{margin-bottom:12px}
+.home-view{padding-top:clamp(8px,3vw,34px)}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px;margin-top:22px}
+.home-role{display:grid;gap:5px;text-align:left;padding:14px 16px;border:1px solid #c9d7cd;border-radius:8px;background:var(--white);color:var(--accent)}
+.home-role:hover{background:var(--soft);border-color:#92aea0}
+.home-role strong{font-size:16px}
+.home-role span{font-size:13px;color:var(--muted)}
+.home-mode .layout{grid-template-columns:190px minmax(0,1fr)}
 .practice-mode .layout{grid-template-columns:190px minmax(0,1fr)}
 .practice-mode .interviews,.practice-mode .method{display:none}
 .practice-header{border-bottom:1px solid var(--line);margin:0 0 16px;padding-bottom:10px}
@@ -124,18 +132,21 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 @media(max-width:1060px){.layout{grid-template-columns:153px minmax(194px,235px) minmax(0,1fr)}.roles{padding-inline:8px}.interviews{padding-inline:10px}}
 @media(max-width:760px){.layout{display:block}.roles,.interviews{position:static;height:auto;overflow:visible}.roles{padding:14px 16px}.brand{display:flex;justify-content:space-between;align-items:start;gap:8px;margin:0 0 8px;padding:0;border:0}.brand strong{font-size:20px}.brand small{margin:2px 0 0}.nav-label,.old,#role-list,#entry-list{display:none}.mobile-select{display:grid;gap:3px;font-size:12px}.roles .mobile-select select{color:var(--ink)}.interviews{border-right:0;border-bottom:1px solid var(--line);padding:13px 16px}.interviews h2{display:none}#matches{margin-bottom:8px}.filters{margin-bottom:7px}main{padding:17px 13px 42px}.question summary{padding-inline:10px;gap:8px}.answer{padding-left:15px}.article-actions .links{gap:5px 10px}}
 @media print{.roles,.interviews,.toolbar,.method{display:none}.layout{display:block}.question{break-inside:avoid}main{padding:0}}
+@media(max-width:1060px){.home-mode .layout{grid-template-columns:153px minmax(0,1fr)}}
+@media(max-width:760px){.home-nav{width:auto;margin:0 0 8px}.home-mode .roles .mobile-select{display:none}}
 </style>
 </head>
 <body>
 <div class="layout">
   <aside class="roles" aria-label="岗位导航">
     <div class="brand"><strong>技术面经</strong><small id="date-range"></small></div>
+    <button id="home-nav" type="button" class="role home-nav">首页</button>
     <p class="nav-label">岗位</p>
     <nav id="role-list"></nav>
     <label class="mobile-select">岗位<select id="mobile-role"></select></label>
-    <div class="old" id="related-reports"><a href="https://github.com/Teddy-Yangjiale/jobs/blob/fe5a700dad8f478f05252e28f123b2d0f4f4493c/reports/2026-09-01_to_2026-12-07-jobs.md">岗位总览</a></div>
+    <div class="old" id="related-reports"><a href="https://github.com/Teddy-Yangjiale/jobs/blob/3a2bcc47917d8a56097206d742a9bd1c9538fa79/reports/2026-09-01_to_2026-12-07-jobs.md">岗位总览</a></div>
   </aside>
-  <aside class="interviews" aria-label="面经目录">
+  <aside class="interviews" id="interview-index" aria-label="面经目录">
     <h2 id="side-role">面经目录</h2>
     <p id="matches" aria-live="polite"></p>
     <button id="clear-profile" type="button" class="quiet" hidden>回到本岗位的面经</button>
@@ -214,7 +225,7 @@ const roleCounts=new Map(data.roles.map(role=>[role,data.articles.filter(a=>a.ro
 const known=new Map(data.articles.map(a=>[a.id,a]));
 const fragment=new URLSearchParams(location.hash.slice(1));
 const initialArticle=known.get(fragment.get('post'));
-const initialRole=data.roles.includes(fragment.get('role'))?fragment.get('role'):initialArticle?.role||'技术美术';
+const initialRole=data.roles.includes(fragment.get('role'))?fragment.get('role'):initialArticle?.role||'';
 const state={role:initialRole,article:initialArticle?.role===initialRole?initialArticle.id:'',profile:'',list:[]};
 const filters=['company','round','level','month','origin','access'];
 const labels={company:'全部公司',round:'全部轮次',level:'全部类型',month:'全部月份',origin:'全部来源',access:'全部入口'};
@@ -230,25 +241,42 @@ const btn=(label,cls,action)=>{const n=created('button',cls,label);n.type='butto
 const link=(label,url)=>{const n=created('a','',label);n.href=url;n.target='_blank';n.rel='noopener noreferrer';return n};
 const unique=items=>Array.from(new Set(items.filter(Boolean)));
 
-function writeHash(){const p=new URLSearchParams({role:known.get(state.article)?.role||state.role});if(state.article)p.set('post',state.article);try{history.replaceState(null,'','#'+p.toString())}catch{}}
+function writeHash(){
+  const url=new URL(location.href);
+  const params=new URLSearchParams();
+  if(state.role)params.set('role',known.get(state.article)?.role||state.role);
+  if(state.article)params.set('post',state.article);
+  url.hash=params.toString();
+  try{history.replaceState(null,'',url)}catch{}
+}
 function menu(){
   $('role-list').replaceChildren(...data.roles.map(role=>{
     const button=btn('','role',()=>selectRole(role));
-    button.setAttribute('aria-current',String(state.role===role));
+    button.dataset.role=role;
     button.append(created('span','',role),created('span','',roleCounts.get(role)));
     return button;
   }));
-  $('mobile-role').replaceChildren(...data.roles.map(role=>new Option(role,role)));
+  $('mobile-role').replaceChildren(new Option('首页',''),...data.roles.map(role=>new Option(role,role)));
+  syncNavigation();
+}
+function syncNavigation(){
+  const home=!state.role;
+  document.body.classList.toggle('home-mode',home);
+  $('home-nav').setAttribute('aria-current',String(home));
+  $('interview-index').hidden=home;
+  $('practice-toggle').hidden=home;
   $('mobile-role').value=state.role;
-  $('side-role').textContent=state.role+'面经';
+  for(const button of $('role-list').children){
+    button.setAttribute('aria-current',String(button.dataset.role===state.role));
+  }
 }
 function resetFilters(){for(const id of ['search',...filters])$(id).value='';}
 function selectRole(role){
   if(role===state.role&&!state.profile)return;
-  state.role=role;state.article='';state.profile='';resetFilters();options();update(true);
-  document.querySelectorAll('.role').forEach(b=>b.setAttribute('aria-current',String(b.firstChild.textContent===role)));
-  $('mobile-role').value=role;
-  document.querySelector('.interviews').scrollTop=0;
+  if(!role&&practice.active)setPractice(false);
+  state.role=role;state.article='';state.profile='';
+  resetFilters();syncNavigation();options();update(true);
+  $('interview-index').scrollTop=0;
   resetPracticeForRole();
   window.scrollTo(0,0);
 }
@@ -410,8 +438,23 @@ function appendExtras(root,entries,label,description){
   }
   root.append(detail);
 }
+function renderHome(root){
+  const section=created('section','home-view');
+  section.append(created('h1','','面经地图首页'),
+    created('p','intro','选择岗位，再按公司和轮次查看题目与参考回答。'),
+    created('p','intro',data.articles.length+' 篇面经资料 · '+Array.from(roleCounts.values()).reduce((sum,count)=>sum+count,0)+' 道重点题'));
+  const grid=created('div','home-grid');
+  for(const role of data.roles){
+    const card=btn('','home-role',()=>selectRole(role));
+    card.append(created('strong','',role),created('span','',roleCounts.get(role)+' 道重点题'));
+    grid.append(card);
+  }
+  section.append(grid);
+  root.append(section);
+}
 function render(){
   const root=$('reader');root.replaceChildren();
+  if(!state.role){renderHome(root);return;}
   const entry=state.list.find(x=>x.a.id===state.article);
   if(!entry){root.append(created('h1','',state.role),created('p','empty','没有匹配的面经。可以清空筛选或换一个关键词。'));return;}
   const {a,questions}=entry;
@@ -459,6 +502,7 @@ for(const id of filters)$(id).onchange=()=>update(false);
 $('search').oninput=()=>update(false);
 $('clear').onclick=()=>{resetFilters();state.profile='';options();update(false);};
 $('clear-profile').onclick=()=>setProfile('');
+$('home-nav').onclick=()=>selectRole('');
 $('mobile-role').onchange=e=>selectRole(e.target.value);
 $('mobile-article').onchange=e=>selectArticle(e.target.value);
 $('method').append(created('p','','重点题依据可见原文、原帖存档或标注出处的公开整理，按原轮次展示。整理后的问法用于复习。参考回答由本项目编写，个人经历与实测数据用自己的实际记录。'));
