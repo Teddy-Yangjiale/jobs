@@ -107,8 +107,9 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 .appendix>summary{color:var(--accent);padding:8px 0}
 .appendix>p{color:var(--muted);font-size:13px}
 .question:focus{outline:2px solid #75aa9c;outline-offset:2px}
-.map-actions{display:flex;justify-content:flex-end;gap:7px;margin-bottom:12px}
+.map-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;margin-bottom:12px}
 .map-actions a{text-decoration:none}
+.map-actions .site-home{margin-right:auto}
 .home-nav{margin-bottom:12px}
 .home-view{padding-top:clamp(8px,3vw,34px)}
 .home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px;margin-top:22px}
@@ -144,7 +145,7 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
     <p class="nav-label">岗位</p>
     <nav id="role-list"></nav>
     <label class="mobile-select">岗位<select id="mobile-role"></select></label>
-    <div class="old" id="related-reports"><a href="https://github.com/Teddy-Yangjiale/jobs/blob/3a2bcc47917d8a56097206d742a9bd1c9538fa79/reports/2026-09-01_to_2026-12-07-jobs.md">岗位总览</a></div>
+    <div class="old" id="related-reports"><a href="https://github.com/Teddy-Yangjiale/jobs/blob/b3f23370fcb6254d95e11cb41caba781ec22be6e/reports/2026-09-01_to_2026-12-07-jobs.md">岗位总览</a></div>
   </aside>
   <aside class="interviews" id="interview-index" aria-label="面经目录">
     <h2 id="side-role">面经目录</h2>
@@ -161,7 +162,11 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
     <nav id="entry-list" aria-label="当前岗位的面经"></nav>
   </aside>
   <main id="main"><div class="content">
-    <div class="map-actions" id="map-actions"><a class="quiet" href="resume-projects.html">简历项目库</a><button id="practice-toggle" type="button" class="quiet" aria-controls="practice" aria-pressed="false">快速练习</button></div>
+    <div class="map-actions" id="map-actions">
+      <a class="quiet site-home" href="https://teddy-yangjiale.github.io/jobs/">返回网站首页</a>
+      <a class="quiet" href="resume-projects.html">简历项目库</a>
+      <button id="practice-toggle" type="button" class="quiet" aria-controls="practice" aria-pressed="false">快速练习</button>
+    </div>
     <div id="practice" hidden></div>
     <div id="reader"></div>
     <details class="method"><summary>题目和参考回答的来源</summary><div id="method"></div></details>
