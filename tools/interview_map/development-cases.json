@@ -1,4 +1,277 @@
 {
+  "judge": {
+    "title": "MT-Bench 裁判与人工对照",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "MT-Bench 对开放式答案做模型评审，并分析位置、冗长和自我偏好。配对输入对调顺序能暴露位置偏差。",
+    "verification": "将同一对答案按两个顺序分别评分。固定模型、版本与 rubric，再与双人仲裁标签对照。",
+    "followup": "有正确答案和可执行规则时，先单测规则，再用裁判覆盖开放式质量。",
+    "source": [
+      "MT-Bench 与 Chatbot Arena 论文",
+      "https://arxiv.org/abs/2306.05685"
+    ]
+  },
+  "ppo": {
+    "title": "PPO 的批内复用与裁剪目标",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "PPO 由策略生成一批数据，再以新旧概率比的 clipped surrogate 做多轮 minibatch 更新。",
+    "verification": "对固定 rollout 手算正、负两种优势的裁剪情况，对照初始比率、策略 KL、clip fraction。",
+    "followup": "裁剪代理目标不会硬限制所有位置的策略变化；异步实现还要追踪样本滞后。",
+    "source": [
+      "PPO 原论文",
+      "https://arxiv.org/abs/1707.06347"
+    ]
+  },
+  "gae": {
+    "title": "GAE 用反向递推计算优势",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "GAE 将一串 TD 残差按折扣和 λ 加权。实现可从轨迹尾部扫描，结合终止位和可引导估计的最后状态。",
+    "verification": "用三步已知奖励和价值的轨迹，计算 λ=0 与 λ=1，再对拍中间 λ 与截断边界。",
+    "followup": "真实终止和时间截断的 bootstrap 策略要在环境契约中写明。",
+    "source": [
+      "GAE 原论文",
+      "https://arxiv.org/abs/1506.02438"
+    ]
+  },
+  "algorithms": {
+    "title": "CPython 标准库的数据结构实现",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "CPython 的 deque、heapq 和排序实现可用于给手写题提供对照。手写算法先约定输入输出与边界，再和库的简单解对拍。",
+    "verification": "使用固定 seed 随机小输入，另覆盖空、重复、负数、退化结构与极端整数。",
+    "followup": "复杂度说明包括输出成本、递归栈和极端输入。",
+    "source": [
+      "CPython 标准库源码",
+      "https://github.com/python/cpython/tree/main/Lib"
+    ]
+  },
+  "process-reward": {
+    "title": "PRM800K 的逐步监督",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "Let's Verify Step by Step 发布 PRM800K，利用人类对数学解答的中间步骤反馈训练过程奖励。",
+    "verification": "在可执行工具任务里类比标注关键步骤，比较步骤质量、终局成功及高分失败例。",
+    "followup": "数学的过程标注不能直接等同工具工作流的执行真值，需额外定义可核对事件。",
+    "source": [
+      "过程监督论文与 PRM800K",
+      "https://arxiv.org/abs/2305.20050"
+    ]
+  },
+  "audio": {
+    "title": "Qwen2.5-Omni 的语言与语音生成路径",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "公开报告给出 Thinker–Talker 结构。Thinker 负责多模态理解与文本，Talker 可根据中间表征生成流式语音。",
+    "verification": "对同一请求记录 VAD 结束、推理首包与首段可播放音频，再注入停顿和打断。",
+    "followup": "报告的架构可以作为案例，具体设备和测试延迟要实测。",
+    "source": [
+      "Qwen2.5-Omni 官方模型卡",
+      "https://huggingface.co/Qwen/Qwen2.5-Omni-3B"
+    ]
+  },
+  "optimizer": {
+    "title": "PyTorch AdamW 的状态、偏差修正与解耦衰减",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "AdamW 保存梯度一阶和二阶矩，做初期偏差修正，并将权重衰减放在自适应梯度更新之外。",
+    "verification": "一维参数做两步已知梯度对拍，另测符合与不符合 weight decay 条件的参数组。",
+    "followup": "估显存时参数、梯度、优化器状态和激活分别记账。",
+    "source": [
+      "PyTorch AdamW 官方文档",
+      "https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html"
+    ]
+  },
+  "visual-kl": {
+    "title": "Winoground 用成对图文检验视觉绑定",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "Winoground 用图文配对和语义互换检测视觉关系组合能力。类似方法可用最小视觉改动检验模型是否只靠文字猜。",
+    "verification": "对成对图片固定文本前缀，比较答案 token 在同词表上的变化，再用无关区域改动作负控。",
+    "followup": "逐 token KL 是这里建议的诊断，Winoground 本身按图文配对评估。",
+    "source": [
+      "Winoground 论文",
+      "https://arxiv.org/abs/2204.03162"
+    ]
+  },
+  "pivot": {
+    "title": "PivotRL 从关键中间节点采局部轨迹",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "PivotRL 从中间回合做局部 on-policy 采样，筛选动作结果方差高的节点，并可奖励功能等价动作。",
+    "verification": "从同一快照分叉，限制对比动作数量和预算，比较后续可验证结果。对照随机节点或全轨迹。",
+    "followup": "可恢复状态与无法回放的外部状态需要区别处理；解释工具出错与策略失误。",
+    "source": [
+      "PivotRL 原论文",
+      "https://arxiv.org/abs/2603.21383"
+    ]
+  },
+  "opsd": {
+    "title": "Self-Distilled Reasoner 的特权条件",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "OPSD 用同一模型扮演两种角色，教师条件可包含参考推导，学生只看到正常输入并生成 rollout。",
+    "verification": "对同一生成位置比较有无特权条件的分布，检查去掉参考后是否仍能解题。",
+    "followup": "特权信息不能偷偷进入学生输入；动态教师是否停止梯度及版本须与所用算法对齐。",
+    "source": [
+      "OPSD 原论文",
+      "https://arxiv.org/abs/2601.18734"
+    ]
+  },
+  "qwen-embedding": {
+    "title": "Qwen3 Embedding 与 Reranker 两级检索",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "Qwen3 Embedding 生成可预索引的向量，Reranker 对查询和候选一起评分。工程上将两者用于候选生成与精排。",
+    "verification": "用高混淆同名候选测试向量召回和 reranker 排位，测 Recall@K、nDCG 与延迟。",
+    "followup": "抓不到候选的错误不能归到 reranker；数据库细粒度任务可额外索引列和关系描述。",
+    "source": [
+      "Qwen3 Embedding 官方技术说明",
+      "https://qwenlm.github.io/blog/qwen3-embedding/"
+    ]
+  },
+  "gspo": {
+    "title": "GSPO 的长度归一序列比率",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "GSPO 用新旧策略 token 对数概率差在回复上取均值，再指数化，作为序列级 surrogate 的比率。",
+    "verification": "固定一批短长样本对比 token 比率、完整乘积与几何平均，测 clip 分位与用时。",
+    "followup": "长度归一能抑制极端权重，属于目标近似。注意与精确轨迹重要性比率的区别。",
+    "source": [
+      "GSPO 原论文",
+      "https://arxiv.org/abs/2507.18071"
+    ]
+  },
+  "normalization": {
+    "title": "PyTorch 按统计轴区分 LayerNorm、RMSNorm 与 BatchNorm",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "LayerNorm 在配置的特征维计算均值方差；RMSNorm 用均方根尺度；BatchNorm 常依赖 batch 与运行统计。",
+    "verification": "固定特征，交换同行 batch 成员，比较这些归一层的输出差异和 train/eval 行为。",
+    "followup": "上线时还需核对 eps、低精度累积、张量布局与无效元素。",
+    "source": [
+      "PyTorch 神经网络层文档",
+      "https://docs.pytorch.org/docs/stable/nn.html#normalization-layers"
+    ]
+  },
+  "mobile": {
+    "title": "TorchVision MobileNetV3 轻量端侧基线",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "MobileNetV3 提供面向移动场景的轻量模型与相应权重。导出目标设备后需核对图像预处理、算子支持与加速路径。",
+    "verification": "同设备同输入对比候选精度、P95、内存与热稳态，报告 CPU fallback 和预处理。",
+    "followup": "参数与 FLOPs 可筛方案，实测才可说明某设备上的代价。",
+    "source": [
+      "TorchVision MobileNetV3 官方文档",
+      "https://docs.pytorch.org/vision/stable/models/mobilenetv3.html"
+    ]
+  },
+  "deepseek-opd": {
+    "title": "DeepSeek-V4 的多域专家与全词表 OPD",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "DeepSeek-V4 的公开报告将领域专家的独立后训练与学生策略上的多教师融合串联。全词表监督降低单动作估计的波动。",
+    "verification": "在可复现小任务分别比较单老师、多域老师、全词表和近似，并报分域能力与每步开销。",
+    "followup": "G-OPD 的奖励外推是另一论文的目标扩展，不能直接等同 V4 多教师。",
+    "source": [
+      "DeepSeek-V4 技术报告",
+      "https://arxiv.org/abs/2606.19348"
+    ]
+  },
+  "graph-rag": {
+    "title": "Microsoft GraphRAG 的实体关系与社区索引",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "GraphRAG 从文档抽实体和关系，建立图及社区摘要，为本地问题或全局问题选择不同检索路径。",
+    "verification": "使用有真实跨文档证据的题，与纯文本 RAG 在同预算比较来源覆盖、回答正确与成本。",
+    "followup": "模型提取的实体边要保留原证据，数据库血缘场景优先接已有结构和执行线索。",
+    "source": [
+      "Microsoft GraphRAG 开源实现",
+      "https://github.com/microsoft/graphrag"
+    ]
+  },
+  "verl": {
+    "title": "verl 的 actor、rollout 与奖励数据流",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "verl 以分布式训练和推理引擎承载 actor/critic 等角色，由 driver 组织生成、评分、优化和权重同步。",
+    "verification": "以小批 log-prob 和 reward 对拍，再分阶段计时。同步与异步分别验证权重版本。",
+    "followup": "角色的共置、是否使用 critic 和生成后端因配置而变。",
+    "source": [
+      "verl 官方文档",
+      "https://verl.readthedocs.io/en/latest/"
+    ]
+  },
+  "bpe": {
+    "title": "Hugging Face Tokenizers 的 BPE 流程",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "BPE 训练按词频统计相邻 token 对，只合并当前选中 pair。部署编码按训练得到的合并优先级执行。",
+    "verification": "用小词频表手算前几轮合并，测试重复 token、并列键和 round-trip。",
+    "followup": "参考实现有预分词、词表和特殊 token 政策；简单字符版与 byte-level 需明确差异。",
+    "source": [
+      "Hugging Face BPE 实现课程",
+      "https://huggingface.co/learn/llm-course/chapter6/5"
+    ]
+  },
+  "passk": {
+    "title": "HumanEval 用测试验收多候选代码",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "HumanEval 用可执行测试确认代码候选，报告从 n 个样本的 c 个正确解估计的 pass@k。",
+    "verification": "对 k=1 和 k=n 手算边界，固定采样温度、停止规则和测试环境。",
+    "followup": "pass@k 假设可识别至少一个正确候选，不能直接等价于系统实际的选优成功率。",
+    "source": [
+      "Evaluating Large Language Models Trained on Code",
+      "https://arxiv.org/abs/2107.03374"
+    ]
+  },
+  "sglang": {
+    "title": "SGLang 的 RadixAttention 和前缀复用",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "SGLang 可用 radix 结构管理有公共前缀的 KV，并提供结构化生成接口。",
+    "verification": "用固定模型分别重放高重复和无重复请求，比 TTFT、TPOT 和缓存开销。",
+    "followup": "改动模型版本、模板或指令 token 会影响可共享前缀。",
+    "source": [
+      "SGLang 官方文档",
+      "https://docs.sglang.io/"
+    ]
+  },
+  "kimi-k25": {
+    "title": "Kimi K2.5 技术报告的多模态与 Agent 训练",
+    "roles": [],
+    "match": "",
+    "topics": [],
+    "implementation": "K2.5 报告讨论视觉语言能力和 agentic 训练，并给出并行 Agent 的训练与评估。",
+    "verification": "选同一可运行任务对照串行与并行，固定工具和总 token，记录墙钟及成功率。",
+    "followup": "报道的整体模型规模和测评结果不能直接当作个人复现性能。",
+    "source": [
+      "Kimi K2.5 技术报告",
+      "https://arxiv.org/abs/2602.02276"
+    ]
+  },
   "sft-mask": {
     "title": "TRL 对话 SFT 的标签掩码",
     "roles": ["基础模型", "后训练", "视觉算法", "Agentic RL"],

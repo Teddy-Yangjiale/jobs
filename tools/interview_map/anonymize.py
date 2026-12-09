@@ -13,7 +13,7 @@ ARTICLE_FIELDS = (
 )
 AUDIT_FIELDS = ("date", "mode", "new", "before", "shortlist", "counts", "note")
 QUESTION_FIELDS = ("text", "round", "lane", "followup", "auditState")
-ANSWERS = ("visual-answers.txt", "case-answers.txt", "detailed-answers.txt")
+ANSWERS = ("visual-answers.txt", "case-answers.txt", "detailed-answers.txt", "post-training-answers.txt")
 ANSWER_HEADING = re.compile(r"^\[([^\]\n]+)\][ \t]*$", re.M)
 MONTH = re.compile(r"\d{4}-\d{2}")
 URL = re.compile(r"(?:https?://|www\.)[^\s，。；！？、）>]+", re.I)

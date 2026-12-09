@@ -94,6 +94,10 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
 .development-case h3{margin:0;font-size:14px;color:var(--accent)}
 .development-case .label{font-weight:650;color:var(--accent);margin-right:.5em}
 .development-case a{font-size:12px}
+.answer-walkthrough{margin:12px 0;display:grid;gap:10px}
+.answer-walkthrough p,.spoken-answer p{margin:4px 0 0}
+.answer-walkthrough h3,.spoken-answer h3{margin:0;font-size:14px;color:var(--accent)}
+.spoken-answer{padding:11px 13px;border-left:3px solid var(--accent);background:#f4f8f3}
 .empty{border:1px solid var(--line);padding:16px;border-radius:8px;background:#fff;color:var(--muted);margin-top:15px}
 .method{border-top:1px solid var(--line);padding-top:13px;margin-top:28px;color:var(--muted);font-size:13px}
 .method p{max-width:85ch}
@@ -330,6 +334,28 @@ function answerPanel(q){
   if(q.auditState==='pending')out.append(created('p','context','目前保留作备考线索。可见正文与这条旧问法还无法充分对应。'));
   if(q.auditState==='practice')out.append(created('p','mode','来自公开题库或复习材料。'));
   const references=new Set(answer.refs||[]);
+  if(answer.walkthrough){
+    const content=answer.walkthrough;
+    const spoken=created('section','spoken-answer');
+    spoken.append(created('h3','','面试口述示例'),prose('p','',content.spoken));
+    out.append(spoken);
+    const walkthrough=created('div','answer-walkthrough');
+    for(const [label,key] of [['为什么这么选','why'],['具体怎么做','implementation'],['出了问题怎么查','diagnosis'],['怎么验证','verification']]){
+      const section=created('section');
+      section.append(created('h3','',label),prose('p','',content[key]));
+      walkthrough.append(section);
+    }
+    out.append(walkthrough);
+  }
+  if(answer.code){
+    const sample=created('details','source answer-code');
+    const pre=created('pre');
+    const code=created('code','',answer.code);
+    code.dataset.language='python';
+    pre.append(code);
+    sample.append(created('summary','','参考实现 · Python'),pre);
+    out.append(sample);
+  }
   if(answer.anchor)out.append(prose('p','context','承接同轮的问题 · '+answer.anchor));
   if(answer.text)out.append(studyText(answer.text,true));
   const topics=answer.topics||[];

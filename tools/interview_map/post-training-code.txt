@@ -1,0 +1,176 @@
+[手撕代码，写了一个SFT时的loss]
+[SFT的目标函数]
+import torch.nn.functional as F
+
+def sft_loss(logits, labels):
+    # labels 中的 prompt、padding 与工具观测已经置为 -100。
+    predictions = logits[:, :-1, :].float()
+    targets = labels[:, 1:]
+    total = F.cross_entropy(
+        predictions.reshape(-1, logits.size(-1)),
+        targets.reshape(-1), ignore_index=-100, reduction="sum",
+    )
+    return total / targets.ne(-100).sum().clamp_min(1)
+
+[手撕GRPO loss]
+[要求用 PyTorch 写一个简化版 GRPO Loss]
+import torch
+
+def grpo_loss(logp, old_logp, rewards, mask, eps=0.2):
+    # rewards: [题目, 组内回答]，logp 与 mask 再加 token 维。
+    scores = rewards.detach().float()
+    centered = scores - scores.mean(dim=1, keepdim=True)
+    advantage = centered / (scores.std(dim=1, keepdim=True, unbiased=False) + 1e-6)
+    log_ratio = (logp.float() - old_logp.detach().float()).masked_fill(~mask, 0)
+    ratio = log_ratio.exp()
+    raw = ratio * advantage.unsqueeze(-1)
+    clipped = ratio.clamp(1 - eps, 1 + eps) * advantage.unsqueeze(-1)
+    # 这个简化版本取有效 token 均值，没有单独加 reference KL。
+    return -torch.minimum(raw, clipped).masked_fill(~mask, 0).sum() / mask.sum().clamp_min(1)
+
+[现场实现 Multi-Head Attention]
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class MHA(nn.Module):
+    def __init__(self, width, heads):
+        super().__init__()
+        if width % heads:
+            raise ValueError("width must be divisible by heads")
+        self.heads = heads
+        self.qkv = nn.Linear(width, 3 * width)
+        self.output = nn.Linear(width, width)
+
+    def forward(self, x):
+        batch, tokens, width = x.shape
+        q, k, v = [
+            part.reshape(batch, tokens, self.heads, width // self.heads).transpose(1, 2)
+            for part in self.qkv(x).chunk(3, dim=-1)
+        ]
+        scores = q @ k.transpose(-2, -1) / q.size(-1) ** 0.5
+        future = torch.ones((tokens, tokens), dtype=torch.bool, device=x.device).triu(1)
+        weights = F.softmax(scores.masked_fill(future, -torch.inf), dim=-1)
+        return self.output((weights @ v).transpose(1, 2).reshape(batch, tokens, width))
+
+[手撕环节：仅使用基础的math库]
+from math import exp, sqrt
+
+def causal_attention(q, k, v):
+    if not q:
+        return []
+    result = []
+    scale = sqrt(len(q[0]))
+    for i, query in enumerate(q):
+        scores = [sum(a * b for a, b in zip(query, key)) / scale for key in k[:i+1]]
+        peak = max(scores)
+        weights = [exp(score - peak) for score in scores]
+        total = sum(weights)
+        result.append([
+            sum(weight * value[dim] for weight, value in zip(weights, v)) / total
+            for dim in range(len(v[0]))
+        ])
+    return result
+
+[手写线性回归与 SGD]
+def sgd_step(features, targets, weights, bias, lr):
+    grad = [0.0] * len(weights)
+    bias_grad = 0.0
+    for row, target in zip(features, targets):
+        residual = sum(x * w for x, w in zip(row, weights)) + bias - target
+        for j, value in enumerate(row):
+            grad[j] += 2 * residual * value
+        bias_grad += 2 * residual
+    scale = lr / len(targets)
+    return [w - scale * g for w, g in zip(weights, grad)], bias - scale * bias_grad
+
+[手撕：实现BPE分词器]
+from collections import Counter
+
+def merge_pair(tokens, pair):
+    output, i = [], 0
+    while i < len(tokens):
+        if tokens[i:i+2] == pair:
+            output.append("".join(pair))
+            i += 2
+        else:
+            output.append(tokens[i])
+            i += 1
+    return tuple(output)
+
+def train_bpe(word_counts, steps):
+    words = {tuple(word): count for word, count in word_counts.items()}
+    merges = []
+    for _ in range(steps):
+        pairs = Counter()
+        for tokens, count in words.items():
+            for pair in zip(tokens, tokens[1:]):
+                pairs[pair] += count
+        if not pairs:
+            break
+        pair = min(pairs, key=lambda p: (-pairs[p], p))
+        merged = Counter()
+        for tokens, count in words.items():
+            merged[merge_pair(tokens, pair)] += count
+        words = merged
+        merges.append(pair)
+    return merges
+
+def encode_word(word, merges):
+    tokens = tuple(word)
+    for pair in merges:
+        tokens = merge_pair(tokens, pair)
+    return tokens
+
+[手撕算法：判断链表是否有环]
+def has_cycle(head):
+    slow = fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False
+
+[手撕环节：二叉树层序遍历]
+from collections import deque
+
+def level_order(root):
+    if root is None:
+        return []
+    queue = deque([root])
+    levels = []
+    while queue:
+        level = []
+        for _ in range(len(queue)):
+            node = queue.popleft()
+            level.append(node.val)
+            for child in (node.left, node.right):
+                if child is not None:
+                    queue.append(child)
+        levels.append(level)
+    return levels
+
+[手撕：一个随机数组，排序后相邻两个数的最大差值]
+def maximum_gap(values):
+    if len(values) < 2:
+        return 0
+    low, high = min(values), max(values)
+    if low == high:
+        return 0
+    intervals = len(values) - 1
+    width = (high - low + intervals - 1) // intervals
+    buckets = [None] * ((high - low) // width + 1)
+    for value in values:
+        index = (value - low) // width
+        entry = buckets[index]
+        buckets[index] = (value, value) if entry is None else (
+            min(entry[0], value), max(entry[1], value)
+        )
+    largest, previous = 0, low
+    for entry in buckets:
+        if entry is not None:
+            start, end = entry
+            largest = max(largest, start - previous)
+            previous = end
+    return largest

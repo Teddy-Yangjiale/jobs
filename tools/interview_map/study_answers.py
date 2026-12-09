@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from development_cases import QUESTION_STATES, load_cases, load_expanded_answers, public_case, select_case
+from post_training_answers import load_post_training_answers, load_post_training_code
 
 BASE = Path(__file__).parent
 
@@ -223,6 +224,8 @@ def study_data(data):
     topics=topics_from_files()
     development_cases=load_cases()
     expanded_answers=load_expanded_answers()
+    post_training=load_post_training_answers()
+    post_training_code=load_post_training_code()
     manual={}
     for name in ('visual-answers.txt','case-answers.txt','detailed-answers.txt'):
         for article_id, answers in direct_answers(name).items():
@@ -234,6 +237,19 @@ def study_data(data):
         if theme_weights:
             article['answerThemes']=[topics[i].name for i,_ in theme_weights.most_common(3)]
         for index, q in enumerate(article['questions']):
+            if article['role']=='后训练' and q.get('auditState')!='excluded':
+                key=(article['id'], q.get('recordId', index + 1))
+                answer=post_training.pop(key, None)
+                if answer is None:
+                    raise ValueError(f"Missing post-training answer for {key}")
+                if answer['development'] not in development_cases:
+                    raise ValueError(f"Unknown development case for {key}")
+                code=next((snippet for prefix,snippet in post_training_code.items() if q['text'].startswith(prefix)), None)
+                if code:
+                    answer['code']=code
+                q['answer']=answer
+                counts['逐题详解']+=1
+                continue
             text=q['text']
             expanded=next((body for prefix, body in expanded_answers if text.startswith(prefix)), None)
             topical_index=next(iter(scores[index]), None)
@@ -291,6 +307,8 @@ def study_data(data):
                 counts[q['answer']['mode']]-=1
                 counts['移除原帖闲聊']+=1
                 article['questions'].remove(q)
+    if post_training:
+        raise ValueError(f"Post-training answers without matching questions: {list(post_training)}")
     data['answerTopics']=[{'title':t.name,'text':t.text,'code':t.code,'language':t.language,'refs':REF_MATCH.get(t.name,())} for t in topics]
     data['answerReferences']=REFERENCES
     data['developmentCases']={key:public_case(case) for key,(case,_,_) in development_cases.items()}
