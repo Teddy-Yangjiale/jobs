@@ -145,7 +145,8 @@ function studyText(value, paragraphs = false) {
     const list = document.getElementById("list");
     const panel = document.getElementById("panel");
     const allRoles = "全部方向";
-    let role = allRoles;
+    const requestedRole = new URLSearchParams(location.hash.slice(1)).get("role");
+    let role = data.roles.includes(requestedRole) ? requestedRole : allRoles;
     let selected = "";
 
     function element(tag, value, className) {
@@ -161,6 +162,19 @@ function studyText(value, paragraphs = false) {
       return node;
     }
 
+    function updateRoleLink() {
+      const url = new URL(location.href);
+      const fragment = new URLSearchParams(url.hash.slice(1));
+      if (role === allRoles) fragment.delete("role");
+      else fragment.set("role", role);
+      url.hash = fragment.toString();
+      try {
+        history.replaceState(null, "", url);
+      } catch {
+        // The filter also works in previews that restrict history changes.
+      }
+    }
+
     function renderFilters() {
       filters.replaceChildren();
       for (const name of [allRoles, ...data.roles]) {
@@ -172,6 +186,7 @@ function studyText(value, paragraphs = false) {
         button.addEventListener("click", () => {
           role = name;
           selected = "";
+          updateRoleLink();
           render();
           filters.querySelector('[aria-pressed="true"]').focus();
         });
