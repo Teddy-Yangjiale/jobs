@@ -9,7 +9,7 @@
 - [A 类面经地图](https://teddy-yangjiale.github.io/jobs/interview-map.html) · 从岗位总览进入，按公司和轮次查看题目、参考回答和快速练习。
 - [A 类简历项目库](https://teddy-yangjiale.github.io/jobs/resume-projects.html) · 浏览 100 份匿名简历、243 段项目与经历及 625 道模拟题。
 
-- [B 类岗位、面经与项目练习](https://teddy-yangjiale.github.io/jobs/business-roles.html) · 按岗位切换招聘职责、面试问题与参考回答、模拟项目。
+- [B 类岗位、面经与项目练习](https://teddy-yangjiale.github.io/jobs/business-roles.html) · 按岗位查看 JD、分轮面经、原帖摘记和简历项目。简历材料标注图中项目、本人公开复盘或模拟练习。原帖对应关系保留在本地。
 
 ## 查阅资料
 

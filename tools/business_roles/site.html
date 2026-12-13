@@ -518,7 +518,7 @@ const $ = id => document.getElementById(id);
 const content = $('content');
 const directions = $('directions');
 const select = $('roles');
-const sections = { jobs: '招聘岗位 JD', interviews: '面经与回答', projects: '模拟项目与练习' };
+const sections = { jobs: '招聘岗位 JD', interviews: '面经与回答', projects: '简历项目与练习' };
 
 const el = (tag, text, cls) => {
   const node = document.createElement(tag);
@@ -562,8 +562,14 @@ function questionList(items, openFirst = false) {
 
     const body = el('div', '', 'qa-body');
     const ans = el('p', '', 'qa-answer');
-    ans.append(el('strong', '参考回答'), item.answer);
+    ans.append(el('strong', '面试口述'), item.answer);
     body.append(ans);
+    if (item.approach || item.verification) {
+      body.append(fields([
+        ['具体做法', item.approach],
+        ['排查与验收', item.verification]
+      ]));
+    }
     if (item.followup) {
       const fu = el('p', '', 'qa-followup');
       fu.append(el('strong', '延伸追问'), item.followup);
@@ -649,18 +655,20 @@ function renderOverview() {
   const totalJobs = data.roles.reduce((s, r) => s + r.jobs.length, 0);
   const totalInterviews = data.roles.reduce((s, r) => s + r.interviews.length, 0);
   const totalQs = data.roles.reduce((s, r) => s + r.interviews.reduce((a, b) => a + b.questions.length, 0), 0);
+  const digests = data.roles.reduce((sum, role) => sum + (role.sourceDigests?.length ?? 0), 0);
 
   const hero = el('section', '', 'overview-hero');
   hero.append(
     el('span', 'B 类 · 产品与业务', 'pill pill-b'),
     el('h1', 'B 类岗位方向总览'),
-    el('p', '按「产品与分析」「电商与市场」「供应链与采购」三大板块组织，每个方向均包含可核验的招聘 JD、真实面经复盘与可独立完成的模拟项目。')
+    el('p', '在三大板块中选择岗位，查看招聘 JD、分轮面经和简历项目。')
   );
   const stats = el('div', '', 'overview-stats');
   stats.append(
     el('span', `${data.roles.length} 个细分方向`, 'pill num'),
     el('span', `${totalJobs} 条招聘 JD`, 'pill num'),
     el('span', `${totalInterviews} 份面经 · ${totalQs} 道题`, 'pill num'),
+    el('span', `${digests} 条原帖摘记`, 'pill num'),
     el('span', `更新于 ${data.checked}`, 'pill num')
   );
   hero.append(stats);
@@ -696,14 +704,14 @@ function renderOverview() {
       cStats.append(
         el('span', `${role.jobs.length} 条 JD`, 'stat-chip'),
         el('span', `${role.interviews.length} 篇面经 · ${qCount} 题`, 'stat-chip'),
-        el('span', `1 个模拟项目`, 'stat-chip')
+        el('span', `${1 + (role.resumeProjects?.length ?? 0)} 个项目`, 'stat-chip')
       );
       card.append(cStats);
       const cAct = el('div', '', 'card-actions');
       cAct.append(
         link('招聘 JD →', route(role, 'jobs'), 'card-link'),
         link('面经', route(role, 'interviews'), 'card-link card-link-sub'),
-        link('模拟项目', route(role, 'projects'), 'card-link card-link-sub')
+        link('简历项目', route(role, 'projects'), 'card-link card-link-sub')
       );
       card.append(cAct);
       grid.append(card);
@@ -738,7 +746,6 @@ function render() {
 
   document.title = `${role.name} · B 类产品与业务`;
   const qCount = role.interviews.reduce((s, i) => s + i.questions.length, 0);
-  const pCount = role.project.questions.length;
 
   const hero = el('header', '', 'role-hero');
   hero.append(el('span', `B 类 · ${role.group}`, 'pill pill-b'), el('h1', role.name), el('p', role.summary, 'role-hero-desc'));
@@ -749,7 +756,7 @@ function render() {
   for (const [key, label, count] of [
     ['jobs', '招聘岗位 JD', `${role.jobs.length}`],
     ['interviews', '面经与回答', `${qCount} 题`],
-    ['projects', '模拟项目与练习', `${pCount} 题`]
+    ['projects', sections.projects, `${1 + (role.resumeProjects?.length ?? 0)} 个`]
   ]) {
     const a = link('', route(role, key));
     a.setAttribute('aria-current', String(view === key));
@@ -766,18 +773,48 @@ function render() {
     const toolbar = el('div', '', 'qa-toolbar');
     toolbar.append(el('span', `${role.interviews.length} 份面经复盘 · 共 ${qCount} 道重点题`));
     const btns = el('div', '', 'context-actions');
-    const exp = el('button', '展开全部', 'btn btn-sm');
+    const exp = el('button', '展开全部答案', 'btn btn-sm');
     exp.type = 'button';
-    exp.onclick = () => content.querySelectorAll('.qa-item').forEach(d => d.open = true);
+    exp.onclick = () => content.querySelectorAll('.qa-item:not(.source-digest)').forEach(d => d.open = true);
     const col = el('button', '收起全部', 'btn btn-sm');
     col.type = 'button';
-    col.onclick = () => content.querySelectorAll('.qa-item').forEach(d => d.open = false);
+    col.onclick = () => content.querySelectorAll('.qa-item:not(.source-digest)').forEach(d => d.open = false);
     btns.append(exp, col);
     toolbar.append(btns);
     content.append(toolbar);
     role.interviews.forEach((interview, idx) => content.append(interviewCard(interview, idx === 0)));
-    content.append(el('p', '题目按候选人复盘转述；参考回答与延伸追问为备考示例，面试时请结合本人真实经历作答。', 'note-box'));
+    if (role.sourceDigests?.length) {
+      const index = el('section', '', 'card');
+      index.append(el('h2', '更多原帖摘记'),
+        el('p', `核读 ${role.sourceDigests.length} 条公开材料。点开查看候选人复述的题目、经历及来源类型。部分帖子也用于本页上方的详细回答。`, 'note-box'));
+      const list = el('div', '', 'qa-list');
+      for (const entry of role.sourceDigests) {
+        const item = el('details', '', 'qa-item source-digest');
+        item.append(el('summary', entry.title), el('div', entry.date, 'card-meta'),
+          el('p', entry.summary, 'qa-body'));
+        list.append(item);
+      }
+      index.append(list);
+      content.append(index);
+    }
+    content.append(el('p', '题目取自可见复盘，回答是练习示例。面试时请替换为本人可核实的材料。', 'note-box'));
   } else {
+    const projects = role.resumeProjects ?? [];
+    if (projects.length) {
+      content.append(el('h2', '简历项目与答辩'));
+      for (const p of projects) {
+        const example = el('article', '', 'card');
+        const header = el('div', '', 'card-head');
+        header.append(el('span', p.evidence, 'pill pill-b'), el('h3', p.title));
+        example.append(header, fields([
+          ['可见经历或场景', p.observed],
+          ['实现与选型', p.choice],
+          ['交付与验收', p.validation],
+          ['完成后怎样写简历', p.resume]
+        ]), questionList(p.questions));
+        content.append(example);
+      }
+    }
     const p = role.project;
     const article = el('article', '', 'card');
     const head = el('div', '', 'card-head');
@@ -801,8 +838,6 @@ function render() {
       sHead.append(el('h3', '匿名简历观察'), el('p', r.scope, 'card-meta'));
       sample.append(sHead, el('p', r.summary), el('p', r.limit, 'note-box'));
       content.append(sample);
-    } else {
-      content.append(el('p', '本方向暂未收录可公开的匿名简历样本。可先用模拟数据独立完成上方项目并准备答辩追问。', 'note-box'));
     }
   }
 }

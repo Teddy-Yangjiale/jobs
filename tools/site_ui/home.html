@@ -509,7 +509,7 @@ const kpis = [
   { label: '覆盖细分方向', value: `${t.roles} 个`, detail: `A 类 ${t.aRoles} 技术 · B 类 ${t.bRoles} 产品业务` },
   { label: 'A 类 · 技术面经', value: `${t.aQuestions.toLocaleString('zh-CN')} 题`, detail: `${t.aPosts} 篇结构化面经 · 含快速练习` },
   { label: 'A 类 · 简历项目库', value: `${t.resumes} 份`, detail: `${t.projects} 段项目拆解 · ${t.simulations} 道模拟题` },
-  { label: 'B 类 · 产品与业务', value: `${t.bJobs} 条 JD`, detail: `${t.bInterviews} 份面经 · ${t.bQuestions} 题 · ${t.bRoles} 个模拟项目` },
+  { label: 'B 类 · 产品与业务', value: `${t.bJobs} 条 JD`, detail: `${t.bQuestions} 道详解 · ${t.bSourceNotes} 条摘记 · ${t.bProjects} 个项目` },
 ];
 $('kpi-grid').replaceChildren(...kpis.map(item => {
   const card = el('div', 'kpi');
@@ -571,7 +571,7 @@ function renderBCard(role) {
   stats.append(
     el('span', 'stat-chip', `${role.jobs} 条 JD`),
     el('span', 'stat-chip', `${role.interviews} 篇面经 · ${role.questions} 题`),
-    el('span', 'stat-chip', `1 个模拟项目`)
+    el('span', 'stat-chip', `${role.projectCount} 个项目`)
   );
   card.append(stats);
 
@@ -579,7 +579,7 @@ function renderBCard(role) {
   actions.append(
     linkEl(jobsUrl, 'card-link', '招聘 JD →'),
     linkEl(interviewUrl, 'card-link card-link-secondary', '面经'),
-    linkEl(projectUrl, 'card-link card-link-secondary', '模拟项目')
+    linkEl(projectUrl, 'card-link card-link-secondary', '简历项目')
   );
   card.append(actions);
   return card;
@@ -654,7 +654,7 @@ function renderDirectory() {
       'b-roles',
       'B 类',
       '产品与业务方向',
-      `12 个高频产品与业务岗位，按职能分为 3 大板块；每个方向聚合「招聘 JD」「面经复盘」与「模拟项目练习」。`,
+      `12 个高频产品与业务岗位，按职能分为 3 大板块；每个方向聚合「招聘 JD」「面经复盘」与「简历项目」。`,
       [
         { href: 'business-roles.html', cls: 'btn btn-sm', label: '进入 B 类岗位总览 →' },
       ],

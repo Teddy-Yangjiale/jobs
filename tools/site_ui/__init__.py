@@ -154,6 +154,8 @@ def build_home_data(root: Path = ROOT) -> dict:
             "interviews": len(role["interviews"]),
             "questions": sum(len(item["questions"]) for item in role["interviews"]),
             "projectQuestions": len(role["project"]["questions"]),
+            "projectCount": 1 + len(role.get("resumeProjects", [])),
+            "sourceNotes": len(role.get("sourceDigests", [])),
         })
     b_groups = [
         {"index": f"{idx:02d}", "name": name, "roles": b_group_map[name]}
@@ -188,6 +190,8 @@ def build_home_data(root: Path = ROOT) -> dict:
             "bJobs": total_b_jobs,
             "bInterviews": total_b_interviews,
             "bQuestions": total_b_questions,
+            "bSourceNotes": sum(len(r.get("sourceDigests", [])) for r in business["roles"]),
+            "bProjects": sum(1 + len(r.get("resumeProjects", [])) for r in business["roles"]),
         },
         "aGroups": a_groups,
         "bGroups": b_groups,
