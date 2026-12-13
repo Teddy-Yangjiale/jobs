@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>技术面经 · 逐题回答</title>
+<title>A 类 · 技术面经地图</title>
 <style>
 :root{--paper:#f7f7f2;--white:#fff;--ink:#1b2926;--muted:#55655e;--line:#dce3da;--accent:#215d50;--soft:#e8f0ea;--sidebar:#edf0ea;--nav:#21342e;--nav-text:#e9f0eb;--nav-muted:#bdcabf;--shadow:0 10px 26px #172b2310}
 *{box-sizing:border-box}
@@ -172,6 +172,7 @@ h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacin
   <main id="main"><div class="content">
     <div class="map-actions" id="map-actions">
       <a class="quiet site-home" href="https://teddy-yangjiale.github.io/jobs/">返回网站首页</a>
+      <a class="quiet" href="business-roles.html">B 类 · 产品与业务</a>
       <a class="quiet" id="resume-library-link" href="resume-projects.html">简历项目库</a>
       <button id="practice-toggle" type="button" class="quiet" aria-controls="practice" aria-pressed="false">快速练习</button>
     </div>
@@ -488,7 +489,7 @@ function appendExtras(root,entries,label,description){
 }
 function renderHome(root){
   const section=created('section','home-view');
-  section.append(created('h1','','面经地图首页'),
+  section.append(created('p','muted','A 类 · 技术研发'),created('h1','','面经地图首页'),
     created('p','intro','选择岗位，再按公司和轮次查看题目与参考回答。'),
     created('p','intro',data.articles.length+' 篇面经资料 · '+Array.from(roleCounts.values()).reduce((sum,count)=>sum+count,0)+' 道重点题'));
   const grid=created('div','home-grid');

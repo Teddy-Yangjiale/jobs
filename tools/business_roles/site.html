@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="B 类岗位调研，按方向浏览实习职位、面经和项目练习。">
+<title>B 类岗位 · 实习准备</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,"Microsoft YaHei",sans-serif;--bg:#f2f5f0;--surface:#fff;--ink:#172c27;--muted:#50675d;--line:#d5e1d9;--green:#185742;--soft:#e7f2ea;--amber:#784520;--amber-bg:#fff3df}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;line-height:1.6}a{color:var(--green)}button,select{font:inherit}button,a,select,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2c775e;outline-offset:2px}[hidden]{display:none!important}
+.shell{max-width:1200px;padding:clamp(10px,3vw,26px);margin:auto}.menu{display:flex;gap:8px 17px;flex-wrap:wrap;align-items:center;margin:0 0 13px}.menu a{text-decoration:none;padding:5px 0}.menu strong{border-radius:7px;color:white;background:var(--green);padding:4px 10px}.layout{display:grid;grid-template-columns:208px minmax(0,1fr);gap:18px;align-items:start}.sidebar,.reader{background:var(--surface);border:1px solid var(--line);border-radius:13px}.sidebar{padding:14px;position:sticky;top:14px}.sidebar .group{margin:12px 0 4px;color:var(--muted);font-size:.78rem;font-weight:700}.sidebar .group:first-child{margin-top:0}.sidebar a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;font-size:.93rem}.sidebar a:hover,.sidebar a[aria-current=true]{background:var(--soft);font-weight:700}.reader{padding:clamp(14px,3vw,30px);min-width:0}
+h1,h2,h3{line-height:1.28;margin:0 0 9px}h1{font-size:clamp(1.55rem,4vw,2.3rem)}h2{font-size:1.33rem}h3{font-size:1.05rem}p{margin:.4rem 0 .75rem}.intro,.meta,.note{color:var(--muted)}.meta,.note{font-size:.86rem}.note{padding:.55rem .8rem;border-left:3px solid var(--line);background:#f6f8f6}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{font-size:.8rem;border-radius:5px;background:var(--soft);padding:2px 7px}.warn{color:var(--amber);background:var(--amber-bg)}.actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 19px;border-bottom:1px solid var(--line);padding-bottom:10px}.actions a{border-radius:6px;padding:6px 12px;text-decoration:none;background:#f3f6f3}.actions a[aria-current=true]{color:white;background:var(--green);font-weight:650}.card{border:1px solid var(--line);border-radius:9px;padding:13px 15px;margin:0 0 12px;min-width:0}.card dl{margin:.4rem 0 .6rem}.card dt{color:var(--green);font-weight:650}.card dd{margin:0 0 .55rem}.links{display:flex;gap:8px 15px;flex-wrap:wrap;font-size:.87rem}.questions{padding:.4rem 0}.questions details{border-top:1px solid var(--line);padding:7px 0}.questions summary{cursor:pointer;font-weight:650}.questions details p{margin:.4rem 0 .6rem;padding-left:10px;border-left:2px solid var(--line)}.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:9px}.overview a{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:7px;text-decoration:none}.overview a:hover{background:var(--soft)}.mobile{display:none}
+@media(max-width:720px){.layout{display:block}.sidebar{display:none}.mobile{display:flex;align-items:center;gap:8px;margin-bottom:10px}.mobile select{width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:6px;background:white}.mobile label{white-space:nowrap}.card{padding:10px}.actions a{padding:6px 8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="menu" aria-label="站点导航"><a href="index.html">网站首页</a><a href="index.html#a-roles">A 类 · 技术研发</a><strong>B 类 · 产品与业务</strong></nav>
+<div class="mobile"><label for="roles">岗位</label><select id="roles"></select></div>
+<div class="layout">
+<aside class="sidebar"><nav id="directions" aria-label="B 类岗位"></nav></aside>
+<main class="reader" id="content"><noscript>打开浏览器的 JavaScript 后可查看岗位与面经。</noscript></main>
+</div>
+</div>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>
+const data=JSON.parse(document.getElementById("dataset").textContent);
+const content=document.getElementById("content");
+const directions=document.getElementById("directions");
+const select=document.getElementById("roles");
+const sections={jobs:"招聘岗位",interviews:"面经与回答",projects:"项目与练习"};
+const el=(tag,text,cls)=>{
+  const node=document.createElement(tag);
+  if(text)node.textContent=text;
+  if(cls)node.className=cls;
+  return node;
+};
+function link(label,url,external=false){
+  const node=el("a",label);
+  node.href=url;
+  if(external){node.target="_blank";node.rel="noopener noreferrer";}
+  return node;
+}
+function route(role,view="jobs"){
+  return role?"#"+new URLSearchParams({role:role.id,view}).toString():"#";
+}
+function fields(pairs){
+  const list=el("dl");
+  for(const [label,value] of pairs){
+    if(value)list.append(el("dt",label),el("dd",value));
+  }
+  return list;
+}
+function questionList(items){
+  const list=el("div","","questions");
+  for(const item of items){
+    const detail=el("details");
+    detail.append(el("summary",item.round?item.round+" · "+item.question:item.question),el("p","参考回答 · "+item.answer));
+    if(item.followup)detail.append(el("p","追问 · "+item.followup));
+    list.append(detail);
+  }
+  return list;
+}
+function jobCard(j){
+  const card=el("article","","card");
+  card.append(el("h3",j.company+" · "+j.title),el("p",[j.city,j.type,j.code].filter(Boolean).join(" · "),"meta"));
+  const status=el("p","","chips");
+  status.append(el("span",j.evidence,"chip"),el("span",j.status,"chip"+(j.status.includes("待")||j.status.includes("下线")?" warn":"")));
+  card.append(status,fields([["日期",j.date],["工作职责",j.duties],["任职要求",j.requirements],["加分与准备",j.prefer],["核对说明",j.note]]));
+  const sources=el("div","","links");
+  for(const source of j.sources)sources.append(link(source.label,source.url,true));
+  card.append(sources);
+  return card;
+}
+function interviewCard(i){
+  const card=el("article","","card");
+  card.append(el("h3",i.company+" · "+i.title),el("p",[i.source,i.scope,i.date,i.stage].join(" · "),"meta"));
+  if(i.note)card.append(el("p",i.note,"note"));
+  card.append(questionList(i.questions));
+  return card;
+}
+function overview(){
+  const all=el("div","","overview");
+  for(const role of data.roles)all.append(link(role.name,route(role)));
+  content.append(el("h1","B 类 · 产品与业务岗位"),
+    el("p",data.roles.length+" 个方向 · 更新于 "+data.checked,"meta"),
+    el("p","从左侧或下方选择岗位，查看招聘、已核实的面试问题与项目练习。","intro"),
+    all,
+    el("p","岗位卡标注 JD 的出处和投递核查状态。面经标注轮次、日期和匹配程度。原帖对应关系保留在本地。","note"));
+}
+function render(){
+  const params=new URLSearchParams(location.hash.slice(1));
+  const role=data.roles.find(item=>item.id===params.get("role"));
+  const view=Object.hasOwn(sections,params.get("view"))?params.get("view"):"jobs";
+  content.replaceChildren();
+  select.value=role?.id||"";
+  for(const item of directions.querySelectorAll("a")){
+    item.setAttribute("aria-current",String(item.dataset.role===role?.id));
+    const destination=data.roles.find(candidate=>candidate.id===item.dataset.role);
+    item.href=route(destination,view);
+  }
+  if(!role){overview();return;}
+  document.title=role.name+" · B 类岗位";
+  content.append(el("h1",role.name),el("p",role.summary,"intro"));
+  const nav=el("nav","","actions");
+  nav.setAttribute("aria-label","当前岗位资料");
+  for(const [key,label] of Object.entries(sections)){
+    const a=link(label,route(role,key));
+    a.setAttribute("aria-current",String(view===key));
+    nav.append(a);
+  }
+  content.append(nav);
+  if(view==="jobs"){
+    content.append(...role.jobs.map(jobCard));
+  }else if(view==="interviews"){
+    content.append(...role.interviews.map(interviewCard),el("p","题目按候选人复盘转述。参考回答和补充追问为备考示例，请结合本人经历作答。","note"));
+  }else{
+    const p=role.project;
+    const article=el("article","","card");
+    article.append(el("h3",p.title),el("p","岗位模拟项目","meta"),
+      fields([["场景",p.scenario],["实现与选型",p.method],["交付与验收",p.validation]]),
+      questionList(p.questions));
+    content.append(article);
+    if(role.resumeSample){
+      const r=role.resumeSample;
+      const sample=el("article","","card");
+      sample.append(el("h3","匿名简历观察"),el("p",r.scope,"meta"),el("p",r.summary),el("p",r.limit,"note"));
+      content.append(sample);
+    }else{
+      content.append(el("p","本方向暂未收录可公开的简历样本。上面的项目可用模拟数据独立完成。","note"));
+    }
+  }
+}
+select.append(new Option("查看 B 类全部岗位",""));
+let group="";
+for(const role of data.roles){
+  if(role.group!==group){
+    group=role.group;
+    directions.append(el("p",group,"group"));
+  }
+  const a=link(role.name,route(role));
+  a.dataset.role=role.id;
+  directions.append(a);
+  select.append(new Option(role.name,role.id));
+}
+select.addEventListener("change",()=>{
+  const selected=data.roles.find(role=>role.id===select.value);
+  const current=new URLSearchParams(location.hash.slice(1)).get("view");
+  location.hash=route(selected,Object.hasOwn(sections,current)?current:"jobs");
+});
+window.addEventListener("hashchange",()=>{document.title="B 类岗位 · 实习准备";render();window.scrollTo(0,0);});
+render();
+</script>
+</body>
+</html>

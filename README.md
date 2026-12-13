@@ -1,13 +1,15 @@
-# 技术实习调研与面经地图
+# 实习调研与面经地图
 
-这个项目整理 BOSS 直聘和企业招聘官网的实习岗位，并收录小红书、牛客等平台的面经。覆盖基础模型、后训练、视觉算法、Agent 开发、Agentic RL、技术美术、图形渲染、AI Infra 和高性能计算。
+这个项目整理企业官网和招聘平台的实习岗位，并收录小红书、牛客等平台的面经。A 类覆盖基础模型、后训练、视觉算法、Agent 开发、Agentic RL、技术美术、图形渲染、AI Infra 和高性能计算。B 类覆盖产品、分析、运营、用研、市场、电商、供应链及采购。
 
 ## 在线使用
 
-**[打开技术实习准备站](https://teddy-yangjiale.github.io/jobs/)**，浏览器直接使用。
+**[打开实习准备站](https://teddy-yangjiale.github.io/jobs/)**，浏览器直接使用。
 
-- [面经地图](https://teddy-yangjiale.github.io/jobs/interview-map.html) · 从岗位总览进入，按公司和轮次查看题目、参考回答和快速练习。
-- [简历项目库](https://teddy-yangjiale.github.io/jobs/resume-projects.html) · 浏览 100 份匿名简历、243 段项目与经历及 625 道模拟题。
+- [A 类面经地图](https://teddy-yangjiale.github.io/jobs/interview-map.html) · 从岗位总览进入，按公司和轮次查看题目、参考回答和快速练习。
+- [A 类简历项目库](https://teddy-yangjiale.github.io/jobs/resume-projects.html) · 浏览 100 份匿名简历、243 段项目与经历及 625 道模拟题。
+
+- [B 类岗位、面经与项目练习](https://teddy-yangjiale.github.io/jobs/business-roles.html) · 按岗位切换招聘职责、面试问题与参考回答、模拟项目。
 
 ## 查阅资料
 
@@ -15,7 +17,7 @@
 - [面经总览（2026 年 9 月 1 日至 12 月 7 日）](reports/2026-09-01_to_2026-12-07-interviews.md) · 按岗位查来源与考察范围。
 - [首轮岗位表](reports/2026-12-07.md)和[首轮面经](reports/2026-12-07-interviews.md)
 
-离线使用时，可将 [面经地图 HTML](reports/interview-map.html) 和 [简历项目库 HTML](reports/resume-projects.html) 下载到同一个目录。原图、原帖对应关系和完整 OCR 保存在本地。
+离线使用时，可将 [面经地图 HTML](reports/interview-map.html) 和 [简历项目库 HTML](reports/resume-projects.html) 下载到同一个目录。[B 类资料 HTML](reports/business-roles.html) 是独立网页。原图、原帖对应关系和完整 OCR 保存在本地。
 
 - **快速练习** · 在 HTML 选岗位，点「快速练习」。先口答再展开解析，标记「不会／不熟／会了」，按到期时间复习。浏览器支持时会保存进度。
 
