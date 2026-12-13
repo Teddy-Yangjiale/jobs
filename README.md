@@ -61,11 +61,13 @@ Copy-Item .codex/config.example.toml .codex/config.toml
 
 ## 重新生成 HTML
 
-HTML 生成器、题目快照和参考回答素材位于 [`tools/interview_map`](tools/interview_map)。安装项目依赖后，在项目根目录运行以下命令即可重建 `reports/interview-map.html`。生成的 HTML 内置公式，可离线使用。
+公共界面样式、顶部导航与首页生成器位于 [`tools/site_ui`](tools/site_ui)，各子页生成器分别位于 [`tools/interview_map`](tools/interview_map)、[`tools/resume_library`](tools/resume_library) 与 [`tools/business_roles`](tools/business_roles)。安装依赖后，可一键重建全部四个可离线阅读的静态页（`reports/index.html`、`interview-map.html`、`resume-projects.html`、`business-roles.html`）：
 
 ```powershell
 python -m pip install -r requirements.txt
-python tools/interview_map/build.py
+python tools/build_all.py
 ```
+
+如需单独重建某一页面，也可直接运行 `python tools/interview_map/build.py`、`python -m tools.resume_library.library build` 或 `python tools/business_roles/build.py`。
 
 从本地来源版更新公开题目快照时，使用 `tools/interview_map/anonymize.py` 导出到单独的发布目录。用 `--key-file` 指向 `.local` 下的本机密钥，后续导出可保留公开条目的编号。

@@ -4,531 +4,1796 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>A 类 · 技术面经地图</title>
+<title>A 类 · 技术面经地图 · 实习准备站</title>
 <style>
-:root{--paper:#f7f7f2;--white:#fff;--ink:#1b2926;--muted:#55655e;--line:#dce3da;--accent:#215d50;--soft:#e8f0ea;--sidebar:#edf0ea;--nav:#21342e;--nav-text:#e9f0eb;--nav-muted:#bdcabf;--shadow:0 10px 26px #172b2310}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 'Segoe UI','Microsoft YaHei',system-ui,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer;color:inherit}
-a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid #75aa9c;outline-offset:3px}
-.layout{display:grid;grid-template-columns:190px minmax(230px,295px) minmax(0,1fr);min-height:100dvh}
-.roles,.interviews{position:sticky;top:0;align-self:start;height:100dvh;overflow:auto}
-.roles{background:var(--nav);color:var(--nav-text);padding:24px 13px}
-.brand{margin:4px 10px 22px;padding-bottom:18px;border-bottom:1px solid #5c7064}
-.brand strong{display:block;font-size:23px;letter-spacing:.03em;line-height:1.15}
-.brand small{color:var(--nav-muted);display:block;margin-top:8px;font-variant-numeric:tabular-nums;font-size:11px;line-height:1.4}
-.nav-label{font-size:12px;color:var(--nav-muted);margin:0 10px 6px}
-.role{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;padding:9px 10px;margin:0 0 3px;border:0;border-radius:6px;background:transparent;text-align:left}
-.role:hover,.role[aria-current=true]{background:#405d51}
-.role[aria-current=true]{font-weight:650}
-.role span:last-child{font-size:11px;color:var(--nav-muted);font-variant-numeric:tabular-nums}
-.old{display:grid;gap:8px;margin:21px 10px 0;padding-top:15px;border-top:1px solid #5c7064}
-.old a{color:#d7e5db;font-size:12px}
-.interviews{background:var(--sidebar);border-right:1px solid var(--line);padding:24px 15px 20px}
-.interviews h2{margin:0 0 2px;font-size:20px;line-height:1.4}
-#matches{margin:0 0 13px;color:var(--muted);font-size:12px}
-#clear-profile{margin:0 0 10px}
-.search-label{font-size:12px;color:var(--muted);display:grid;gap:4px}
-input,select{padding:8px;border-radius:7px;border:1px solid #bac9be;background:#fff;color:var(--ink);width:100%;min-width:0}
-input{margin:0 0 8px}
-details{min-width:0}
-summary{cursor:pointer}
-.filters{font-size:13px;margin-bottom:13px;color:var(--accent)}
-.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:7px 0}
-.filter-grid label{display:grid;gap:3px;color:var(--muted);font-size:11px}
-.filter-grid select{padding:5px;font-size:12px}
-.quiet{background:white;border:1px solid #bfcbc1;border-radius:7px;padding:6px 10px;font-size:12px;color:var(--accent);white-space:nowrap}
-.quiet:hover{background:var(--soft)}
-.entry{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:10px;margin:0 0 4px;line-height:1.42;overflow-wrap:anywhere}
-.entry:hover{background:#f8faf6}
-.entry[aria-current=true]{background:#fff;border:1px solid #b5cabc;box-shadow:var(--shadow)}
-.entry-company{display:block;font-weight:700;color:var(--accent);font-size:13px;margin-bottom:2px}
-.entry-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
-.entry-count{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.mobile-select{display:none}
-main{min-width:0;padding:26px clamp(18px,3.4vw,55px) 58px}
-.content{max-width:920px;margin:0 auto;min-width:0}
-.article-header{padding:0 0 20px;border-bottom:1px solid var(--line)}
-.path{font-size:13px;color:var(--accent);margin:0 0 8px}
-h1{font-size:clamp(25px,3vw,39px);margin:0 0 12px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
-.meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:12px;margin:0}
-.meta span,.source dd{overflow-wrap:anywhere}
-.close-role{color:#6d4c22;background:#f5ebd8;border-radius:3px;padding:0 5px}
-.intro{margin:12px 0 0;color:var(--muted);line-height:1.55}
-.article-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px}
-.article-actions a,.source a{font-size:13px}
-.source{margin-top:12px;font-size:13px;color:var(--muted)}
-.source dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin:8px 0}
-.source dd{margin:0}
-.links{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap}
-.toolbar{padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.toolbar p{margin:0;font-size:12px;color:var(--muted)}
-.toolbar div{display:flex;gap:6px}
-.round{margin-top:15px}
-.round h2{font-size:17px;line-height:1.45;margin:0 0 8px;padding:0 0 7px;border-bottom:1px solid var(--line)}
-.round h2 span{margin-left:9px;font-size:12px;color:var(--muted);font-weight:400}
-.question{border:1px solid var(--line);background:white;border-radius:8px;margin-bottom:8px;overflow:hidden}
-.question[open]{border-color:#b4cabd;box-shadow:var(--shadow)}
-.question summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:13px 15px;font-weight:650;overflow-wrap:anywhere}
-.question summary::-webkit-details-marker{display:none}
-.question summary:hover{background:#f3f7f3}
-.question summary::after{content:'＋';color:var(--accent);font-size:15px}
-.question[open] summary::after{content:'－'}
-.q-number{font-size:11px;line-height:2;font-variant-numeric:tabular-nums;color:var(--muted)}
-.follow-tag{display:inline-block;margin-right:7px;color:var(--accent);font-size:11px;font-weight:700}
-.answer{padding:0 15px 14px 39px;overflow-wrap:anywhere}
-.answer p{margin:8px 0;line-height:1.75}
-.answer-top{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:10px;border-top:1px solid #e5ebe5}
-.answer-top strong{color:var(--accent);font-size:13px}
-.mode{color:var(--muted);font-size:11px}
-.subhead{margin:12px 0 2px;font-size:13px;color:var(--accent)}
-.answer .context,.answer .hint{background:#f1f6f0;padding:7px 10px;border-left:2px solid #829f8c;font-size:12px;color:#385246}
-.answer pre{background:#edf2ec;border:1px solid var(--line);padding:10px;overflow:auto;max-width:100%;white-space:pre;font-size:13px;line-height:1.5}
-.study-math{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;font-weight:400}
-.study-math-block{display:block;margin:.5em 0}
-.answer .references{font-size:12px;margin-top:9px}
-.development-case{margin:14px 0 5px;padding:10px 13px;border:1px solid #d7e4da;border-radius:7px;background:#f4f8f3}
-.development-case h3{margin:0;font-size:14px;color:var(--accent)}
-.development-case .label{font-weight:650;color:var(--accent);margin-right:.5em}
-.development-case a{font-size:12px}
-.answer-walkthrough{margin:12px 0;display:grid;gap:10px}
-.answer-walkthrough p,.spoken-answer p{margin:4px 0 0}
-.answer-walkthrough h3,.spoken-answer h3{margin:0;font-size:14px;color:var(--accent)}
-.spoken-answer{padding:11px 13px;border-left:3px solid var(--accent);background:#f4f8f3}
-.empty{border:1px solid var(--line);padding:16px;border-radius:8px;background:#fff;color:var(--muted);margin-top:15px}
-.method{border-top:1px solid var(--line);padding-top:13px;margin-top:28px;color:var(--muted);font-size:13px}
-.method p{max-width:85ch}
-.audit{margin-top:14px;padding:11px 12px;background:#eaf1e9;border:1px solid #d6e4d8;border-radius:7px;font-size:13px}
-.audit p{margin:4px 0 0}
-.audit .source-date,.access-help{font-size:12px;color:var(--muted)}
-.access-help{margin:6px 0 0}
-.shortlist{padding:0;margin:4px 0 0;list-style:none}
-.shortlist li{border-bottom:1px solid #d6e4d8}
-.shortlist li:last-child{border-bottom:0}
-.short-item{display:block;background:transparent;border:0;padding:6px 0;text-align:left;color:var(--accent);width:100%;overflow-wrap:anywhere}
-.short-item:hover{text-decoration:underline}
-.short-item small{margin-right:9px;color:var(--muted)}
-.appendix{margin-top:18px}
-.appendix>summary{color:var(--accent);padding:8px 0}
-.appendix>p{color:var(--muted);font-size:13px}
-.question:focus{outline:2px solid #75aa9c;outline-offset:2px}
-.map-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.map-actions a{text-decoration:none}
-.map-actions .site-home{margin-right:auto}
-.home-nav{margin-bottom:12px}
-.home-view{padding-top:clamp(8px,3vw,34px)}
-.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px;margin-top:22px}
-.home-role{display:grid;gap:5px;text-align:left;padding:14px 16px;border:1px solid #c9d7cd;border-radius:8px;background:var(--white);color:var(--accent)}
-.home-role:hover{background:var(--soft);border-color:#92aea0}
-.home-role strong{font-size:16px}
-.home-role span{font-size:13px;color:var(--muted)}
-.home-mode .layout{grid-template-columns:190px minmax(0,1fr)}
-.practice-mode .layout{grid-template-columns:190px minmax(0,1fr)}
-.practice-mode .interviews,.practice-mode .method{display:none}
-.practice-header{border-bottom:1px solid var(--line);margin:0 0 16px;padding-bottom:10px}
-.practice-header h1{margin-bottom:8px}
-.practice-card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:17px 19px;margin-top:12px;overflow-wrap:anywhere}
-.practice-card .answer{padding:9px 0}
-.practice-question{font-size:clamp(19px,2.2vw,27px);line-height:1.4;margin:8px 0 12px}
-.practice-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.practice-actions button:disabled{cursor:default;opacity:.6}
-.practice-instruction,.practice-time{color:var(--muted);font-size:13px}
-.practice-primary{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;font-weight:650;font-size:13px;padding:7px 12px}
-.practice-primary:hover{background:#174a3f}
-@media(max-width:1060px){.layout{grid-template-columns:153px minmax(194px,235px) minmax(0,1fr)}.roles{padding-inline:8px}.interviews{padding-inline:10px}}
-@media(max-width:760px){.layout{display:block}.roles,.interviews{position:static;height:auto;overflow:visible}.roles{padding:14px 16px}.brand{display:flex;justify-content:space-between;align-items:start;gap:8px;margin:0 0 8px;padding:0;border:0}.brand strong{font-size:20px}.brand small{margin:2px 0 0}.nav-label,.old,#role-list,#entry-list{display:none}.mobile-select{display:grid;gap:3px;font-size:12px}.roles .mobile-select select{color:var(--ink)}.interviews{border-right:0;border-bottom:1px solid var(--line);padding:13px 16px}.interviews h2{display:none}#matches{margin-bottom:8px}.filters{margin-bottom:7px}main{padding:17px 13px 42px}.question summary{padding-inline:10px;gap:8px}.answer{padding-left:15px}.article-actions .links{gap:5px 10px}}
-@media print{.roles,.interviews,.toolbar,.method{display:none}.layout{display:block}.question{break-inside:avoid}main{padding:0}}
-@media(max-width:1060px){.home-mode .layout{grid-template-columns:153px minmax(0,1fr)}}
-@media(max-width:760px){.home-nav{width:auto;margin:0 0 8px}.home-mode .roles .mobile-select{display:none}}
+@@SHARED_CSS@@
+
+/* ===== 3-Column Master-Detail Shell ===== */
+.app-layout {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: var(--rail-w) var(--list-w) minmax(0, 1fr);
+  min-height: calc(100dvh - var(--topbar-h));
+}
+
+.home-mode .app-layout,
+.practice-mode .app-layout {
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+}
+
+.practice-mode .post-pane,
+.practice-mode .method {
+  display: none;
+}
+
+/* Middle Column: Post Directory */
+.post-pane {
+  position: sticky;
+  top: var(--topbar-h);
+  align-self: start;
+  height: calc(100dvh - var(--topbar-h));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  border-right: 1px solid var(--line);
+}
+
+.pane-head {
+  padding: 16px 14px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.pane-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.pane-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+#matches {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#clear-profile {
+  margin: 0 0 10px;
+  width: 100%;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.search-box input {
+  padding-right: 30px;
+}
+
+.search-x {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.search-x:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.filters {
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+.filters summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filters summary::-webkit-details-marker {
+  display: none;
+}
+
+.filters summary:hover {
+  background: #e4ece8;
+}
+
+.filters summary::after {
+  content: '▾';
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.filters[open] summary::after {
+  content: '▴';
+}
+
+.filter-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 0 2px;
+}
+
+.filter-grid label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.filter-grid select {
+  padding: 5px 7px;
+  font-size: 12px;
+}
+
+.filter-grid .btn {
+  grid-column: 1 / -1;
+}
+
+.entry-scroll {
+  overflow-y: auto;
+  padding: 10px 10px 24px;
+  flex: 1;
+}
+
+.entry {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 9px;
+  padding: 10px 11px;
+  margin: 0 0 4px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.entry:hover {
+  background: var(--surface);
+  border-color: var(--line);
+  border-left-color: var(--line-strong);
+}
+
+.entry[aria-current="true"] {
+  background: var(--surface);
+  border-color: var(--accent-border);
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.entry-company {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 12.5px;
+}
+
+.entry-date {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.entry-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.entry-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-scope {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+}
+
+/* Mobile quick selectors */
+.mobile-controls {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  gap: 8px;
+}
+
+.mobile-controls label {
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--muted);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Main Reading Area */
+.workspace {
+  min-width: 0;
+  padding: 20px clamp(16px, 3vw, 44px) 64px;
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* Overview View (when no role selected) */
+.overview-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-xs);
+}
+
+.overview-hero h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.overview-hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.overview-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.overview-group {
+  margin-bottom: 22px;
+}
+
+.overview-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 11px;
+}
+
+.overview-group-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--a-soft);
+  color: var(--a-accent);
+}
+
+.overview-group-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+  gap: 11px;
+}
+
+.home-role {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.home-role:hover {
+  border-color: var(--accent-border);
+  background: #fafdfb;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-role strong {
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.home-role:hover strong {
+  color: var(--accent);
+}
+
+.home-role-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Article Header Card */
+.article-header {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.8vw, 26px);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.article-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.article-header h1 {
+  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+  margin: 0 0 10px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin: 0;
+}
+
+.intro {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.article-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.access-help {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.source {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.source summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.source dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 5px 16px;
+  margin: 10px 0 8px;
+  font-size: 12.5px;
+}
+
+.source dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.source dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 7px 12px;
+  flex-wrap: wrap;
+}
+
+/* Priority Review / Audit Card */
+.audit {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: var(--a-soft);
+  border: 1px solid var(--a-border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+.audit-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.audit-head strong {
+  color: var(--a-accent);
+  font-size: 13.5px;
+}
+
+.audit .source-date {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.audit p {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.shortlist-label {
+  margin: 10px 0 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--a-accent);
+  letter-spacing: 0.02em;
+}
+
+.shortlist {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.short-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 92, 76, 0.14);
+  border-radius: 7px;
+  padding: 7px 10px;
+  text-align: left;
+  color: var(--ink);
+  width: 100%;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.short-item:hover {
+  background: #fff;
+  border-color: var(--a-accent);
+  color: var(--a-accent);
+}
+
+.short-item small {
+  color: var(--a-accent);
+  font-weight: 650;
+  font-size: 11.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Round Toolbar & Question Cards */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 10px;
+}
+
+.toolbar p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.toolbar div {
+  display: flex;
+  gap: 6px;
+}
+
+.round {
+  margin-top: 18px;
+}
+
+.round-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+
+.round-head h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.question {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  margin-bottom: 9px;
+  overflow: hidden;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.question[open] {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.question summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: start;
+  padding: 13px 16px;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary:hover {
+  background: var(--surface-2);
+}
+
+.question summary::after {
+  content: '+';
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.question[open] summary::after {
+  content: '−';
+}
+
+.q-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 650;
+  margin-top: 1px;
+}
+
+.question[open] .q-number {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.follow-tag {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--a-soft);
+  color: var(--a-accent);
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+/* Answer Body */
+.answer {
+  padding: 0 18px 16px 51px;
+  overflow-wrap: anywhere;
+}
+
+.answer p {
+  margin: 8px 0;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.answer-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.answer-top strong {
+  color: var(--accent);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.mode {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.subhead {
+  margin: 14px 0 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.answer .context,
+.answer .hint {
+  background: var(--surface-2);
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent-border);
+  border-radius: 0 6px 6px 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.spoken-answer {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--a-border);
+  border-left: 3px solid var(--a-accent);
+  border-radius: 8px;
+  background: #f4faf7;
+}
+
+.spoken-answer h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--a-accent);
+}
+
+.spoken-answer p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.answer-walkthrough {
+  margin: 12px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.walk-step {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.walk-step h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.walk-step .step-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--a-soft);
+  color: var(--a-accent);
+}
+
+.walk-step p {
+  margin: 0;
+}
+
+.development-case {
+  margin: 14px 0 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-2);
+}
+
+.development-case h3 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  color: var(--accent);
+}
+
+.development-case p {
+  margin: 5px 0;
+  font-size: 13.5px;
+}
+
+.development-case .label {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 6px;
+}
+
+.development-case a {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+.answer-code {
+  margin-top: 10px;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.answer-code summary {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.answer .references {
+  font-size: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.answer .references a {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.answer .references a:hover {
+  background: var(--accent-soft);
+  text-decoration: underline;
+}
+
+/* Appendix & Method Footer */
+.appendix {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+
+.appendix > summary {
+  color: var(--ink-2);
+  font-weight: 650;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.appendix > p {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin: 6px 0 10px;
+}
+
+.method {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.method summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.method p {
+  max-width: 82ch;
+  margin: 6px 0;
+}
+
+/* Quick Practice Mode */
+.practice-header {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.practice-header h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  letter-spacing: -0.02em;
+}
+
+.practice-instruction,
+.practice-time {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.practice-time {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.practice-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.practice-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: anywhere;
+}
+
+.practice-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.practice-question {
+  font-size: clamp(1.15rem, 2.1vw, 1.55rem);
+  line-height: 1.45;
+  margin: 8px 0 14px;
+  color: var(--ink);
+}
+
+.practice-card .answer {
+  padding: 10px 0 0;
+}
+
+.grade-bar {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.grade-hard {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+.grade-hard:hover:not(:disabled) {
+  background: #f9dede;
+  border-color: var(--danger-ink);
+  color: var(--danger-ink);
+}
+
+.grade-partial {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+.grade-partial:hover:not(:disabled) {
+  background: #fbe7c9;
+  border-color: var(--warn-ink);
+  color: var(--warn-ink);
+}
+
+.grade-recall {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+.grade-recall:hover:not(:disabled) {
+  background: #d3ebdf;
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .app-layout {
+    grid-template-columns: 204px 270px minmax(0, 1fr);
+  }
+  .home-mode .app-layout,
+  .practice-mode .app-layout {
+    grid-template-columns: 204px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .app-layout,
+  .home-mode .app-layout,
+  .practice-mode .app-layout {
+    display: block;
+  }
+  .role-rail {
+    display: none;
+  }
+  .mobile-controls {
+    display: flex;
+  }
+  .home-mode .mobile-article-wrap,
+  .practice-mode .mobile-article-wrap {
+    display: none;
+  }
+  .post-pane {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .entry-scroll {
+    display: none;
+  }
+  .workspace {
+    padding: 16px 14px 48px;
+  }
+  .answer {
+    padding: 0 14px 14px 16px;
+  }
+}
+
+@media print {
+  .post-pane,
+  .mobile-controls,
+  .toolbar,
+  .method {
+    display: none !important;
+  }
+  .app-layout {
+    display: block;
+  }
+  .question {
+    break-inside: avoid;
+  }
+  .workspace {
+    padding: 0;
+  }
+}
 </style>
 </head>
-<body>
-<div class="layout">
-  <aside class="roles" aria-label="岗位导航">
-    <div class="brand"><strong>技术面经</strong><small id="date-range"></small></div>
-    <button id="home-nav" type="button" class="role home-nav">首页</button>
-    <p class="nav-label">岗位</p>
-    <nav id="role-list"></nav>
-    <label class="mobile-select">岗位<select id="mobile-role"></select></label>
-    <div class="old" id="related-reports"><a href="2026-09-01_to_2026-12-07-jobs.md">岗位总览</a></div>
-  </aside>
-  <aside class="interviews" id="interview-index" aria-label="面经目录">
-    <h2 id="side-role">面经目录</h2>
-    <p id="matches" aria-live="polite"></p>
-    <button id="clear-profile" type="button" class="quiet" hidden>回到本岗位的面经</button>
-    <label class="search-label"><span id="search-label">搜索本岗位</span><input type="search" id="search" placeholder="公司、作者或题目" autocomplete="off"></label>
-    <details id="filter-panel" class="filters"><summary>筛选</summary><div class="filter-grid">
-      <label>公司<select id="company"></select></label><label>轮次<select id="round"></select></label>
-      <label>招聘类型<select id="level"></select></label><label>月份<select id="month"></select></label>
-      <label>来源<select id="origin"></select></label><label id="access-filter">入口可访问性<select id="access"></select></label>
-      <button type="button" id="clear" class="quiet">清空筛选</button>
-    </div></details>
-    <label class="mobile-select">面经<select id="mobile-article"></select></label>
-    <nav id="entry-list" aria-label="当前岗位的面经"></nav>
-  </aside>
-  <main id="main"><div class="content">
-    <div class="map-actions" id="map-actions">
-      <a class="quiet site-home" href="https://teddy-yangjiale.github.io/jobs/">返回网站首页</a>
-      <a class="quiet" href="business-roles.html">B 类 · 产品与业务</a>
-      <a class="quiet" id="resume-library-link" href="resume-projects.html">简历项目库</a>
-      <button id="practice-toggle" type="button" class="quiet" aria-controls="practice" aria-pressed="false">快速练习</button>
-    </div>
-    <div id="practice" hidden></div>
-    <div id="reader"></div>
-    <details class="method"><summary>题目和参考回答的来源</summary><div id="method"></div></details>
-  </div></main>
+<body data-theme="a">
+@@TOPBAR@@
+<div class="mobile-controls" id="mobile-controls">
+  <label>岗位方向<select id="mobile-role" class="field-select"></select></label>
+  <label class="mobile-article-wrap">当前面经<select id="mobile-article" class="field-select"></select></label>
 </div>
+<div class="app-layout">
+  <aside class="role-rail" aria-label="A 类岗位导航">
+    <div class="rail-head">
+      <p class="rail-eyebrow">A 类 · 技术研发</p>
+      <p class="rail-title">技术面经地图</p>
+      <p class="rail-sub" id="date-range"></p>
+    </div>
+    <button id="home-nav" type="button" class="rail-item">
+      <span>全部方向总览</span>
+      <span class="rail-badge" id="total-q-badge"></span>
+    </button>
+    <nav id="role-list" aria-label="细分方向"></nav>
+    <div class="rail-foot" id="related-reports"></div>
+  </aside>
+
+  <aside class="post-pane" id="interview-index" aria-label="面经列表">
+    <div class="pane-head">
+      <div class="pane-title-row">
+        <h2 id="side-role">面经列表</h2>
+      </div>
+      <p id="matches" aria-live="polite"></p>
+      <button id="clear-profile" type="button" class="btn btn-sm" hidden>← 回到本岗位的全部面经</button>
+      <div class="search-box">
+        <input type="search" id="search" class="field-input" placeholder="搜索公司、岗位或题目…" autocomplete="off" aria-label="搜索当前岗位面经">
+        <button type="button" id="search-clear" class="search-x" aria-label="清空搜索" hidden>✕</button>
+      </div>
+      <details id="filter-panel" class="filters">
+        <summary>
+          <span>条件筛选</span>
+          <span id="filter-badge" class="filter-badge" hidden></span>
+        </summary>
+        <div class="filter-grid">
+          <label>公司<select id="company" class="field-select"></select></label>
+          <label>轮次<select id="round" class="field-select"></select></label>
+          <label>招聘类型<select id="level" class="field-select"></select></label>
+          <label>月份<select id="month" class="field-select"></select></label>
+          <label>来源<select id="origin" class="field-select"></select></label>
+          <label id="access-filter">入口可访问性<select id="access" class="field-select"></select></label>
+          <button type="button" id="clear" class="btn btn-sm">清空全部筛选</button>
+        </div>
+      </details>
+    </div>
+    <nav id="entry-list" class="entry-scroll" aria-label="当前岗位的面经"></nav>
+  </aside>
+
+  <main id="main" class="workspace">
+    <div class="content">
+      <div class="context-bar" id="context-bar">
+        <nav class="crumb" id="breadcrumb" aria-label="当前位置"></nav>
+        <div class="context-actions" id="map-actions">
+          <div class="seg-tabs" aria-label="同方向资料切换">
+            <a href="interview-map.html" id="self-map-link" aria-current="page">面经地图</a>
+            <a href="resume-projects.html" id="resume-library-link">简历项目库</a>
+          </div>
+          <button id="practice-toggle" type="button" class="btn btn-primary btn-sm" aria-controls="practice" aria-pressed="false">快速练习</button>
+        </div>
+      </div>
+      <div id="practice" hidden></div>
+      <div id="reader"></div>
+      <details class="method">
+        <summary>题目与参考回答的来源说明</summary>
+        <div id="method"></div>
+      </details>
+    </div>
+  </main>
+</div>
+
 <script type="application/json" id="data">@@DATA@@</script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id);
-const data=JSON.parse($('data').textContent);
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('data').textContent);
+const A_ROLE_GROUPS = @@A_ROLE_GROUPS@@;
+const RAW_JOBS_REPORT_URL = '@@RAW_JOBS_REPORT_URL@@';
 @@STUDY_TEXT@@
-$('date-range').textContent=data.range;
-const isMain=q=>!q.auditState||['direct','paraphrase','followup'].includes(q.auditState);
-const mainCount=questions=>questions.filter(({q})=>isMain(q)).length;
-const roleCounts=new Map(data.roles.map(role=>[role,data.articles.filter(a=>a.role===role).reduce((total,a)=>total+a.questions.filter(isMain).length,0)]));
-const known=new Map(data.articles.map(a=>[a.id,a]));
-const fragment=new URLSearchParams(location.hash.slice(1));
-const initialArticle=known.get(fragment.get('post'));
-const initialRole=data.roles.includes(fragment.get('role'))?fragment.get('role'):initialArticle?.role||'';
-const state={role:initialRole,article:initialArticle?.role===initialRole?initialArticle.id:'',profile:'',list:[]};
-const filters=['company','round','level','month','origin','access'];
-const labels={company:'全部公司',round:'全部轮次',level:'全部类型',month:'全部月份',origin:'全部来源',access:'全部入口'};
-const auditLabels={
-  archive:'已对照原帖存档',archive_keyed:'已对照先前按帖号保存的正文',
-  live_original:'本次打开原帖正文',live_secondary:'本次打开公开整理页',
-  indexed_secondary:'已查公开索引正文',unavailable:'正文待进一步核对'
-};
-const publicAccess='本次无需登录即打开';
-const created=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
-const prose=(tag,cls,value)=>{const n=created(tag,cls);n.append(studyText(value));return n};
-const btn=(label,cls,action)=>{const n=created('button',cls,label);n.type='button';n.addEventListener('click',action);return n};
-const link=(label,url)=>{const n=created('a','',label);n.href=url;n.target='_blank';n.rel='noopener noreferrer';return n};
-const unique=items=>Array.from(new Set(items.filter(Boolean)));
 
-function writeHash(){
-  const url=new URL(location.href);
-  const params=new URLSearchParams();
-  if(state.role)params.set('role',known.get(state.article)?.role||state.role);
-  if(state.article)params.set('post',state.article);
-  url.hash=params.toString();
-  try{history.replaceState(null,'',url)}catch{}
+$('date-range').textContent = data.range;
+const isMain = q => !q.auditState || ['direct', 'paraphrase', 'followup'].includes(q.auditState);
+const mainCount = questions => questions.filter(({ q }) => isMain(q)).length;
+const rolePostCounts = new Map(data.roles.map(role => [role, data.articles.filter(a => a.role === role).length]));
+const roleCounts = new Map(data.roles.map(role => [role, data.articles.filter(a => a.role === role).reduce((total, a) => total + a.questions.filter(isMain).length, 0)]));
+const totalMainQuestions = Array.from(roleCounts.values()).reduce((sum, n) => sum + n, 0);
+$('total-q-badge').textContent = `${totalMainQuestions} 题`;
+
+const roleGroupMap = new Map();
+for (const g of A_ROLE_GROUPS) {
+  for (const r of g.roles) roleGroupMap.set(r, g.name);
 }
-function menu(){
-  $('role-list').replaceChildren(...data.roles.map(role=>{
-    const button=btn('','role',()=>selectRole(role));
-    button.dataset.role=role;
-    button.append(created('span','',role),created('span','',roleCounts.get(role)));
-    return button;
-  }));
-  $('mobile-role').replaceChildren(new Option('首页',''),...data.roles.map(role=>new Option(role,role)));
+
+function groupedRoles() {
+  const assigned = new Set();
+  const result = [];
+  for (const g of A_ROLE_GROUPS) {
+    const items = g.roles.filter(r => data.roles.includes(r));
+    items.forEach(r => assigned.add(r));
+    if (items.length) result.push({ name: g.name, roles: items });
+  }
+  const rest = data.roles.filter(r => !assigned.has(r));
+  if (rest.length) result.push({ name: '其他方向', roles: rest });
+  return result;
+}
+
+const known = new Map(data.articles.map(a => [a.id, a]));
+const fragment = new URLSearchParams(location.hash.slice(1));
+const initialArticle = known.get(fragment.get('post'));
+const initialRole = data.roles.includes(fragment.get('role')) ? fragment.get('role') : initialArticle?.role || '';
+const state = { role: initialRole, article: initialArticle?.role === initialRole ? initialArticle.id : '', profile: '', list: [] };
+const filters = ['company', 'round', 'level', 'month', 'origin', 'access'];
+const labels = { company: '全部公司', round: '全部轮次', level: '全部类型', month: '全部月份', origin: '全部来源', access: '全部入口' };
+const auditLabels = {
+  archive: '已对照原帖存档',
+  archive_keyed: '已对照先前按帖号保存的正文',
+  live_original: '本次打开原帖正文',
+  live_secondary: '本次打开公开整理页',
+  indexed_secondary: '已查公开索引正文',
+  unavailable: '正文待进一步核对'
+};
+const publicAccess = '本次无需登录即打开';
+
+const created = (tag, cls, value) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (value !== undefined && value !== null) n.textContent = value;
+  return n;
+};
+const prose = (tag, cls, value) => {
+  const n = created(tag, cls);
+  n.append(studyText(value));
+  return n;
+};
+const btn = (label, cls, action) => {
+  const n = created('button', cls, label);
+  n.type = 'button';
+  n.addEventListener('click', action);
+  return n;
+};
+const link = (label, url, cls = '') => {
+  const n = created('a', cls, label);
+  n.href = url;
+  n.target = '_blank';
+  n.rel = 'noopener noreferrer';
+  return n;
+};
+const unique = items => Array.from(new Set(items.filter(Boolean)));
+
+function writeHash() {
+  const url = new URL(location.href);
+  const params = new URLSearchParams();
+  if (state.role) params.set('role', known.get(state.article)?.role || state.role);
+  if (state.article) params.set('post', state.article);
+  url.hash = params.toString();
+  try { history.replaceState(null, '', url); } catch {}
+}
+
+function updateBreadcrumb() {
+  const crumb = $('breadcrumb');
+  crumb.replaceChildren();
+  const addLink = (label, href, onClick) => {
+    const a = created('a', '', label);
+    a.href = href;
+    if (onClick) a.addEventListener('click', e => { e.preventDefault(); onClick(); });
+    crumb.append(a);
+  };
+  const sep = () => crumb.append(created('span', 'crumb-sep', '/'));
+
+  addLink('总览', 'index.html');
+  sep();
+  addLink('A 类 · 技术面经', '#role=', () => selectRole(''));
+  if (state.role) {
+    const groupName = roleGroupMap.get(state.role);
+    if (groupName) {
+      sep();
+      crumb.append(created('span', '', groupName));
+    }
+    sep();
+    crumb.append(created('span', 'crumb-current', state.role));
+    if (practice.active) {
+      sep();
+      crumb.append(created('span', 'crumb-current', '快速练习'));
+    }
+  } else {
+    sep();
+    crumb.append(created('span', 'crumb-current', '方向总览'));
+  }
+}
+
+function menu() {
+  const nav = $('role-list');
+  nav.replaceChildren();
+  const mob = $('mobile-role');
+  mob.replaceChildren(new Option('全部方向总览', ''));
+  for (const group of groupedRoles()) {
+    nav.append(created('p', 'rail-group', group.name));
+    const optgroup = document.createElement('optgroup');
+    optgroup.label = group.name;
+    for (const role of group.roles) {
+      const button = btn('', 'rail-item', () => selectRole(role));
+      button.dataset.role = role;
+      button.append(created('span', '', role), created('span', 'rail-badge', `${roleCounts.get(role)} 题`));
+      nav.append(button);
+      optgroup.append(new Option(`${role}（${roleCounts.get(role)} 题）`, role));
+    }
+    mob.append(optgroup);
+  }
   syncNavigation();
 }
-function syncNavigation(){
-  const home=!state.role;
-  $('resume-library-link').hash=home?'':new URLSearchParams({role:state.role}).toString();
-  document.body.classList.toggle('home-mode',home);
-  $('home-nav').setAttribute('aria-current',String(home));
-  $('interview-index').hidden=home;
-  $('practice-toggle').hidden=home;
-  $('mobile-role').value=state.role;
-  for(const button of $('role-list').children){
-    button.setAttribute('aria-current',String(button.dataset.role===state.role));
+
+function syncNavigation() {
+  const home = !state.role;
+  const roleHash = home ? '' : '#' + new URLSearchParams({ role: state.role }).toString();
+  $('resume-library-link').href = 'resume-projects.html' + roleHash;
+  $('self-map-link').href = 'interview-map.html' + roleHash;
+  document.body.classList.toggle('home-mode', home);
+  $('home-nav').setAttribute('aria-current', String(home));
+  $('interview-index').hidden = home;
+  $('practice-toggle').hidden = home;
+  $('mobile-role').value = state.role;
+  document.title = state.role ? `${state.role} · 技术面经地图` : 'A 类 · 技术面经地图 · 实习准备站';
+  for (const button of $('role-list').querySelectorAll('button[data-role]')) {
+    button.setAttribute('aria-current', String(button.dataset.role === state.role));
   }
+  updateBreadcrumb();
 }
-function resetFilters(){for(const id of ['search',...filters])$(id).value='';}
-function selectRole(role){
-  if(role===state.role&&!state.profile)return;
-  if(!role&&practice.active)setPractice(false);
-  state.role=role;state.article='';state.profile='';
-  resetFilters();syncNavigation();options();update(true);
-  $('interview-index').scrollTop=0;
+
+function resetFilters() {
+  for (const id of ['search', ...filters]) $(id).value = '';
+  $('search-clear').hidden = true;
+  updateFilterBadge();
+}
+
+function updateFilterBadge() {
+  const activeCount = filters.filter(id => $(id).value).length;
+  const badge = $('filter-badge');
+  badge.hidden = activeCount === 0;
+  if (activeCount) badge.textContent = `已选 ${activeCount} 项`;
+}
+
+function selectRole(role) {
+  if (role === state.role && !state.profile) return;
+  if (!role && practice.active) setPractice(false);
+  state.role = role;
+  state.article = '';
+  state.profile = '';
+  resetFilters();
+  syncNavigation();
+  options();
+  update(true);
+  $('entry-list').scrollTop = 0;
   resetPracticeForRole();
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
 }
-function rolePosts(){return data.articles.filter(a=>state.profile?a.profile===state.profile:a.role===state.role);}
-function hiringType(a){return a.scope?.split(' · ')[0]||a.level;}
-function options(){
-  const all=rolePosts();
-  const sets={company:all.map(a=>a.company),round:all.flatMap(a=>a.questions.map(q=>q.round)),level:all.map(hiringType),month:all.map(a=>a.date.slice(0,7)),origin:all.flatMap(a=>[a.discovery,a.evidence,a.platform]),access:all.some(a=>a.audit?.directOpen)?[publicAccess]:[]};
-  for(const id of filters){
-    const current=$(id).value;
-    const values=unique(sets[id]).sort((a,b)=>a.localeCompare(b,'zh-CN'));
-    $(id).replaceChildren(new Option(labels[id],''),...values.map(v=>new Option(v,v)));
-    if(values.includes(current))$(id).value=current;
+
+function rolePosts() {
+  return data.articles.filter(a => state.profile ? a.profile === state.profile : a.role === state.role);
+}
+
+function hiringType(a) {
+  return a.scope?.split(' · ')[0] || a.level;
+}
+
+function options() {
+  const all = rolePosts();
+  const sets = {
+    company: all.map(a => a.company),
+    round: all.flatMap(a => a.questions.map(q => q.round)),
+    level: all.map(hiringType),
+    month: all.map(a => a.date.slice(0, 7)),
+    origin: all.flatMap(a => [a.discovery, a.evidence, a.platform]),
+    access: all.some(a => a.audit?.directOpen) ? [publicAccess] : []
+  };
+  for (const id of filters) {
+    const current = $(id).value;
+    const values = unique(sets[id]).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+    $(id).replaceChildren(new Option(labels[id], ''), ...values.map(v => new Option(v, v)));
+    if (values.includes(current)) $(id).value = current;
   }
+  updateFilterBadge();
 }
-function matching(){
-  const terms=$('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const chosen=Object.fromEntries(filters.map(id=>[id,$(id).value]));
-  return rolePosts().flatMap(a=>{
-    if((chosen.company&&a.company!==chosen.company)||(chosen.level&&hiringType(a)!==chosen.level)||(chosen.month&&!a.date.startsWith(chosen.month))||(chosen.origin&&![a.platform,a.discovery,a.evidence].includes(chosen.origin)))return [];
-    if(chosen.access&&!a.audit?.directOpen)return [];
-    const card=[a.title,a.company,a.author,a.position,a.scope,a.stage].join(' ').toLowerCase();
-    const questions=a.questions.map((q,i)=>({q,i})).filter(({q})=>(!chosen.round||q.round===chosen.round)&&terms.every(t=>(card+' '+q.text.toLowerCase()).includes(t)));
-    if(!questions.length&&(a.questions.length||chosen.round||!terms.every(t=>card.includes(t))))return [];
-    return [{a,questions}];
-  }).sort(({a:x,questions:i},{a:y,questions:j})=>Number(mainCount(j)>0)-Number(mainCount(i)>0)||Number(y.scope==='实习同岗')-Number(x.scope==='实习同岗')||y.date.localeCompare(x.date));
+
+function matching() {
+  const terms = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const chosen = Object.fromEntries(filters.map(id => [id, $(id).value]));
+  return rolePosts().flatMap(a => {
+    if ((chosen.company && a.company !== chosen.company) ||
+        (chosen.level && hiringType(a) !== chosen.level) ||
+        (chosen.month && !a.date.startsWith(chosen.month)) ||
+        (chosen.origin && ![a.platform, a.discovery, a.evidence].includes(chosen.origin))) return [];
+    if (chosen.access && !a.audit?.directOpen) return [];
+    const card = [a.title, a.company, a.author, a.position, a.scope, a.stage].join(' ').toLowerCase();
+    const questions = a.questions.map((q, i) => ({ q, i })).filter(({ q }) =>
+      (!chosen.round || q.round === chosen.round) &&
+      terms.every(t => (card + ' ' + q.text.toLowerCase()).includes(t))
+    );
+    if (!questions.length && (a.questions.length || chosen.round || !terms.every(t => card.includes(t)))) return [];
+    return [{ a, questions }];
+  }).sort(({ a: x, questions: i }, { a: y, questions: j }) =>
+    Number(mainCount(j) > 0) - Number(mainCount(i) > 0) ||
+    Number(y.scope === '实习同岗') - Number(x.scope === '实习同岗') ||
+    y.date.localeCompare(x.date)
+  );
 }
-function entries(){
-  const list=$('entry-list');
-  $('clear-profile').hidden=!state.profile;
-  $('side-role').textContent=state.profile?`${data.profiles[state.profile]?.name||'作者'}的面经`:`${state.role}面经`;
-  $('search-label').textContent=state.profile?'搜索该作者的面经':'搜索本岗位';
-  list.replaceChildren(...state.list.map(({a,questions})=>{
-    const entry=btn('','entry',()=>selectArticle(a.id));
-    entry.dataset.article=a.id;
-    entry.setAttribute('aria-current',String(a.id===state.article));
-    const count=mainCount(questions);
-    const category=count?count+' 道重点题':questions.length?'有补充记录':'流程／范围';
-    entry.append(created('span','entry-company',a.company),created('span','entry-title',a.title),created('span','entry-count',`${a.date.slice(0,10)} · ${category}${a.scope?' · '+a.scope.split(' · ')[0]:''}`));
+
+function entries() {
+  const list = $('entry-list');
+  $('clear-profile').hidden = !state.profile;
+  $('side-role').textContent = state.profile ? `${data.profiles[state.profile]?.name || '作者'}的面经` : `${state.role} · 面经目录`;
+  list.replaceChildren(...state.list.map(({ a, questions }) => {
+    const entry = btn('', 'entry', () => selectArticle(a.id));
+    entry.dataset.article = a.id;
+    entry.setAttribute('aria-current', String(a.id === state.article));
+    const top = created('span', 'entry-top');
+    top.append(created('span', 'entry-company', a.company), created('span', 'entry-date', a.date.slice(0, 10)));
+    const count = mainCount(questions);
+    const category = count ? `${count} 道重点题` : questions.length ? '补充记录' : '流程／范围';
+    const meta = created('span', 'entry-meta');
+    meta.append(created('span', '', category));
+    if (a.scope) meta.append(created('span', 'entry-scope', a.scope.split(' · ')[0]));
+    entry.append(top, created('span', 'entry-title', a.title), meta);
     return entry;
   }));
-  $('mobile-article').replaceChildren(...state.list.map(({a,questions})=>new Option(`${a.company} · ${a.title} (${mainCount(questions)})`,a.id)));
-  $('mobile-article').value=state.article;
-  const total=state.list.reduce((sum,e)=>sum+mainCount(e.questions),0);
-  $('matches').textContent=`${state.list.length} 篇面经资料 · ${total} 道重点题`+(state.profile?` · ${data.profiles[state.profile]?.name||'选中的作者'}`:'');
+  $('mobile-article').replaceChildren(...state.list.map(({ a, questions }) => new Option(`${a.company} · ${a.title} (${mainCount(questions)}题)`, a.id)));
+  $('mobile-article').value = state.article;
+  const total = state.list.reduce((sum, e) => sum + mainCount(e.questions), 0);
+  $('matches').textContent = `${state.list.length} 篇面经 · ${total} 道重点题` + (state.profile ? ` · ${data.profiles[state.profile]?.name || '选中的作者'}` : '');
 }
-function selectArticle(id){
-  if(practice.active)setPractice(false);
-  state.article=id;
-  document.querySelectorAll('.entry').forEach(entry=>entry.setAttribute('aria-current',String(entry.dataset.article===id)));
-  $('mobile-article').value=id;
-  render();writeHash();window.scrollTo(0,0);
+
+function selectArticle(id) {
+  if (practice.active) setPractice(false);
+  state.article = id;
+  document.querySelectorAll('.entry').forEach(entry => entry.setAttribute('aria-current', String(entry.dataset.article === id)));
+  $('mobile-article').value = id;
+  render();
+  writeHash();
+  window.scrollTo(0, 0);
 }
-function update(goTop){
-  state.list=matching();
-  if(!state.list.some(x=>x.a.id===state.article))state.article=state.list[0]?.a.id||'';
-  entries();render();writeHash();
-  if(goTop)window.scrollTo(0,0);
+
+function update(goTop) {
+  updateFilterBadge();
+  state.list = matching();
+  if (!state.list.some(x => x.a.id === state.article)) state.article = state.list[0]?.a.id || '';
+  entries();
+  render();
+  writeHash();
+  if (goTop) window.scrollTo(0, 0);
 }
-function setProfile(id){state.profile=id;resetFilters();options();update(false);}
-function sourceDetails(a){
-  const detail=created('details','source');detail.append(created('summary','',data.anonymized?'面经信息':'面经信息与原帖'));
-  const list=created('dl');
-  const rounds=unique(a.questions.map(q=>q.round).filter(round=>round!=='练习'));
-  const entries={'公司':a.company,'原帖标题':a.audit?.originalTitle,'记录岗位':a.position||a.role,'作者':a.author,'轮次':rounds.join('、')||a.stage,'招聘类型':a.scope||a.level,'面试时间':a.interviewDate,'页面日期':a.dateLabel||a.date,'核对日期':a.audit?.date,'核对范围':auditLabels[a.audit?.mode],'发现方式':a.discovery,'来源层级':`${a.platform} · ${a.evidence}`};
-  for(const [label,value] of Object.entries(entries))if(value)list.append(created('dt','',label),created('dd','',value));
+
+function setProfile(id) {
+  state.profile = id;
+  resetFilters();
+  options();
+  update(false);
+}
+
+function sourceDetails(a) {
+  const detail = created('details', 'source');
+  detail.append(created('summary', '', data.anonymized ? '查看面经元数据与核对信息' : '查看面经信息与原帖来源'));
+  const list = created('dl');
+  const rounds = unique(a.questions.map(q => q.round).filter(round => round !== '练习'));
+  const rows = {
+    '公司': a.company,
+    '原帖标题': a.audit?.originalTitle,
+    '记录岗位': a.position || a.role,
+    '作者': a.author,
+    '轮次': rounds.join('、') || a.stage,
+    '招聘类型': a.scope || a.level,
+    '面试时间': a.interviewDate,
+    '页面日期': a.dateLabel || a.date,
+    '核对日期': a.audit?.date,
+    '核对范围': auditLabels[a.audit?.mode],
+    '发现方式': a.discovery,
+    '来源层级': `${a.platform} · ${a.evidence}`
+  };
+  for (const [label, value] of Object.entries(rows)) {
+    if (value) list.append(created('dt', '', label), created('dd', '', value));
+  }
   detail.append(list);
-  const refs=created('div','links');
-  if(a.find)refs.append(link('小红书按标题搜索',a.find));
-  for(const reference of a.references||[])refs.append(link(reference.label,reference.url));
-  const profile=data.profiles[a.profile];
-  if(profile?.url)refs.append(link('作者公开主页',profile.url));
-  if(a.profile&&data.articles.some(other=>other.id!==a.id&&other.profile===a.profile))refs.append(btn('看这位作者的面经','quiet',()=>setProfile(a.profile)));
-  if(state.profile)refs.append(btn('看本岗位全部面经','quiet',()=>setProfile('')));
-  if(refs.childElementCount)detail.append(refs);
+  const refs = created('div', 'links');
+  if (a.find) refs.append(link('小红书按标题搜索 ↗', a.find, 'btn btn-sm'));
+  for (const reference of a.references || []) refs.append(link(reference.label + ' ↗', reference.url, 'btn btn-sm'));
+  const profile = data.profiles[a.profile];
+  if (profile?.url) refs.append(link('作者公开主页 ↗', profile.url, 'btn btn-sm'));
+  if (a.profile && data.articles.some(other => other.id !== a.id && other.profile === a.profile)) {
+    refs.append(btn('看这位作者的面经', 'btn btn-sm', () => setProfile(a.profile)));
+  }
+  if (state.profile) refs.append(btn('看本岗位全部面经', 'btn btn-sm', () => setProfile('')));
+  if (refs.childElementCount) detail.append(refs);
   return detail;
 }
-function answerPanel(q){
-  const answer=q.answer;
-  const out=created('div','answer');
-  const bar=created('div','answer-top');
-  bar.append(created('strong','','参考回答'));
-  if(!['参考解答','逐题详解'].includes(answer.mode))bar.append(created('span','mode',answer.mode));
+
+function answerPanel(q) {
+  const answer = q.answer;
+  const out = created('div', 'answer');
+  const bar = created('div', 'answer-top');
+  bar.append(created('strong', '', '参考回答'));
+  if (!['参考解答', '逐题详解'].includes(answer.mode)) bar.append(created('span', 'pill', answer.mode));
   out.append(bar);
-  if(q.auditState==='paraphrase')out.append(created('p','mode','题目依据正文归纳。'));
-  if(q.auditState==='pending')out.append(created('p','context','目前保留作备考线索。可见正文与这条旧问法还无法充分对应。'));
-  if(q.auditState==='practice')out.append(created('p','mode','来自公开题库或复习材料。'));
-  const references=new Set(answer.refs||[]);
-  if(answer.walkthrough){
-    const content=answer.walkthrough;
-    const spoken=created('section','spoken-answer');
-    spoken.append(created('h3','','面试口述示例'),prose('p','',content.spoken));
+  if (q.auditState === 'paraphrase') out.append(created('p', 'mode', '注：题目依据正文归纳整理。'));
+  if (q.auditState === 'pending') out.append(created('p', 'context', '目前保留作备考线索。可见正文与这条旧问法尚无法充分对应。'));
+  if (q.auditState === 'practice') out.append(created('p', 'mode', '来自公开题库或复习材料。'));
+
+  const references = new Set(answer.refs || []);
+  if (answer.walkthrough) {
+    const content = answer.walkthrough;
+    const spoken = created('section', 'spoken-answer');
+    spoken.append(created('h3', '', '面试口述示例'), prose('p', '', content.spoken));
     out.append(spoken);
-    const walkthrough=created('div','answer-walkthrough');
-    for(const [label,key] of [['为什么这么选','why'],['具体怎么做','implementation'],['出了问题怎么查','diagnosis'],['怎么验证','verification']]){
-      const section=created('section');
-      section.append(created('h3','',label),prose('p','',content[key]));
+    const walkthrough = created('div', 'answer-walkthrough');
+    const steps = [
+      ['01', '为什么这么选', 'why'],
+      ['02', '具体怎么做', 'implementation'],
+      ['03', '出了问题怎么查', 'diagnosis'],
+      ['04', '怎么验证', 'verification']
+    ];
+    for (const [idx, label, key] of steps) {
+      if (!content[key]) continue;
+      const section = created('section', 'walk-step');
+      const h = created('h3');
+      h.append(created('span', 'step-tag', idx), label);
+      section.append(h, prose('p', '', content[key]));
       walkthrough.append(section);
     }
     out.append(walkthrough);
   }
-  if(answer.code){
-    const sample=created('details','source answer-code');
-    const pre=created('pre');
-    const code=created('code','',answer.code);
-    code.dataset.language='python';
+  if (answer.code) {
+    const sample = created('details', 'source answer-code');
+    const pre = created('pre');
+    const code = created('code', '', answer.code);
+    code.dataset.language = 'python';
     pre.append(code);
-    sample.append(created('summary','','参考实现 · Python'),pre);
+    sample.append(created('summary', '', '参考实现 · Python'), pre);
     out.append(sample);
   }
-  if(answer.anchor)out.append(prose('p','context','承接同轮的问题 · '+answer.anchor));
-  if(answer.text)out.append(studyText(answer.text,true));
-  const topics=answer.topics||[];
-  for(const i of topics){
-    const {title,text,code,language,refs}=data.answerTopics[i];
-    if(topics.length>1)out.append(created('h3','subhead',title));
-    out.append(studyText(text,true));
-    if(code){const pre=created('pre');const snippet=created('code','',code);snippet.dataset.language=language;pre.append(snippet);out.append(pre);}
-    for(const url of refs)references.add(url);
+  if (answer.anchor) out.append(prose('p', 'context', '承接同轮问题 · ' + answer.anchor));
+  if (answer.text) out.append(studyText(answer.text, true));
+  const topics = answer.topics || [];
+  for (const i of topics) {
+    const { title, text, code, language, refs } = data.answerTopics[i];
+    if (topics.length > 1) out.append(created('h3', 'subhead', title));
+    out.append(studyText(text, true));
+    if (code) {
+      const pre = created('pre');
+      const snippet = created('code', '', code);
+      snippet.dataset.language = language;
+      pre.append(snippet);
+      out.append(pre);
+    }
+    for (const url of refs) references.add(url);
   }
-  const example=data.developmentCases?.[answer.development];
-  if(example){
-    const section=created('section','development-case');
-    section.append(created('h3','','开发案例 · '+example.title));
-    for(const [label,value] of [['实现',example.implementation],['建议复现',example.verification],['追问与边界',example.followup]]){
-      const paragraph=created('p');
-      paragraph.append(created('span','label',label),studyText(value));
+  const example = data.developmentCases?.[answer.development];
+  if (example) {
+    const section = created('section', 'development-case');
+    section.append(created('h3', '', '开发案例 · ' + example.title));
+    for (const [label, value] of [['实现', example.implementation], ['建议复现', example.verification], ['追问与边界', example.followup]]) {
+      const paragraph = created('p');
+      paragraph.append(created('span', 'label', label), studyText(value));
       section.append(paragraph);
     }
-    section.append(link(example.source[0],example.source[1]));
+    section.append(link(example.source[0] + ' ↗', example.source[1]));
     out.append(section);
   }
-  if(answer.hint)out.append(prose('p','hint',answer.hint));
-  if(references.size){
-    const row=created('div','links references');row.setAttribute('aria-label','技术资料');
-    for(const key of references){const ref=data.answerReferences[key];if(ref)row.append(link(ref[0],ref[1]));}
+  if (answer.hint) out.append(prose('p', 'hint', answer.hint));
+  if (references.size) {
+    const row = created('div', 'links references');
+    row.setAttribute('aria-label', '技术资料');
+    for (const key of references) {
+      const ref = data.answerReferences[key];
+      if (ref) row.append(link(ref[0] + ' ↗', ref[1]));
+    }
     out.append(row);
   }
   return out;
 }
-function questionsInRound(questions){
-  const groups=new Map();
-  for(const entry of questions){
-    const round=entry.q.round;
-    if(!groups.has(round))groups.set(round,[]);
+
+function questionsInRound(questions) {
+  const groups = new Map();
+  for (const entry of questions) {
+    const round = entry.q.round;
+    if (!groups.has(round)) groups.set(round, []);
     groups.get(round).push(entry);
   }
   return groups;
 }
-function questionBlock({q,i},opened){
-  const detail=created('details','question');detail.open=opened;detail.id=`question-${q.recordId||i+1}`;detail.tabIndex=-1;
-  const summary=created('summary');
-  const title=prose('span','',q.text);
-  if(q.followup||q.auditState==='followup')title.prepend(created('span','follow-tag','追问'));
-  summary.append(created('span','q-number',String(i+1).padStart(2,'0')),title);
-  detail.append(summary,answerPanel(q));
+
+function questionBlock({ q, i }, opened) {
+  const detail = created('details', 'question');
+  detail.open = opened;
+  detail.id = `question-${q.recordId || i + 1}`;
+  detail.tabIndex = -1;
+  const summary = created('summary');
+  const title = prose('span', '', q.text);
+  if (q.followup || q.auditState === 'followup') title.prepend(created('span', 'follow-tag', '追问'));
+  summary.append(created('span', 'q-number', String(i + 1).padStart(2, '0')), title);
+  detail.append(summary, answerPanel(q));
   return detail;
 }
-function jumpToQuestion(id){
-  const target=$('question-'+id);
-  if(!target)return;
-  target.open=true;
-  target.focus({preventScroll:true});
-  target.scrollIntoView({block:'start'});
+
+function jumpToQuestion(id) {
+  const target = $('question-' + id);
+  if (!target) return;
+  target.open = true;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start' });
 }
-function auditPanel(a,questions){
-  if(!a.audit)return null;
-  const audit=created('section','audit');
-  const status=a.audit.mode==='archive'&&a.evidence==='第三方整理'?'已对照收录帖存档':auditLabels[a.audit.mode];
-  audit.append(created('strong','',status));
-  const date=a.audit.archiveDate?` · 存档 ${a.audit.archiveDate}`:` · ${a.audit.date}`;
-  audit.append(created('span','source-date',date+(a.audit.directOpen?' · 已在未登录浏览器打开来源页':'')));
-  if(a.audit.note)audit.append(created('p','',a.audit.note));
-  const featured=(a.audit.shortlist||[]).map(id=>questions.find(({q})=>q.recordId===id)).filter(Boolean);
-  if(featured.length){
-    const list=created('ul','shortlist');list.setAttribute('aria-label','本篇优先复习题');
-    for(const {q} of featured){
-      const item=btn('','short-item',()=>jumpToQuestion(q.recordId));
-      item.append(created('small','',q.round),prose('span','',q.text));
-      const li=created('li');li.append(item);list.append(li);
+
+function auditPanel(a, questions) {
+  if (!a.audit) return null;
+  const audit = created('section', 'audit');
+  const head = created('div', 'audit-head');
+  const status = a.audit.mode === 'archive' && a.evidence === '第三方整理' ? '已对照收录帖存档' : auditLabels[a.audit.mode];
+  head.append(created('strong', '', status));
+  const date = a.audit.archiveDate ? `存档 ${a.audit.archiveDate}` : a.audit.date;
+  head.append(created('span', 'source-date', date + (a.audit.directOpen ? ' · 已在未登录浏览器核实来源页' : '')));
+  audit.append(head);
+  if (a.audit.note) audit.append(created('p', '', a.audit.note));
+  const featured = (a.audit.shortlist || []).map(id => questions.find(({ q }) => q.recordId === id)).filter(Boolean);
+  if (featured.length) {
+    audit.append(created('p', 'shortlist-label', `本篇优先复习题 · ${featured.length} 题（点击直达）`));
+    const list = created('ul', 'shortlist');
+    list.setAttribute('aria-label', '本篇优先复习题');
+    for (const { q } of featured) {
+      const item = btn('', 'short-item', () => jumpToQuestion(q.recordId));
+      item.append(created('small', '', q.round), prose('span', '', q.text));
+      const li = created('li');
+      li.append(item);
+      list.append(li);
     }
     audit.append(list);
   }
   return audit;
 }
-function appendExtras(root,entries,label,description){
-  if(!entries.length)return;
-  const detail=created('details','appendix');
-  detail.append(created('summary','',`${label} · ${entries.length} 条`),created('p','',description));
-  for(const [round,items] of questionsInRound(entries)){
-    detail.append(created('h3','subhead',round));
-    for(const item of items)detail.append(questionBlock(item,false));
+
+function appendExtras(root, items, label, description) {
+  if (!items.length) return;
+  const detail = created('details', 'appendix');
+  detail.append(created('summary', '', `${label} · ${items.length} 条`), created('p', '', description));
+  for (const [round, list] of questionsInRound(items)) {
+    detail.append(created('h3', 'subhead', round));
+    for (const item of list) detail.append(questionBlock(item, false));
   }
   root.append(detail);
 }
-function renderHome(root){
-  const section=created('section','home-view');
-  section.append(created('p','muted','A 类 · 技术研发'),created('h1','','面经地图首页'),
-    created('p','intro','选择岗位，再按公司和轮次查看题目与参考回答。'),
-    created('p','intro',data.articles.length+' 篇面经资料 · '+Array.from(roleCounts.values()).reduce((sum,count)=>sum+count,0)+' 道重点题'));
-  const grid=created('div','home-grid');
-  for(const role of data.roles){
-    const card=btn('','home-role',()=>selectRole(role));
-    card.append(created('strong','',role),created('span','',roleCounts.get(role)+' 道重点题'));
-    grid.append(card);
-  }
-  section.append(grid);
-  root.append(section);
-}
-function render(){
-  const root=$('reader');root.replaceChildren();
-  if(!state.role){renderHome(root);return;}
-  const entry=state.list.find(x=>x.a.id===state.article);
-  if(!entry){root.append(created('h1','',state.role),created('p','empty','没有匹配的面经。可以清空筛选或换一个关键词。'));return;}
-  const {a,questions}=entry;
-  const main=questions.filter(({q})=>isMain(q));
-  const header=created('header','article-header');
-  header.append(created('p','path',`${a.role} / ${a.company}`),created('h1','',a.title));
-  const meta=created('div','meta');
-  for(const value of [a.scope||a.level,a.author,a.displayDate||a.date,a.platform,`${a.questions.filter(isMain).length} 道重点题`])if(value)meta.append(created('span',value===(a.scope||a.level)&&a.scope?'close-role':'',value));
-  header.append(meta);
-  if(a.summary&&!a.audit?.note&&!a.audit?.shortlist?.length)header.append(created('p','intro',a.summary));
-  const links=created('div','links');
-  const isXhs=a.platform==='小红书';
-  if(a.audit?.originalUrl)links.append(link('打开牛客原帖',a.audit.originalUrl));
-  const externalLabel=isXhs?'在小红书打开':a.evidence==='候选人原帖'?'打开原帖':'打开收录来源';
-  if(a.source)links.append(link(externalLabel,a.source));
-  if(isXhs&&a.find)links.append(link('小红书搜原帖标题',a.find));
-  if(links.childElementCount){
-    const actions=created('div','article-actions');actions.append(links);
-    header.append(actions);
-  }
-  if(isXhs&&!data.anonymized)header.append(created('p','access-help','下方题目可离线读。看原帖时可用已登录小红书的浏览器，若直接链接跳转，可尝试站内搜原帖标题。'));
-  header.append(sourceDetails(a));root.append(header);
-  const audit=auditPanel(a,main);
-  if(audit)root.append(audit);
-  if(!main.length)root.append(created('p','empty',questions.length?'这组记录中暂没有可直接练习的题目，详见下方补充。':'这篇资料可核对到流程或考察范围。'));
-  if(main.length){
-    const toolbar=created('div','toolbar');
-    toolbar.append(created('p','',`${main.length} 道重点题 · 按轮次查看参考回答`));
-    const buttons=created('div');
-    buttons.append(btn('展开重点题','quiet',()=>root.querySelectorAll('.round .question').forEach(x=>x.open=true)),btn('收起重点题','quiet',()=>root.querySelectorAll('.round .question').forEach(x=>x.open=false)));
-    toolbar.append(buttons);root.append(toolbar);
-  }
-  let first=true;
-  for(const [round,items] of questionsInRound(main)){
-    const section=created('section','round');const heading=created('h2','',round);heading.append(created('span','',`${items.length} 题`));section.append(heading);
-    for(const item of items){section.append(questionBlock(item,first));first=false;}
-    root.append(section);
-  }
-  appendExtras(root,questions.filter(({q})=>q.auditState==='background'),'流程、背景与仅有考点','这些条目只记录背景、流程或简要考点。');
-  appendExtras(root,questions.filter(({q})=>q.auditState==='practice'),'练习题','题库或复习材料提取出的练习。');
-  appendExtras(root,questions.filter(({q})=>q.auditState==='pending'),'待进一步核实的旧记录','可见正文不足以确认这些旧问法。保留作备考线索。');
+
+function renderHome(root) {
+  const hero = created('section', 'overview-hero');
+  hero.append(
+    created('span', 'pill pill-a', 'A 类 · 技术研发'),
+    created('h1', '', '技术面经方向总览'),
+    created('p', '', '选择一个细分方向后，左侧会展开该岗位的面经目录、筛选条件，并可一键切换「同方向简历项目库」或「快速练习」。')
+  );
+  const stats = created('div', 'overview-stats');
+  stats.append(
+    created('span', 'pill', `${data.roles.length} 个技术方向`),
+    created('span', 'pill', `${data.articles.length} 篇面经资料`),
+    created('span', 'pill', `${totalMainQuestions.toLocaleString('zh-CN')} 道重点题`),
+    created('span', 'pill', `收录窗口 ${data.range}`)
+  );
+  hero.append(stats);
+  root.append(hero);
+
+  groupedRoles().forEach((group, idx) => {
+    const sec = created('section', 'overview-group');
+    const head = created('div', 'overview-group-head');
+    head.append(
+      created('span', 'overview-group-idx', String(idx + 1).padStart(2, '0')),
+      created('h2', '', group.name),
+      created('span', 'pill', `${group.roles.length} 个方向`)
+    );
+    const grid = created('div', 'home-grid');
+    for (const role of group.roles) {
+      const card = btn('', 'home-role', () => selectRole(role));
+      card.append(
+        created('strong', '', role),
+        created('span', 'home-role-meta', `${rolePostCounts.get(role)} 篇面经 · ${roleCounts.get(role)} 道重点题`)
+      );
+      grid.append(card);
+    }
+    sec.append(head, grid);
+    root.append(sec);
+  });
 }
 
-for(const id of filters)$(id).onchange=()=>update(false);
-$('search').oninput=()=>update(false);
-$('clear').onclick=()=>{resetFilters();state.profile='';options();update(false);};
-$('clear-profile').onclick=()=>setProfile('');
-$('home-nav').onclick=()=>selectRole('');
-$('mobile-role').onchange=e=>selectRole(e.target.value);
-$('mobile-article').onchange=e=>selectArticle(e.target.value);
-$('method').append(created('p','','重点题依据可见原文、原帖存档或标注出处的公开整理，按原轮次展示。整理后的问法用于复习。参考回答由本项目编写，个人经历与实测数据用自己的实际记录。'));
-if(data.anonymized){
-  $('search').placeholder='公司、岗位或题目';
-  $('access-filter').style.display='none';
-  $('method').append(created('p','','公开版可离线阅读，保留公司、岗位、轮次和来源平台。原帖对应关系由本地资料保管。'));
-}else{
-  const overview=created('a','','面经总览');overview.href='2026-09-01_to_2026-12-07-interviews.md';
-  $('related-reports').append(overview);
-  const jobs=created('a','quiet','本轮新增岗位');jobs.href='2026-12-08-job-supplement.md';
-  $('map-actions').insertBefore(jobs,$('practice-toggle'));
-  $('method').append(created('p','','本页可离线阅读。小红书原帖使用官网访问规则。入口筛选中的免登录记录是本次打开来源页的实测结果，部分网站另设全文或订阅权限。'));
+function render() {
+  const root = $('reader');
+  root.replaceChildren();
+  if (!state.role) {
+    renderHome(root);
+    return;
+  }
+  const entry = state.list.find(x => x.a.id === state.article);
+  if (!entry) {
+    const box = created('div', 'empty-box');
+    box.append(created('strong', '', '没有匹配的面经'), created('span', '', '可以清空筛选条件，或更换一个搜索关键词。'));
+    root.append(box);
+    return;
+  }
+  const { a, questions } = entry;
+  const main = questions.filter(({ q }) => isMain(q));
+  const header = created('header', 'article-header');
+
+  const eyebrow = created('div', 'article-eyebrow');
+  eyebrow.append(created('span', 'pill pill-a', a.company));
+  if (a.scope || a.level) eyebrow.append(created('span', a.scope ? 'pill pill-warn' : 'pill', a.scope || a.level));
+  if (a.displayDate || a.date) eyebrow.append(created('span', 'pill num', a.displayDate || a.date));
+  if (a.platform) eyebrow.append(created('span', 'pill', a.platform));
+  header.append(eyebrow, created('h1', '', a.title));
+
+  const meta = created('div', 'meta');
+  for (const value of [a.position && a.position !== a.role ? `岗位：${a.position}` : '', a.author ? `作者：${a.author}` : '', `${a.questions.filter(isMain).length} 道重点题`]) {
+    if (value) meta.append(created('span', '', value));
+  }
+  header.append(meta);
+  if (a.summary && !a.audit?.note && !a.audit?.shortlist?.length) header.append(created('p', 'intro', a.summary));
+
+  const links = created('div', 'article-actions');
+  const isXhs = a.platform === '小红书';
+  if (a.audit?.originalUrl) links.append(link('打开牛客原帖 ↗', a.audit.originalUrl, 'btn btn-sm'));
+  const externalLabel = isXhs ? '在小红书打开 ↗' : a.evidence === '候选人原帖' ? '打开原帖 ↗' : '打开收录来源 ↗';
+  if (a.source) links.append(link(externalLabel, a.source, 'btn btn-sm'));
+  if (isXhs && a.find) links.append(link('小红书搜原帖标题 ↗', a.find, 'btn btn-sm'));
+  if (links.childElementCount) header.append(links);
+  if (isXhs && !data.anonymized) {
+    header.append(created('p', 'access-help', '下方题目支持离线阅读。查看原帖请使用已登录小红书的浏览器，若直接链接跳转可尝试站内搜索原帖标题。'));
+  }
+  header.append(sourceDetails(a));
+  root.append(header);
+
+  const audit = auditPanel(a, main);
+  if (audit) root.append(audit);
+
+  if (!main.length) {
+    const empty = created('div', 'empty-box');
+    empty.append(created('strong', '', '本篇暂无直接练习题'), created('span', '', questions.length ? '相关流程与背景线索已归类在下方折叠区。' : '这篇资料主要记录了面试流程或考察范围。'));
+    root.append(empty);
+  }
+  if (main.length) {
+    const toolbar = created('div', 'toolbar');
+    toolbar.append(created('p', '', `共 ${main.length} 道重点题 · 按轮次展开查看参考回答`));
+    const buttons = created('div');
+    buttons.append(
+      btn('展开全部', 'btn btn-sm', () => root.querySelectorAll('.round .question').forEach(x => x.open = true)),
+      btn('收起全部', 'btn btn-sm', () => root.querySelectorAll('.round .question').forEach(x => x.open = false))
+    );
+    toolbar.append(buttons);
+    root.append(toolbar);
+  }
+  let first = true;
+  for (const [round, items] of questionsInRound(main)) {
+    const section = created('section', 'round');
+    const head = created('div', 'round-head');
+    head.append(created('h2', '', round), created('span', 'pill num', `${items.length} 题`));
+    section.append(head);
+    for (const item of items) {
+      section.append(questionBlock(item, first));
+      first = false;
+    }
+    root.append(section);
+  }
+  appendExtras(root, questions.filter(({ q }) => q.auditState === 'background'), '流程、背景与仅有考点', '这些条目只记录背景、流程或简要考点。');
+  appendExtras(root, questions.filter(({ q }) => q.auditState === 'practice'), '练习题', '从公开题库或复习材料提取出的练习。');
+  appendExtras(root, questions.filter(({ q }) => q.auditState === 'pending'), '待进一步核实的旧记录', '可见正文不足以确认这些旧问法，保留作备考线索。');
 }
-if(data.focus?.description)$('method').append(created('p','',data.focus.description));
-if(!data.anonymized&&data.articles.some(a=>a.audit?.date==='2026-12-08')){
-  const auditLink=created('a','','查看 12 月 8 日逐帖复核清单');
-  auditLink.href='2026-12-08-interview-source-audit.md';
+
+for (const id of filters) $(id).onchange = () => update(false);
+$('search').oninput = () => {
+  $('search-clear').hidden = !$('search').value;
+  update(false);
+};
+$('search-clear').onclick = () => {
+  $('search').value = '';
+  $('search-clear').hidden = true;
+  update(false);
+  $('search').focus();
+};
+$('clear').onclick = () => {
+  resetFilters();
+  state.profile = '';
+  options();
+  update(false);
+};
+$('clear-profile').onclick = () => setProfile('');
+$('home-nav').onclick = () => selectRole('');
+$('mobile-role').onchange = e => selectRole(e.target.value);
+$('mobile-article').onchange = e => selectArticle(e.target.value);
+window.addEventListener('hashchange', () => {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const art = known.get(params.get('post'));
+  const nextRole = data.roles.includes(params.get('role')) ? params.get('role') : art?.role || '';
+  if (nextRole !== state.role) {
+    selectRole(nextRole);
+  }
+  if (art && art.role === state.role && art.id !== state.article) {
+    selectArticle(art.id);
+  }
+});
+
+$('method').append(created('p', '', '重点题依据可见原文、原帖存档或标注出处的公开整理，按原轮次展示。参考回答由本项目编写，面试时请结合个人真实项目经历与实测数据作答。'));
+if (data.anonymized) {
+  $('search').placeholder = '搜索公司、岗位或题目…';
+  $('access-filter').style.display = 'none';
+  $('related-reports').append(link('A 类原始岗位表 (GitHub) ↗', RAW_JOBS_REPORT_URL));
+  $('method').append(created('p', '', '当前为公开脱敏版，支持离线阅读；保留公司、岗位、轮次和来源平台，原帖对应关系由本地资料保管。'));
+} else {
+  const jobsLocal = created('a', '', '本地岗位详表 (.md)');
+  jobsLocal.href = '2026-09-01_to_2026-12-07-jobs.md';
+  const overviewLocal = created('a', '', '本地面经总览 (.md)');
+  overviewLocal.href = '2026-09-01_to_2026-12-07-interviews.md';
+  $('related-reports').append(jobsLocal, overviewLocal);
+  const supp = created('a', 'btn btn-sm', '本轮新增岗位');
+  supp.href = '2026-12-08-job-supplement.md';
+  $('map-actions').insertBefore(supp, $('practice-toggle'));
+  $('method').append(created('p', '', '本页可离线阅读。小红书原帖遵循官网访问规则；免登录记录为核对时打开来源页的实测结果。'));
+}
+if (data.focus?.description) $('method').append(created('p', '', data.focus.description));
+if (!data.anonymized && data.articles.some(a => a.audit?.date === '2026-12-08')) {
+  const auditLink = created('a', '', '查看 12 月 8 日逐帖复核清单');
+  auditLink.href = '2026-12-08-interview-source-audit.md';
   $('method').append(auditLink);
 }
 @@PRACTICE@@
-menu();options();update(false);
+menu();
+options();
+update(false);
 </script>
 </body>
 </html>

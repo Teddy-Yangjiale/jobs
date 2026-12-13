@@ -1,305 +1,1192 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>简历项目库 · 技术实习调研</title>
-  <style>
-    :root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172521;background:#f4f6f2;--ink:#172521;--muted:#566861;--line:#d7ded8;--accent:#1e6351;--surface:#fff;--soft:#edf4ed}
-    *{box-sizing:border-box}
-    body{margin:0}
-    a{color:var(--accent);text-underline-offset:4px}
-    button,input{font:inherit}
-    button{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;cursor:pointer}
-    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    .shell{max-width:1400px;margin:0 auto;padding:26px clamp(16px,4vw,56px) 48px}
-    .header{border-bottom:1px solid var(--line);padding:0 0 21px;margin-bottom:22px}
-    .header-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:13px;font-size:.88rem}
-    h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.04em}
-    h2,h3,h4,p{margin:0}
-    h2{font-size:1.35rem;line-height:1.35}
-    h3{font-size:1.13rem;line-height:1.5}
-    h4{font-size:.98rem}
-    p{line-height:1.7}
-    .muted,.meta{color:var(--muted);font-size:.9rem}
-    .metrics{margin:15px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:.84rem}
-    .metrics strong{color:var(--ink);font-size:1.05rem;padding-right:4px;font-variant-numeric:tabular-nums}
-    .layout{display:grid;grid-template-columns:minmax(155px,205px) minmax(0,1fr);gap:20px}
-    .filters{display:flex;flex-direction:column;gap:6px}
-    .filters button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:left;padding:8px 10px}
-    .filters button:hover,.case:hover,.filters button[aria-pressed=true],.case[aria-pressed=true]{border-color:#829b8e;background:var(--soft)}
-    .count{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem}
-    .catalog{min-width:0}
-    .search-label{display:block;font-weight:650;font-size:.92rem;margin-bottom:6px}
-    input[type=search]{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);background:var(--surface)}
-    .search{margin-bottom:13px}
-    .list{display:grid;gap:8px;margin-bottom:15px;max-height:17rem;overflow:auto;padding:3px}
-    .overview{margin:0 0 15px;padding:10px 12px;background:var(--soft);border-radius:8px}
-    .overview button{padding:3px 7px;margin:6px 6px 0 0;font-size:.82rem}
-    .case{text-align:left;padding:9px 12px;overflow-wrap:anywhere}
-    .case strong{display:block;font-size:.97rem;margin-bottom:3px}
-    .panel{background:var(--surface);padding:clamp(14px,3vw,28px);border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
-    .panel>.meta{margin-top:5px}
-    .intro,.project p{margin-top:8px}
-    .block{border-top:1px solid var(--line);padding-top:17px;margin-top:21px}
-    .project{padding:15px 0;border-bottom:1px solid var(--line)}
-    .project:last-child{padding-bottom:0;border:0}
-    .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-    .tag{font-size:.79rem;border-radius:6px;background:var(--soft);padding:3px 6px}
-    .choices{padding-left:0;list-style:none;display:grid;gap:12px;margin:11px 0 0}
-    .choices li{background:#f6f8f5;padding:11px 13px;border-left:3px solid #b7c9bc}
-    .choices h4{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-    .choices p{margin-top:4px}
-    .drill{background:#f7f9f6;border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin-top:9px}
-    summary{cursor:pointer;font-weight:650;line-height:1.65}
-    .drill p{margin:7px 0 0}
-    .drill details{border-left:2px solid #b7c9bc;padding-left:10px;margin-top:11px}
-    .role-drill{margin-top:15px}
-    @media (max-width:630px){
-      .layout{grid-template-columns:minmax(0,1fr);gap:14px}
-      .filters{flex-direction:row;flex-wrap:wrap}
-      .filters button{width:auto;font-size:.84rem;padding:6px 8px}
-      .filters button .count{margin-left:3px}
-    }
-    .study-math{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;font-weight:400}
-    .study-math-block{display:block;margin:.5em 0}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A 类 · 简历项目库 · 实习准备站</title>
+<style>
+@@SHARED_CSS@@
+
+/* ===== 3-Column Master-Detail Shell (Matches Interview Map) ===== */
+.app-layout {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: var(--rail-w) var(--list-w) minmax(0, 1fr);
+  min-height: calc(100dvh - var(--topbar-h));
+}
+
+/* Middle Column: Resume Case Directory */
+.case-pane {
+  position: sticky;
+  top: var(--topbar-h);
+  align-self: start;
+  height: calc(100dvh - var(--topbar-h));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  border-right: 1px solid var(--line);
+}
+
+.pane-head {
+  padding: 16px 14px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.pane-head h2 {
+  margin: 0 0 3px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+#result-count {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.search-box input {
+  padding-right: 30px;
+}
+
+.search-x {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.search-x:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.tech-drawer {
+  font-size: 12.5px;
+}
+
+.tech-drawer summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tech-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-drawer summary:hover {
+  background: #e4ece8;
+}
+
+.tech-drawer summary::after {
+  content: '▾';
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tech-drawer[open] summary::after {
+  content: '▴';
+}
+
+.overview-body {
+  padding: 9px 2px 2px;
+}
+
+.kind-dist {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tech-chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.tech-chip:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.tech-chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.case-scroll {
+  overflow-y: auto;
+  padding: 10px 10px 24px;
+  flex: 1;
+}
+
+.case {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 9px;
+  padding: 10px 11px;
+  margin: 0 0 4px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.case:hover {
+  background: var(--surface);
+  border-color: var(--line);
+  border-left-color: var(--line-strong);
+}
+
+.case[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--accent-border);
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.case-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 650;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.case[aria-pressed="true"] .case-title {
+  color: var(--accent);
+}
+
+.case-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.case-role-tag {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+}
+
+.case-meta {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile Controls */
+.mobile-controls {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  gap: 8px;
+}
+
+.mobile-controls label {
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--muted);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Main Workspace */
+.workspace {
+  min-width: 0;
+  padding: 20px clamp(16px, 3vw, 44px) 64px;
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* Case Hero */
+.case-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.8vw, 26px);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-xs);
+}
+
+.case-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.case-hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.case-source {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.case-summary {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.section-switcher {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Section Blocks */
+.section-block {
+  margin-bottom: 24px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Project Card */
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 2.4vw, 22px);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+  overflow-wrap: anywhere;
+}
+
+.project-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.project-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.proj-idx {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--a-soft);
+  color: var(--a-accent);
+  flex-shrink: 0;
+}
+
+.project-card h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tag {
+  font-size: 12px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+}
+
+.proj-grid {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.proj-row {
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.proj-row dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.proj-row dd {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.68;
+}
+
+/* Technical Decisions */
+.decisions-head {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.choices {
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.choices li {
+  background: #f8fbf9;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--a-border);
+  border-radius: 0 9px 9px 0;
+  padding: 12px 14px;
+}
+
+.choice-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.choice-top h4 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.choice-dl {
+  margin: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.choice-dl p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.choice-dl strong {
+  color: var(--ink);
+  font-weight: 650;
+  margin-right: 6px;
+}
+
+/* Simulation Q&A */
+.role-drill {
+  margin-top: 14px;
+}
+
+.role-drill-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px;
+}
+
+.role-drill-head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.drill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  margin-bottom: 9px;
+  overflow: hidden;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.drill[open] {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.drill > summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 13px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.drill > summary::-webkit-details-marker {
+  display: none;
+}
+
+.drill > summary:hover {
+  background: var(--surface-2);
+}
+
+.drill > summary::after {
+  content: '+';
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.drill[open] > summary::after {
+  content: '−';
+}
+
+.q-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 650;
+  margin-top: 1px;
+}
+
+.drill[open] .q-idx {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.drill-body {
+  padding: 0 18px 16px 50px;
+  border-top: 1px solid var(--line);
+}
+
+.drill-project {
+  margin: 11px 0 8px;
+}
+
+.drill-answer {
+  margin: 8px 0 0;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.drill-answer strong {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.followup-box {
+  margin-top: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--a-accent);
+  border-radius: 0 8px 8px 0;
+  padding: 9px 13px;
+}
+
+.followup-box summary {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.followup-box p {
+  margin: 8px 0 0;
+  line-height: 1.7;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+.followup-box p strong {
+  color: var(--a-accent);
+  margin-right: 6px;
+}
+
+/* Rail Metrics Summary */
+.rail-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 4px 0;
+}
+
+.rail-stat {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rail-stat strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .app-layout {
+    grid-template-columns: 204px 270px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .app-layout {
+    display: block;
+  }
+  .role-rail {
+    display: none;
+  }
+  .mobile-controls {
+    display: flex;
+  }
+  .case-pane {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .case-scroll {
+    display: none;
+  }
+  .workspace {
+    padding: 16px 14px 48px;
+  }
+  .drill-body {
+    padding: 0 14px 14px 16px;
+  }
+}
+
+@media print {
+  .case-pane,
+  .mobile-controls,
+  .section-switcher {
+    display: none !important;
+  }
+  .app-layout {
+    display: block;
+  }
+}
+</style>
 </head>
-<body>
-  <div class="shell">
-    <header class="header">
-      <nav class="header-links" aria-label="站点导航">
-        <a href="https://teddy-yangjiale.github.io/jobs/">返回网站首页</a>
-        <a id="interview-map-link" href="interview-map.html">返回面经地图</a>
-        <a href="business-roles.html">B 类 · 产品与业务</a>
-      </nav>
-      <h1>A 类 · 简历项目库</h1>
-      <p class="muted">按目标岗位看项目、经历和技术选型，再用项目追问练习面试。</p>
-      <p id="metrics" class="metrics" aria-label="试点进展"></p>
-    </header>
-    <div class="layout">
-      <nav id="filters" class="filters" aria-label="目标岗位"></nav>
-      <main class="catalog">
-        <div class="search">
-          <label class="search-label" for="search">搜索项目或技术</label>
-          <input type="search" id="search" placeholder="例如 RAG、CUDA、材质工具">
-        </div>
-        <div id="result-count" class="meta" aria-live="polite"></div>
-        <section id="overview" class="overview" aria-label="项目概览" hidden></section>
-        <div id="list" class="list" aria-label="项目案例"></div>
-        <article id="panel" class="panel" aria-live="polite"></article>
-      </main>
+<body data-theme="a">
+@@TOPBAR@@
+<div class="mobile-controls">
+  <label>目标方向<select id="mobile-role" class="field-select"></select></label>
+  <label>匿名简历<select id="mobile-case" class="field-select"></select></label>
+</div>
+<div class="app-layout">
+  <aside class="role-rail" aria-label="A 类简历方向导航">
+    <div class="rail-head">
+      <p class="rail-eyebrow">A 类 · 技术研发</p>
+      <p class="rail-title">匿名简历项目库</p>
+      <p class="rail-sub" id="rail-summary"></p>
     </div>
-  </div>
-  <script type="application/json" id="dataset">@@DATA@@</script>
-  <script>
-    const data = JSON.parse(document.getElementById("dataset").textContent);
-    @@STUDY_TEXT@@
-    const filters = document.getElementById("filters");
-    const interviewMapLink = document.getElementById("interview-map-link");
-    const search = document.getElementById("search");
-    const list = document.getElementById("list");
-    const panel = document.getElementById("panel");
-    const allRoles = "全部方向";
-    const requestedRole = new URLSearchParams(location.hash.slice(1)).get("role");
-    let role = data.roles.includes(requestedRole) ? requestedRole : allRoles;
-    let selected = "";
+    <nav id="filters" aria-label="目标岗位"></nav>
+    <div class="rail-foot">
+      <div id="metrics" class="rail-metrics" aria-label="采集与审核统计"></div>
+    </div>
+  </aside>
 
-    function element(tag, value, className) {
-      const node = document.createElement(tag);
-      if (value) node.textContent = value;
-      if (className) node.className = className;
-      return node;
-    }
+  <aside class="case-pane" aria-label="简历样本列表">
+    <div class="pane-head">
+      <h2 id="pane-title">全部方向 · 简历列表</h2>
+      <p id="result-count" aria-live="polite"></p>
+      <div class="search-box">
+        <input type="search" id="search" class="field-input" placeholder="搜索项目、技术栈，如 RAG、CUDA…" autocomplete="off" aria-label="搜索项目或技术">
+        <button type="button" id="search-clear" class="search-x" aria-label="清空搜索" hidden>✕</button>
+      </div>
+      <details id="tech-drawer" class="tech-drawer">
+        <summary><span>高频技术栈与经历分布</span></summary>
+        <div id="overview" class="overview-body"></div>
+      </details>
+    </div>
+    <div id="list" class="case-scroll" aria-label="匿名简历案例"></div>
+  </aside>
 
-    function labeled(label, value, className) {
-      const node = element("p", "", className);
-      node.append(element("strong", label), " ", studyText(value));
-      return node;
-    }
+  <main class="workspace">
+    <div class="content">
+      <div class="context-bar">
+        <nav class="crumb" id="breadcrumb" aria-label="当前位置"></nav>
+        <div class="context-actions">
+          <div class="seg-tabs" aria-label="同方向资料切换">
+            <a id="interview-map-link" href="interview-map.html">面经地图</a>
+            <a id="self-resume-link" href="resume-projects.html" aria-current="page">简历项目库</a>
+          </div>
+        </div>
+      </div>
+      <article id="panel" aria-live="polite"></article>
+    </div>
+  </main>
+</div>
 
-    function updateRoleLink() {
-      const url = new URL(location.href);
-      const fragment = new URLSearchParams(url.hash.slice(1));
-      if (role === allRoles) fragment.delete("role");
-      else fragment.set("role", role);
-      url.hash = fragment.toString();
-      try {
-        history.replaceState(null, "", url);
-      } catch {
-        // The filter also works in previews that restrict history changes.
-      }
-    }
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('dataset').textContent);
+const A_ROLE_GROUPS = @@A_ROLE_GROUPS@@;
+@@STUDY_TEXT@@
 
-    function renderFilters() {
-      interviewMapLink.hash = role === allRoles ? "" : new URLSearchParams({ role }).toString();
-      filters.replaceChildren();
-      for (const name of [allRoles, ...data.roles]) {
-        const count = name === allRoles ? data.cases.length : data.cases.filter(item => item.roles.includes(name)).length;
-        const button = element("button", name);
-        button.type = "button";
-        button.setAttribute("aria-pressed", String(name === role));
-        button.append(element("span", String(count), "count"));
-        button.addEventListener("click", () => {
-          role = name;
-          selected = "";
-          updateRoleLink();
-          render();
-          filters.querySelector('[aria-pressed="true"]').focus();
-        });
-        filters.append(button);
-      }
-    }
+const $ = id => document.getElementById(id);
+const filters = $('filters');
+const interviewMapLink = $('interview-map-link');
+const selfResumeLink = $('self-resume-link');
+const search = $('search');
+const list = $('list');
+const panel = $('panel');
+const allRoles = '全部方向';
 
-    function renderProject(project) {
-      const section = element("section", "", "project");
-      section.append(element("h3", project.name), element("p", project.kind, "meta"));
-      const tags = element("div", "", "tags");
-      for (const tool of project.technologies) tags.append(element("span", tool, "tag"));
-      if (tags.childElementCount) section.append(tags);
-      section.append(labeled("项目与职责", project.work), labeled("实现流程", project.pipeline),
-        labeled("结果与证据边界", project.result));
+const roleGroupMap = new Map();
+for (const g of A_ROLE_GROUPS) {
+  for (const r of g.roles) roleGroupMap.set(r, g.name);
+}
 
-      const choices = element("ul", "", "choices");
-      for (const choice of project.decisions) {
-        const row = element("li");
-        const title = element("h4", choice.topic);
-        title.append(element("span", data.decisionStatuses[choice.status], "tag"));
-        row.append(title, labeled("选型分析", choice.detail), labeled("可比较方案", choice.alternative),
-          labeled("验证方法", choice.validation));
-        choices.append(row);
-      }
-      section.append(choices);
-      return section;
-    }
+function groupedRoles() {
+  const assigned = new Set();
+  const result = [];
+  for (const g of A_ROLE_GROUPS) {
+    const items = g.roles.filter(r => data.roles.includes(r));
+    items.forEach(r => assigned.add(r));
+    if (items.length) result.push({ name: g.name, roles: items });
+  }
+  const rest = data.roles.filter(r => !assigned.has(r));
+  if (rest.length) result.push({ name: '其他方向', roles: rest });
+  return result;
+}
 
-    function renderQuestion(item, caseItem) {
-      const drill = element("details", "", "drill");
-      const follow = element("details");
-      const title = element("summary");
-      title.append(studyText(item.question));
-      const followTitle = element("summary");
-      followTitle.append(studyText("追问 · " + item.followUp));
-      follow.append(followTitle, labeled("追问参考答案", item.followUpAnswer));
-      drill.append(title, labeled("对应项目", caseItem.projects[item.project - 1].name, "meta"),
-        labeled("参考答案", item.answer), follow);
-      return drill;
-    }
+const initParams = new URLSearchParams(location.hash.slice(1));
+const requestedRole = initParams.get('role');
+let role = data.roles.includes(requestedRole) ? requestedRole : allRoles;
+let selected = initParams.get('case') || '';
+let sectionView = 'all'; // 'all' | 'projects' | 'simulations'
 
-    function renderCase(item) {
-      panel.replaceChildren();
-      if (!item) {
-        const waiting = !data.cases.length;
-        const message = waiting ? "简历图片完成 OCR、内容核对与匿名处理后，项目拆解和模拟题会显示在这里。"
-          : "试试缩短关键词，或查看全部方向。";
-        panel.append(element("h2", waiting ? "试点整理中" : "暂无匹配案例"),
-          element("p", message, "muted intro"));
-        return;
-      }
-      const source = [item.source];
-      if (item.posted) source.push("发布于 " + item.posted);
-      if (item.edited) source.push("编辑于 " + item.edited);
-      if (item.partialDate) source.push(item.partialDate + "（年份待核对）");
-      if (!item.posted && !item.partialDate?.startsWith("发布于")) source.push("发布日期待核对");
-      const intro = element("p", "", "intro");
-      intro.append(studyText(item.summary));
-      panel.append(element("h2", item.title), element("p", [...source, ...item.roles].join(" · "), "meta"), intro);
-      const projects = element("section", "", "block");
-      projects.append(element("h2", "项目与经历"));
-      for (const project of item.projects) projects.append(renderProject(project));
-      panel.append(projects);
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined && value !== null && value !== '') node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
 
-      const practice = element("section", "", "block");
-      practice.append(element("h2", "岗位模拟题"), element("p", "先口头回答，再展开参考答案。题目根据项目设计。", "muted intro"));
-      const activeRoles = role === allRoles ? item.roles : [role];
-      for (const name of activeRoles) {
-        const group = element("section", "", "role-drill");
-        group.append(element("h3", name));
-        for (const question of item.simulations[name]) group.append(renderQuestion(question, item));
-        practice.append(group);
-      }
-      panel.append(practice);
-    }
+function labeled(label, value, className) {
+  const node = element('p', '', className);
+  node.append(element('strong', label), ' ', studyText(value));
+  return node;
+}
 
-    const indexedCases = data.cases.map(item => {
-      const searchable = [item.title, item.summary, ...item.roles];
-      for (const project of item.projects) {
-        searchable.push(project.name, project.work, project.pipeline, ...project.technologies,
-          ...project.decisions.map(choice => choice.topic));
-      }
-      return {item, text: searchable.join(" ").toLowerCase()};
-    });
+function updateHash() {
+  const url = new URL(location.href);
+  const fragment = new URLSearchParams();
+  if (role !== allRoles) fragment.set('role', role);
+  if (selected) fragment.set('case', selected);
+  url.hash = fragment.toString();
+  try { history.replaceState(null, '', url); } catch {}
+}
 
-    function renderOverview(items) {
-      const overview = document.getElementById("overview");
-      overview.replaceChildren();
-      overview.hidden = !items.length;
-      if (!items.length) return;
-      const kinds = new Map();
-      const technologies = new Map();
-      for (const item of items) {
-        for (const kind of new Set(item.projects.map(project => project.kind))) {
-          kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
-        }
-        for (const tech of new Set(item.projects.flatMap(project => project.technologies))) {
-          technologies.set(tech, (technologies.get(tech) ?? 0) + 1);
-        }
-      }
-      const counts = [...kinds].sort((a, b) => b[1] - a[1]).map(([kind, count]) => kind + " " + count + " 份");
-      overview.append(labeled("经历分布", counts.join(" · "), "meta"));
-      const common = [...technologies].sort((a, b) => b[1] - a[1]).slice(0, 12);
-      for (const [tech, count] of common) {
-        const button = element("button", tech + " · " + count);
-        button.type = "button";
-        button.addEventListener("click", () => {
-          search.value = tech;
-          render();
-          search.focus();
-        });
-        overview.append(button);
-      }
-    }
+function updateBreadcrumb() {
+  const crumb = $('breadcrumb');
+  crumb.replaceChildren();
+  const addLink = (label, href, onClick) => {
+    const a = element('a', label);
+    a.href = href;
+    if (onClick) a.addEventListener('click', e => { e.preventDefault(); onClick(); });
+    crumb.append(a);
+  };
+  const sep = () => crumb.append(element('span', '/', 'crumb-sep'));
+  addLink('总览', 'index.html');
+  sep();
+  addLink('A 类 · 简历项目', '#', () => { role = allRoles; selected = ''; updateHash(); render(); });
+  if (role !== allRoles) {
+    const g = roleGroupMap.get(role);
+    if (g) { sep(); crumb.append(element('span', g)); }
+    sep();
+    crumb.append(element('span', role, 'crumb-current'));
+  } else {
+    sep();
+    crumb.append(element('span', '全部方向', 'crumb-current'));
+  }
+}
 
-    function render() {
-      renderFilters();
-      const tokens = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const matching = indexedCases.filter(({item, text}) =>
-        (role === allRoles || item.roles.includes(role)) && tokens.every(term => text.includes(term))
-      ).map(({item}) => item);
-      if (!matching.some(item => item.id === selected)) selected = matching[0]?.id || "";
-      document.getElementById("result-count").textContent = matching.length ? matching.length + " 份已核对简历" : "";
-      renderOverview(matching);
-      list.replaceChildren();
-      for (const item of matching) {
-        const button = element("button", "", "case");
-        button.type = "button";
-        button.dataset.id = item.id;
-        button.setAttribute("aria-pressed", String(item.id === selected));
-        button.append(element("strong", item.title), element("span", item.roles.join(" · "), "meta"));
-        button.addEventListener("click", () => {
-          selected = item.id;
-          for (const other of list.children) other.setAttribute("aria-pressed", String(other === button));
-          renderCase(item);
-        });
-        list.append(button);
-      }
-      renderCase(matching.find(item => item.id === selected));
-    }
+function renderFilters() {
+  const roleHash = role === allRoles ? '' : '#' + new URLSearchParams({ role }).toString();
+  interviewMapLink.href = 'interview-map.html' + roleHash;
+  selfResumeLink.href = 'resume-projects.html' + roleHash;
+  document.title = role === allRoles ? 'A 类 · 简历项目库 · 实习准备站' : `${role} · 简历项目库`;
 
-    const metrics = document.getElementById("metrics");
-    for (const [number, description] of [
-      [data.cases.length + " / " + data.target, "已发布"],
-      [data.candidates, "候选帖"],
-      [data.withImages, "已采图"],
-      [data.ocr, "有 OCR 文本"],
-    ]) {
-      const metric = element("span");
-      metric.append(element("strong", String(number)), description);
-      metrics.append(metric);
-    }
-    search.addEventListener("input", render);
+  filters.replaceChildren();
+  const mob = $('mobile-role');
+  mob.replaceChildren(new Option(`全部方向（${data.cases.length} 份）`, allRoles));
+
+  const allBtn = element('button', '', 'rail-item');
+  allBtn.type = 'button';
+  allBtn.setAttribute('aria-pressed', String(role === allRoles));
+  allBtn.append(element('span', allRoles), element('span', `${data.cases.length} 份`, 'rail-badge'));
+  allBtn.addEventListener('click', () => {
+    role = allRoles;
+    selected = '';
+    updateHash();
     render();
-  </script>
+    window.scrollTo(0, 0);
+  });
+  filters.append(allBtn);
+
+  for (const group of groupedRoles()) {
+    filters.append(element('p', group.name, 'rail-group'));
+    const optgroup = document.createElement('optgroup');
+    optgroup.label = group.name;
+    for (const name of group.roles) {
+      const count = data.cases.filter(item => item.roles.includes(name)).length;
+      const button = element('button', '', 'rail-item');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(name === role));
+      button.append(element('span', name), element('span', `${count} 份`, 'rail-badge'));
+      button.addEventListener('click', () => {
+        role = name;
+        selected = '';
+        updateHash();
+        render();
+        window.scrollTo(0, 0);
+      });
+      filters.append(button);
+      optgroup.append(new Option(`${name}（${count} 份）`, name));
+    }
+    mob.append(optgroup);
+  }
+  mob.value = role;
+  updateBreadcrumb();
+}
+
+function decisionPillClass(status) {
+  if (status === 'explicit') return 'pill pill-ok';
+  if (status === 'inferred') return 'pill pill-b';
+  return 'pill';
+}
+
+function renderProject(project, index) {
+  const section = element('section', '', 'project-card');
+  const head = element('div', '', 'project-head');
+  const titleWrap = element('div', '', 'project-title-wrap');
+  titleWrap.append(element('span', `项目 ${String(index + 1).padStart(2, '0')}`, 'proj-idx'), element('h3', project.name));
+  head.append(titleWrap, element('span', project.kind, 'pill'));
+  section.append(head);
+
+  if (project.technologies.length) {
+    const tags = element('div', '', 'tags');
+    for (const tool of project.technologies) tags.append(element('span', tool, 'tag'));
+    section.append(tags);
+  }
+
+  const grid = element('dl', '', 'proj-grid');
+  for (const [label, value] of [
+    ['项目与职责', project.work],
+    ['实现流程', project.pipeline],
+    ['结果与证据边界', project.result]
+  ]) {
+    const row = element('div', '', 'proj-row');
+    row.append(element('dt', label));
+    const dd = element('dd');
+    dd.append(studyText(value));
+    row.append(dd);
+    grid.append(row);
+  }
+  section.append(grid);
+
+  if (project.decisions.length) {
+    section.append(element('p', `技术选型与权衡 · ${project.decisions.length} 项`, 'decisions-head'));
+    const choices = element('ul', '', 'choices');
+    for (const choice of project.decisions) {
+      const row = element('li');
+      const top = element('div', '', 'choice-top');
+      top.append(element('h4', choice.topic), element('span', data.decisionStatuses[choice.status], decisionPillClass(choice.status)));
+      const dl = element('div', '', 'choice-dl');
+      dl.append(
+        labeled('选型分析', choice.detail),
+        labeled('可比较方案', choice.alternative),
+        labeled('验证方法', choice.validation)
+      );
+      row.append(top, dl);
+      choices.append(row);
+    }
+    section.append(choices);
+  }
+  return section;
+}
+
+function renderQuestion(item, caseItem, index) {
+  const drill = element('details', '', 'drill');
+  const title = element('summary');
+  const qSpan = element('span');
+  qSpan.append(studyText(item.question));
+  title.append(element('span', String(index + 1).padStart(2, '0'), 'q-idx'), qSpan);
+
+  const body = element('div', '', 'drill-body');
+  const projName = caseItem.projects[item.project - 1]?.name || `项目 ${item.project}`;
+  const projRow = element('div', '', 'drill-project');
+  projRow.append(element('span', `对应项目：${projName}`, 'pill'));
+  body.append(projRow, labeled('参考答案', item.answer, 'drill-answer'));
+
+  const follow = element('details', '', 'followup-box');
+  const followTitle = element('summary');
+  followTitle.append(studyText('追问 · ' + item.followUp));
+  follow.append(followTitle, labeled('追问参考答案', item.followUpAnswer));
+  body.append(follow);
+
+  drill.append(title, body);
+  return drill;
+}
+
+function renderCase(item) {
+  panel.replaceChildren();
+  if (!item) {
+    const waiting = !data.cases.length;
+    const box = element('div', '', 'empty-box');
+    box.append(
+      element('strong', waiting ? '试点整理中' : '暂无匹配案例'),
+      element('span', waiting
+        ? '简历图片完成 OCR、内容核对与匿名处理后，项目拆解和模拟题会显示在这里。'
+        : '可以清空搜索关键词，或切换到「全部方向」。')
+    );
+    panel.append(box);
+    return;
+  }
+
+  const activeRoles = role === allRoles ? item.roles : [role];
+  const simCount = activeRoles.reduce((sum, name) => sum + (item.simulations[name]?.length || 0), 0);
+
+  const hero = element('header', '', 'case-hero');
+  const eyebrow = element('div', '', 'case-eyebrow');
+  eyebrow.append(element('span', item.id.toUpperCase(), 'pill num'));
+  for (const r of item.roles) eyebrow.append(element('span', r, 'pill pill-a'));
+  hero.append(eyebrow, element('h1', item.title));
+
+  const source = [item.source];
+  if (item.posted) source.push('发布于 ' + item.posted);
+  if (item.edited) source.push('编辑于 ' + item.edited);
+  if (item.partialDate) source.push(item.partialDate + '（年份待核对）');
+  if (!item.posted && !item.partialDate?.startsWith('发布于')) source.push('发布日期待核对');
+  hero.append(element('p', source.join(' · '), 'case-source'));
+
+  const intro = element('p', '', 'case-summary');
+  intro.append(studyText(item.summary));
+  hero.append(intro);
+
+  const switcher = element('div', '', 'section-switcher');
+  const tabs = element('div', '', 'seg-tabs');
+  tabs.setAttribute('aria-label', '简历内容视角');
+  for (const [key, label, count] of [
+    ['all', '全部内容', `${item.projects.length} 项目 · ${simCount} 题`],
+    ['projects', '项目与技术选型', `${item.projects.length}`],
+    ['simulations', '岗位模拟追问', `${simCount}`]
+  ]) {
+    const b = element('button', '', '');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(sectionView === key));
+    b.append(element('span', label), element('span', count, 'seg-count'));
+    b.addEventListener('click', () => {
+      sectionView = key;
+      renderCase(item);
+    });
+    tabs.append(b);
+  }
+  switcher.append(tabs);
+  hero.append(switcher);
+  panel.append(hero);
+
+  if (sectionView === 'all' || sectionView === 'projects') {
+    const projects = element('section', '', 'section-block');
+    const head = element('div', '', 'section-head');
+    const left = element('div', '', 'section-head-left');
+    left.append(element('h2', '项目与经历拆解'), element('span', `${item.projects.length} 段`, 'pill num'));
+    head.append(left);
+    projects.append(head);
+    item.projects.forEach((project, idx) => projects.append(renderProject(project, idx)));
+    panel.append(projects);
+  }
+
+  if (sectionView === 'all' || sectionView === 'simulations') {
+    const practice = element('section', '', 'section-block');
+    const head = element('div', '', 'section-head');
+    const left = element('div', '', 'section-head-left');
+    left.append(element('h2', '岗位模拟追问'), element('span', `${simCount} 题`, 'pill num'));
+    const controls = element('div', '', 'context-actions');
+    const expandAll = element('button', '展开全部', 'btn btn-sm');
+    expandAll.type = 'button';
+    expandAll.onclick = () => practice.querySelectorAll('details').forEach(d => d.open = true);
+    const collapseAll = element('button', '收起全部', 'btn btn-sm');
+    collapseAll.type = 'button';
+    collapseAll.onclick = () => practice.querySelectorAll('details').forEach(d => d.open = false);
+    controls.append(expandAll, collapseAll);
+    head.append(left, controls);
+    practice.append(head);
+
+    for (const name of activeRoles) {
+      const qs = item.simulations[name] || [];
+      if (!qs.length) continue;
+      const group = element('section', '', 'role-drill');
+      const gHead = element('div', '', 'role-drill-head');
+      gHead.append(element('h3', name), element('span', `${qs.length} 题 · 先口述再展开答案`, 'case-source'));
+      group.append(gHead);
+      qs.forEach((question, idx) => group.append(renderQuestion(question, item, idx)));
+      practice.append(group);
+    }
+    panel.append(practice);
+  }
+}
+
+const indexedCases = data.cases.map(item => {
+  const searchable = [item.title, item.summary, ...item.roles];
+  for (const project of item.projects) {
+    searchable.push(project.name, project.work, project.pipeline, ...project.technologies,
+      ...project.decisions.map(choice => choice.topic));
+  }
+  return { item, text: searchable.join(' ').toLowerCase() };
+});
+
+function renderOverview(items) {
+  const overview = $('overview');
+  overview.replaceChildren();
+  $('tech-drawer').hidden = !items.length;
+  if (!items.length) return;
+  const kinds = new Map();
+  const technologies = new Map();
+  for (const item of items) {
+    for (const kind of new Set(item.projects.map(project => project.kind))) {
+      kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
+    }
+    for (const tech of new Set(item.projects.flatMap(project => project.technologies))) {
+      technologies.set(tech, (technologies.get(tech) ?? 0) + 1);
+    }
+  }
+  const counts = [...kinds].sort((a, b) => b[1] - a[1]).map(([kind, count]) => `${kind} ${count}`);
+  overview.append(element('p', '经历分布：' + counts.join(' · '), 'kind-dist'));
+
+  const chips = element('div', '', 'tech-chips');
+  const currentSearch = search.value.trim().toLowerCase();
+  const common = [...technologies].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  for (const [tech, count] of common) {
+    const button = element('button', `${tech} · ${count}`, 'tech-chip');
+    button.type = 'button';
+    const isActive = currentSearch === tech.toLowerCase();
+    button.setAttribute('aria-pressed', String(isActive));
+    button.addEventListener('click', () => {
+      search.value = isActive ? '' : tech;
+      $('search-clear').hidden = !search.value;
+      render();
+    });
+    chips.append(button);
+  }
+  overview.append(chips);
+}
+
+function render() {
+  renderFilters();
+  const tokens = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matching = indexedCases
+    .filter(({ item, text }) => (role === allRoles || item.roles.includes(role)) && tokens.every(term => text.includes(term)))
+    .map(({ item }) => item);
+
+  if (!matching.some(item => item.id === selected)) selected = matching[0]?.id || '';
+  $('pane-title').textContent = `${role} · 简历目录`;
+  const totalProjects = matching.reduce((s, c) => s + c.projects.length, 0);
+  $('result-count').textContent = matching.length ? `${matching.length} 份匿名简历 · ${totalProjects} 段项目经历` : '暂无匹配简历';
+  renderOverview(matching);
+
+  list.replaceChildren();
+  const mobCase = $('mobile-case');
+  mobCase.replaceChildren();
+  for (const item of matching) {
+    const button = element('button', '', 'case');
+    button.type = 'button';
+    button.dataset.id = item.id;
+    button.setAttribute('aria-pressed', String(item.id === selected));
+
+    const rolesWrap = element('span', '', 'case-roles');
+    for (const r of item.roles) rolesWrap.append(element('span', r, 'case-role-tag'));
+    const activeRoles = role === allRoles ? item.roles : [role];
+    const sims = activeRoles.reduce((s, r) => s + (item.simulations[r]?.length || 0), 0);
+
+    button.append(
+      element('span', item.title, 'case-title'),
+      rolesWrap,
+      element('span', `${item.projects.length} 段项目 · ${sims} 道模拟题`, 'case-meta')
+    );
+    button.addEventListener('click', () => {
+      selected = item.id;
+      for (const other of list.children) other.setAttribute('aria-pressed', String(other === button));
+      mobCase.value = selected;
+      updateHash();
+      renderCase(item);
+      window.scrollTo(0, 0);
+    });
+    list.append(button);
+    mobCase.append(new Option(`${item.title} (${item.projects.length}项目)`, item.id));
+  }
+  mobCase.value = selected;
+  renderCase(matching.find(item => item.id === selected));
+}
+
+const totalProjectsAll = data.cases.reduce((s, c) => s + c.projects.length, 0);
+const totalSimsAll = data.cases.reduce((s, c) => s + Object.values(c.simulations).reduce((a, b) => a + b.length, 0), 0);
+$('rail-summary').textContent = `${data.cases.length} 份 · ${totalProjectsAll} 项目 · ${totalSimsAll} 模拟题`;
+
+const metrics = $('metrics');
+for (const [number, description] of [
+  [`${data.cases.length}/${data.target}`, '已审核发布'],
+  [String(data.candidates), '原始候选帖'],
+  [String(data.withImages), '已采图样本'],
+  [String(data.ocr), 'OCR 文本库'],
+]) {
+  const metric = element('div', '', 'rail-stat');
+  metric.append(element('strong', number), element('span', description));
+  metrics.append(metric);
+}
+
+search.addEventListener('input', () => {
+  $('search-clear').hidden = !search.value;
+  render();
+});
+$('search-clear').addEventListener('click', () => {
+  search.value = '';
+  $('search-clear').hidden = true;
+  render();
+  search.focus();
+});
+$('mobile-role').addEventListener('change', e => {
+  role = e.target.value;
+  selected = '';
+  updateHash();
+  render();
+});
+$('mobile-case').addEventListener('change', e => {
+  selected = e.target.value;
+  updateHash();
+  render();
+});
+window.addEventListener('hashchange', () => {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const nextRole = data.roles.includes(params.get('role')) ? params.get('role') : allRoles;
+  const nextCase = params.get('case') || '';
+  if (nextRole !== role || nextCase !== selected) {
+    role = nextRole;
+    selected = nextCase;
+    render();
+  }
+});
+
+render();
+</script>
 </body>
 </html>

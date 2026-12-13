@@ -11,6 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tools.study_math import embed_study_math
+from tools.site_ui import inject_shared_ui
 
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = ROOT / ".local" / "resume-library"
@@ -314,11 +315,15 @@ def build_site(intake, ocr, reviews, *, candidate_count=0):
         "decisionStatuses": STATUS,
     }
     embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    template = embed_study_math(TEMPLATE.read_text(encoding="utf-8"), data)
+    raw_template = inject_shared_ui(TEMPLATE.read_text(encoding="utf-8"), active="resumes")
+    template = embed_study_math(raw_template, data)
     return template.replace("@@DATA@@", embedded)
 
 
-def build_from_private():
+def build_from_private(private_dir=None):
+    global PRIVATE
+    if private_dir is not None:
+        PRIVATE = Path(private_dir)
     intake = read_json(PRIVATE / "intake.json", {})
     ocr = read_ocr()
     reviews = read_json(PRIVATE / "review.json", {})
@@ -369,7 +374,8 @@ def main():
     ocr.add_argument("--limit", type=int, default=PILOT_TARGET)
     ocr.add_argument("--engine", choices=("rapidocr", "windows"), default="rapidocr")
     commands.add_parser("draft", help="为已 OCR 的图片创建待核对记录")
-    commands.add_parser("build", help="生成简历项目库")
+    build_cmd = commands.add_parser("build", help="生成简历项目库")
+    build_cmd.add_argument("--private-dir", type=Path, default=None, help="私有 OCR 与核对目录（默认 .local/resume-library）")
     args = parser.parse_args()
     if args.action == "stage":
         stage_images(args.images)
@@ -381,7 +387,7 @@ def main():
     elif args.action == "draft":
         create_drafts()
     else:
-        build_from_private()
+        build_from_private(args.private_dir)
 
 
 if __name__ == "__main__":

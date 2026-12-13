@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.study_math import embed_study_math
+from tools.site_ui import inject_shared_ui
 
 SNAPSHOT = HERE / "interviews.json"
 REPORT = ROOT / "reports" / "interview-map.html"
@@ -62,7 +63,7 @@ def build_map(data, output=REPORT):
         ]
     embedded = json.dumps(study, ensure_ascii=False, separators=(",", ":"))
     embedded = embedded.replace("<", "\\u003c")
-    template = (HERE / "study.html").read_text(encoding="utf-8")
+    template = inject_shared_ui((HERE / "study.html").read_text(encoding="utf-8"), active="interviews")
     practice = (HERE / "practice.js").read_text(encoding="utf-8")
     html = embed_study_math(template, study).replace("@@PRACTICE@@", practice).replace("@@DATA@@", embedded)
     output.write_text(html, encoding="utf-8", newline="\n")
