@@ -3,152 +3,1583 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="B 类岗位调研，按方向浏览实习职位、面经和项目练习。">
-<title>B 类岗位 · 实习准备</title>
+<meta name="description" content="B 类产品与业务岗位调研，按方向浏览招聘 JD、面试复盘与模拟项目练习。">
+<title>B 类 · 产品与业务 · 实习准备站</title>
 <style>
-:root{color-scheme:light;font-family:system-ui,"Microsoft YaHei",sans-serif;--bg:#f2f5f0;--surface:#fff;--ink:#172c27;--muted:#50675d;--line:#d5e1d9;--green:#185742;--soft:#e7f2ea;--amber:#784520;--amber-bg:#fff3df}
-*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;line-height:1.6}a{color:var(--green)}button,select{font:inherit}button,a,select,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2c775e;outline-offset:2px}[hidden]{display:none!important}
-.shell{max-width:1200px;padding:clamp(10px,3vw,26px);margin:auto}.menu{display:flex;gap:8px 17px;flex-wrap:wrap;align-items:center;margin:0 0 13px}.menu a{text-decoration:none;padding:5px 0}.menu strong{border-radius:7px;color:white;background:var(--green);padding:4px 10px}.layout{display:grid;grid-template-columns:208px minmax(0,1fr);gap:18px;align-items:start}.sidebar,.reader{background:var(--surface);border:1px solid var(--line);border-radius:13px}.sidebar{padding:14px;position:sticky;top:14px}.sidebar .group{margin:12px 0 4px;color:var(--muted);font-size:.78rem;font-weight:700}.sidebar .group:first-child{margin-top:0}.sidebar a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;font-size:.93rem}.sidebar a:hover,.sidebar a[aria-current=true]{background:var(--soft);font-weight:700}.reader{padding:clamp(14px,3vw,30px);min-width:0}
-h1,h2,h3{line-height:1.28;margin:0 0 9px}h1{font-size:clamp(1.55rem,4vw,2.3rem)}h2{font-size:1.33rem}h3{font-size:1.05rem}p{margin:.4rem 0 .75rem}.intro,.meta,.note{color:var(--muted)}.meta,.note{font-size:.86rem}.note{padding:.55rem .8rem;border-left:3px solid var(--line);background:#f6f8f6}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{font-size:.8rem;border-radius:5px;background:var(--soft);padding:2px 7px}.warn{color:var(--amber);background:var(--amber-bg)}.actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 19px;border-bottom:1px solid var(--line);padding-bottom:10px}.actions a{border-radius:6px;padding:6px 12px;text-decoration:none;background:#f3f6f3}.actions a[aria-current=true]{color:white;background:var(--green);font-weight:650}.card{border:1px solid var(--line);border-radius:9px;padding:13px 15px;margin:0 0 12px;min-width:0}.card dl{margin:.4rem 0 .6rem}.card dt{color:var(--green);font-weight:650}.card dd{margin:0 0 .55rem}.links{display:flex;gap:8px 15px;flex-wrap:wrap;font-size:.87rem}.questions{padding:.4rem 0}.questions details{border-top:1px solid var(--line);padding:7px 0}.questions summary{cursor:pointer;font-weight:650}.questions details p{margin:.4rem 0 .6rem;padding-left:10px;border-left:2px solid var(--line)}.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:9px}.overview a{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:7px;text-decoration:none}.overview a:hover{background:var(--soft)}.mobile{display:none}
-@media(max-width:720px){.layout{display:block}.sidebar{display:none}.mobile{display:flex;align-items:center;gap:8px;margin-bottom:10px}.mobile select{width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:6px;background:white}.mobile label{white-space:nowrap}.card{padding:10px}.actions a{padding:6px 8px}}
+/* Shared design tokens & architectural shell for 实习准备站 */
+:root {
+  color-scheme: light;
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  /* Neutrals */
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --surface-subtle: #eff3f1;
+  --ink: #13221e;
+  --ink-2: #384c45;
+  --muted: #62756e;
+  --line: #dde5e1;
+  --line-strong: #c2d0c9;
+
+  /* Semantic Category Accents */
+  --a-accent: #175c4c;
+  --a-accent-hover: #104539;
+  --a-soft: #e8f3ef;
+  --a-border: #bfd9cf;
+
+  --b-accent: #294c7a;
+  --b-accent-hover: #1e395d;
+  --b-soft: #eaf0f8;
+  --b-border: #c1d2e8;
+
+  /* Active theme accent (overridden by body[data-theme="b"]) */
+  --accent: var(--a-accent);
+  --accent-hover: var(--a-accent-hover);
+  --accent-soft: var(--a-soft);
+  --accent-border: var(--a-border);
+
+  /* Status colors */
+  --warn-ink: #8a4b14;
+  --warn-bg: #fef4e6;
+  --warn-border: #f0d5ae;
+  --danger-ink: #962f2f;
+  --danger-bg: #fdf0f0;
+  --danger-border: #eecaca;
+  --ok-ink: #165b45;
+  --ok-bg: #e7f4ee;
+  --ok-border: #bce0d1;
+
+  /* Layout geometry */
+  --topbar-h: 56px;
+  --rail-w: 232px;
+  --list-w: 316px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-xs: 0 1px 2px rgba(19, 34, 30, 0.04);
+  --shadow-sm: 0 4px 14px rgba(19, 34, 30, 0.06);
+  --shadow-md: 0 10px 28px rgba(19, 34, 30, 0.08);
+}
+
+body[data-theme="b"] {
+  --accent: var(--b-accent);
+  --accent-hover: var(--b-accent-hover);
+  --accent-soft: var(--b-soft);
+  --accent-border: var(--b-border);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14.5px/1.65 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button, a, select, summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Level 0: Global Persistent Topbar ===== */
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-h);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-bar-inner {
+  height: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-brand:hover {
+  color: var(--accent);
+}
+
+.site-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--a-accent), #247864);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+body[data-theme="b"] .site-logo {
+  background: linear-gradient(135deg, var(--b-accent), #3b69a3);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.site-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.site-nav a:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  font-weight: 650;
+}
+
+.site-nav a[data-cat="b"][aria-current="page"] {
+  background: var(--b-soft);
+  color: var(--b-accent);
+  border-color: var(--b-border);
+}
+
+.nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nav-dot-a { background: var(--a-accent); }
+.nav-dot-b { background: var(--b-accent); }
+
+.site-bar-meta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.repo-link:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+/* ===== Shared UI Primitives ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: #aebfb7;
+  color: var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+.btn-soft {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-soft:hover:not(:disabled) {
+  background: #dcece6;
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+body[data-theme="b"] .btn-soft:hover:not(:disabled) {
+  background: #dde7f4;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border-radius: 7px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.5;
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.pill-a {
+  background: var(--a-soft);
+  color: var(--a-accent);
+  border-color: var(--a-border);
+}
+
+.pill-b {
+  background: var(--b-soft);
+  color: var(--b-accent);
+  border-color: var(--b-border);
+}
+
+.pill-warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-color: var(--warn-border);
+}
+
+.pill-ok {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: var(--ok-border);
+}
+
+.pill-danger {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+
+/* Breadcrumb & Context Bar (Level 1) */
+.context-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.crumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.crumb-sep {
+  color: #b4c2bc;
+  user-select: none;
+}
+
+.crumb-current {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.context-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Segmented Tabs (Sibling View Switcher) */
+.seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 100%;
+  padding: 3px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.seg-tabs a,
+.seg-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.seg-tabs a:hover,
+.seg-tabs button:hover {
+  color: var(--ink);
+}
+
+.seg-tabs a[aria-current="true"],
+.seg-tabs a[aria-current="page"],
+.seg-tabs button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(19, 34, 30, 0.09);
+}
+
+.seg-count {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.seg-tabs [aria-current="true"] .seg-count,
+.seg-tabs [aria-current="page"] .seg-count,
+.seg-tabs [aria-pressed="true"] .seg-count {
+  color: var(--accent);
+}
+
+/* Unified Left Role Rail (Level 2) */
+.role-rail {
+  position: sticky;
+  top: var(--topbar-h);
+  align-self: start;
+  height: calc(100dvh - var(--topbar-h));
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 16px 12px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.rail-head {
+  padding: 2px 8px 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rail-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+
+.rail-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.rail-sub {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-group {
+  margin: 14px 8px 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7.5px 10px;
+  margin: 0 0 2px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  text-align: left;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.rail-item:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.rail-item[aria-current="true"],
+.rail-item[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.rail-badge {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.rail-item[aria-current="true"] .rail-badge,
+.rail-item[aria-pressed="true"] .rail-badge {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rail-foot {
+  margin-top: auto;
+  padding: 14px 8px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+
+.rail-foot a {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.rail-foot a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Search & Form Controls */
+.field-input,
+.field-select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.field-input:focus,
+.field-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-input::placeholder {
+  color: #879790;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* MathML Formulas & Code */
+.study-math {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+.study-math-block {
+  display: block;
+  margin: 0.6em 0;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: #f2f5f3;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: auto;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  line-height: 1.55;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Empty State */
+.empty-box {
+  padding: 28px 22px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  margin-top: 16px;
+}
+
+.empty-box strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+/* Mobile Responsive Topbar */
+@media (max-width: 820px) {
+  .site-bar {
+    height: auto;
+  }
+  .site-bar-inner {
+    height: auto;
+    padding: 8px 12px 9px;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .site-brand span:not(.site-logo) {
+    font-size: 14.5px;
+  }
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 4px;
+    padding: 0;
+  }
+  .site-nav a {
+    padding: 5px 9px;
+    font-size: 12.5px;
+  }
+  .site-bar-meta {
+    display: flex;
+  }
+  .repo-link {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .seg-tabs a,
+  .seg-tabs button {
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+}
+
+@media print {
+  .site-bar,
+  .role-rail,
+  .context-actions {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+.app-layout {
+  max-width: 1520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: calc(100dvh - var(--topbar-h));
+}
+
+.mobile-controls {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+}
+
+.mobile-controls label {
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--muted);
+  width: 100%;
+}
+
+.workspace {
+  min-width: 0;
+  padding: 20px clamp(16px, 3vw, 48px) 64px;
+}
+
+.content {
+  max-width: 920px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* Overview Mode */
+.overview-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--b-accent);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-xs);
+}
+
+.overview-hero h1 {
+  margin: 8px 0 8px;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.overview-hero p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.overview-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.overview-group {
+  margin-bottom: 24px;
+}
+
+.overview-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.overview-group-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--b-soft);
+  color: var(--b-accent);
+}
+
+.overview-group-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+  gap: 12px;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 15px 16px 14px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.overview-card:hover {
+  border-color: var(--b-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.overview-card h3 {
+  margin: 0 0 5px;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+.overview-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.overview-card h3 a:hover {
+  color: var(--b-accent);
+}
+
+.overview-card p {
+  margin: 0 0 11px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.stat-chip {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--b-border);
+  background: var(--b-soft);
+  color: var(--b-accent);
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.card-link:hover {
+  background: var(--b-accent);
+  border-color: var(--b-accent);
+  color: #fff;
+}
+
+.card-link-sub {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink-2);
+}
+
+.card-link-sub:hover {
+  background: var(--b-soft);
+  border-color: var(--b-accent);
+  color: var(--b-accent);
+}
+
+/* Role Detail Header */
+.role-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--b-accent);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.8vw, 26px);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-xs);
+}
+
+.role-hero h1 {
+  margin: 8px 0 8px;
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.role-hero-desc {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.view-bar {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Content Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 2.5vw, 22px);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card-head {
+  margin-bottom: 12px;
+}
+
+.card-head h2,
+.card-head h3 {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.field-grid {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0;
+}
+
+.field-row {
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.field-row dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--b-accent);
+  margin-bottom: 3px;
+}
+
+.field-row dd {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.68;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.note-box {
+  padding: 10px 14px;
+  border-left: 3px solid var(--b-border);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0 14px;
+  line-height: 1.6;
+}
+
+/* Interview & Project Q&A Accordions */
+.qa-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.qa-toolbar span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.qa-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.qa-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  overflow: hidden;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.qa-item[open] {
+  background: var(--surface);
+  border-color: var(--b-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.qa-item summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.qa-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa-item summary:hover {
+  background: #f2f5f9;
+}
+
+.qa-item summary::after {
+  content: '+';
+  color: var(--b-accent);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.qa-item[open] summary::after {
+  content: '−';
+}
+
+.qa-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 650;
+  margin-top: 1px;
+}
+
+.qa-item[open] .qa-num {
+  background: var(--b-soft);
+  border-color: var(--b-border);
+  color: var(--b-accent);
+}
+
+.qa-round {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--b-soft);
+  color: var(--b-accent);
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.qa-body {
+  padding: 12px 16px 14px 48px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.qa-answer {
+  margin: 0;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.qa-answer strong {
+  color: var(--b-accent);
+  margin-right: 6px;
+}
+
+.qa-followup {
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--b-accent);
+  border-radius: 0 7px 7px 0;
+  background: var(--b-soft);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.qa-followup strong {
+  color: var(--b-accent);
+  margin-right: 6px;
+}
+
+@media (max-width: 820px) {
+  .app-layout {
+    display: block;
+  }
+  .role-rail {
+    display: none;
+  }
+  .mobile-controls {
+    display: block;
+  }
+  .workspace {
+    padding: 16px 14px 48px;
+  }
+  .qa-body {
+    padding: 12px 14px 14px 16px;
+  }
+}
 </style>
 </head>
-<body>
-<div class="shell">
-<nav class="menu" aria-label="站点导航"><a href="index.html">网站首页</a><a href="index.html#a-roles">A 类 · 技术研发</a><strong>B 类 · 产品与业务</strong></nav>
-<div class="mobile"><label for="roles">岗位</label><select id="roles"></select></div>
-<div class="layout">
-<aside class="sidebar"><nav id="directions" aria-label="B 类岗位"></nav></aside>
-<main class="reader" id="content"><noscript>打开浏览器的 JavaScript 后可查看岗位与面经。</noscript></main>
+<body data-theme="b">
+<header class="site-bar"><div class="site-bar-inner"><a class="site-brand" href="index.html" aria-label="实习准备站首页"><span class="site-logo" aria-hidden="true">实</span><span>实习准备站</span></a><nav class="site-nav" aria-label="主导航"><a href="index.html"><span>总览首页</span></a><a href="interview-map.html" data-cat="a"><span class="nav-dot nav-dot-a" aria-hidden="true"></span><span>A 类 · 技术面经</span></a><a href="resume-projects.html" data-cat="a"><span class="nav-dot nav-dot-a" aria-hidden="true"></span><span>A 类 · 简历项目</span></a><a href="business-roles.html" aria-current="page" data-cat="b"><span class="nav-dot nav-dot-b" aria-hidden="true"></span><span>B 类 · 产品与业务</span></a></nav><div class="site-bar-meta"><a class="repo-link" href="https://github.com/Teddy-Yangjiale/jobs" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></header>
+<div class="mobile-controls">
+  <label for="roles">切换 B 类方向<select id="roles" class="field-select"></select></label>
 </div>
+<div class="app-layout">
+  <aside class="role-rail" aria-label="B 类方向导航">
+    <div class="rail-head">
+      <p class="rail-eyebrow">B 类 · 产品与业务</p>
+      <p class="rail-title">岗位、面经与项目</p>
+      <p class="rail-sub" id="rail-checked"></p>
+    </div>
+    <a id="overview-nav" class="rail-item" href="#">
+      <span>全部方向总览</span>
+      <span class="rail-badge" id="rail-total"></span>
+    </a>
+    <nav id="directions" aria-label="B 类细分岗位"></nav>
+    <div class="rail-foot">
+      <a href="interview-map.html">前往 A 类 · 技术面经 →</a>
+      <a href="resume-projects.html">前往 A 类 · 简历项目库 →</a>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <div class="content">
+      <div class="context-bar">
+        <nav class="crumb" id="breadcrumb" aria-label="当前位置"></nav>
+        <div class="context-actions" id="context-actions"></div>
+      </div>
+      <div id="content"><noscript>请开启浏览器 JavaScript 以查看岗位、面经与模拟项目。</noscript></div>
+    </div>
+  </main>
 </div>
+
 <script type="application/json" id="dataset">{"checked":"2026-12-13","roles":[{"id":"ai-product","name":"AI 产品经理","group":"产品与分析","summary":"用需求和验收指标把模型能力接进实际工作流。优先准备任务拆解、Agent 评测和落地取舍。","jobs":[{"company":"百度","title":"AI Agent 产品经理实习生","city":"北京","type":"日常实习","code":"J107570","date":"官网发布 2026-11-24","evidence":"企业官网正文","status":"官网详情可见，未验证提交","duties":"参与办公 Agent 功能规划和版本推进，适配垂直场景，跟进工具接入、验收及产品指标。","requirements":"本科及以上在读，至少实习 3 个月。有 AI 产品或互联网产品实践，能讲清负责过的模块。","prefer":"相关专业背景，对 MCP 等工具接入有认识。","note":"准备一张授权、调用、撤销和错误恢复的流程图。","sources":[{"label":"百度官网职位","url":"https://talent.baidu.com/jobs/detail/INTERN/5a624e1d-0138-4f5e-9f79-63427f61410b"}]},{"company":"百度","title":"AI 营销创意产品经理实习生","city":"北京","type":"日常实习","code":"J107780","date":"官网列表 2026-12-07","evidence":"企业官网列表职责","status":"官方列表可见","duties":"参与多模态营销创意、生成工作流与质量评测，跟踪模型选型、坏例归因及 A/B 实验。","requirements":"本次名单展示了日常实习项目，单岗到岗条件需看详情。","prefer":"准备坏例分级和创意质量评测方案。","note":"官网列表有编号和职责，未读取该编号的独立投递页。","sources":[{"label":"百度官方实习列表","url":"https://talent.baidu.com/jobs/list?recruitType=INTERN"}]}],"interviews":[{"company":"字节跳动","title":"AI 产品实习","source":"小红书 · 候选人复盘","scope":"同方向 · 实习","date":"2026 年 10 月帖","stage":"一面","note":"原帖明确是一面，具体面试日期未写。餐厅例子在同一轮连续追问，以下合并复述。","questions":[{"round":"一面","question":"如果给豆包加一个功能，你会做什么？选择编程助手的时候看什么？","answer":"我会先确定一个高频、可验证的场景，比如把课程任务和截止日期整理成可编辑日程。先用 5～8 次访谈和任务试做确认手工耗时在哪里，再做文档解析、时间冲突检查和确认后写入日历。选编程助手也会用相同的思路，拿小改动、跨文件定位和跑测试三个真实任务比较完成率、误改范围及人工审核时间。上线前用固定样本回归，上线后跟踪被采纳的操作比例、节省时间及撤回率。","followup":"若用户频繁修改生成日程，抽样区分时间解析错误、表达歧义和真实偏好变化，再决定改解析器、交互或模型。"},{"round":"一面","question":"给三个人选一家预算、距离合适且安静的餐厅。让助手做决定时，你会怎么设计并评估？","answer":"我先把预算、营业时间、可达距离设为硬约束，把安静程度视为需要代理信号的偏好。工具召回后用硬条件过滤，再结合按用餐时段的评论和地图数据排序。评价不足时展示证据的时效并给一个备选。离线用意图满足率、硬约束违反率、工具超时率和人工偏好评估。线上追踪确认、改选、投诉与任务耗时。下单等写操作前展示可核实的菜单价格和预约条件，让用户确认。","followup":"没有噪声观测时，可以人工标注证据充足程度，或请用户确认包房、座位距离和时间段。"}]}],"project":{"title":"办公 Agent 的工具授权与验收","scenario":"做一个能从公开知识库查流程、预填申请并在用户确认后发送工单的 Agent。","method":"用假数据搭 2 个工具，定义精确 JSON Schema、写操作确认、幂等键和撤销入口。准备正常、缺权限、超时、重复请求及文档冲突 5 类样本。","validation":"提交 PRD、可演示原型、版本化评测表和日志。对比普通问答与工具方案的端到端成功率、人工修改率、耗时和重复提交数。","questions":[{"round":"","question":"如何判断应该加工具、加 RAG，还是改交互？","answer":"先定位失败路径。缺实时状态加只读工具，缺流程知识加有来源的检索，参数缺失则先问用户。固定同一批任务逐一替换，检查完整交付率、延迟和错误写入，复用最小可行方案。","followup":"工具返回失败时保留请求 ID 和已确认参数，用幂等键控制重试。"}]}},{"id":"product-manager","name":"产品经理（用户／平台／商业化）","group":"产品与分析","summary":"同一方向包含 C 端体验、B 端平台和商业化产品。用需求证据和上线验证解释产品取舍。","jobs":[{"company":"百度","title":"图文产品实习生","city":"北京","type":"日常实习","code":"J107701","date":"官网列表 2026-12-03","evidence":"企业官网列表职责","status":"官方列表可见","duties":"优化百度 APP 图文落地页的内容消费体验，结合数据、用研和竞品分析提出方案，跟踪从需求到实验复盘。","requirements":"单岗硬性要求需在企业官网详情复核。","prefer":"准备一个内容消费漏斗和上线验收案例。","note":"按职位编号在官方列表查找。","sources":[{"label":"百度官方实习列表","url":"https://talent.baidu.com/jobs/list?recruitType=INTERN"}]},{"company":"滴滴","title":"产品实习生 · CTO 搜推","city":"未注明","type":"日常实习","code":"MJ021016","date":"第三方显示发布 2026-12-10，更新 12-11","evidence":"公开岗位转录","status":"企业投递状态待确认","duties":"分析搜推产品问题与竞品表现，推进体验模块改动和研发、设计、测试协作。","requirements":"2027 届及以后在校生，至少连续 6 个月，每周至少 4 天现场。","prefer":"有产品实习经历。","note":"转录给出具体条件，按编号去官方入口复核。","sources":[{"label":"岗位正文转录","url":"https://offerseek.ai/jobs/383450"},{"label":"滴滴官方实习入口","url":"https://app.mokahr.com/social-recruitment/didiglobal/6222"}]}],"interviews":[{"company":"字节跳动","title":"To B 产品实习","source":"小红书 · 候选人复盘","scope":"同方向 · 平台产品近岗","date":"2026 年 9 月帖","stage":"轮次未披露","note":"治理和审核场景为 B 端策略平台，适合练需求、策略与系统成本。","questions":[{"round":"","question":"你参与的项目给业务带来了什么？怎么证明这部分来自你的方案？","answer":"我会先说明旧流程的损耗，例如一线审核大量简单样本，以及项目解决了哪一部分。我会固定灰度前后的抽样规则，跟踪处理时长和风险误判，再按规则覆盖范围做分层对比。如果规则改版与流量变化同时发生，就找同时期未切换分组做对照，并用人工复判核对误杀。最终讲清改动负责人、影响量级、限制与后续决策。","followup":"上线前后数据口径有变化时，先回放两套版本并报告差异。"},{"round":"","question":"为什么先用规则再交给大模型？两套策略打架怎么办？","answer":"我会按置信度分流。确定性强且可解释的规则走快路，低置信度或需要上下文的样本走模型，冲突和高风险样本交人工。把每次命中的规则版本、模型分数和最终决策留在可审计记录里。上线前看召回、误判、人工负载和每千条成本。策略并存时写清优先级、合并条件和回滚开关，冲突样本进专项用例。","followup":"若快路节省成本但漏掉大量边缘样本，先调整只读观测阈值，再判断是否扩大模型覆盖。"}]}],"project":{"title":"搜索结果页体验改版","scenario":"用可匿名的校园活动检索做产品案例，解决用户搜不到地点与报名入口的问题。","method":"搭页面及 mock 事件，定义搜索曝光、点击、二次查询、有效报名事件。访谈样本比较摘要和筛选两个方案，根据影响范围与实现成本排优先级。","validation":"用相同查询集做可用性测试、构建漏斗，约定实验单位、核心指标、加载速度和投诉守护指标。","questions":[{"round":"","question":"点击率上升、报名率下降怎么判断？","answer":"先排除归因窗变化和事件漏报，再按查询意图、设备和新老用户分层。若摘要让低意向用户产生好奇点击，报名下降可能真实。复核同一用户口径下的有效报名，拆点击之后的详情到报名环节，再决定修文案、屏蔽异常样本或回滚。","followup":"多次搜索由同一用户完成时，实验分流和指标计算要考虑同用户内相关性。"}]}},{"id":"data-analysis","name":"数据分析","group":"产品与分析","summary":"用 SQL 和验证链查清数据是否真实变化，定位业务问题并提供后续检验办法。","jobs":[{"company":"百度","title":"数据分析实习生 · 搜索业务","city":"北京","type":"日常实习","code":"J107838","date":"官网发布 2026-12-07","evidence":"企业官网正文","status":"官网详情可见，未验证提交","duties":"跟踪搜索核心指标，解释波动，做 SQL 取数、报表和专题分析。","requirements":"本科及以上在读，熟练 SQL，每周 5 天。","prefer":"可实习 6 个月，统计、数学、计算机等背景。","note":"准备口径对账、异常排查、可复用分析这三部分。","sources":[{"label":"百度官网职位","url":"https://talent.baidu.com/jobs/detail/INTERN/b5ca7e59-a853-41fe-96fa-70ea2ded30cc"}]}],"interviews":[{"company":"货拉拉","title":"智能 AI 应用平台数据分析实习","source":"小红书 · 候选人复盘","scope":"同方向 · AI 平台数分","date":"2026 年 12 月帖","stage":"轮次未披露","note":"候选人说刚面完，复盘明确提到没有现场 SQL。以下两题是项目追问。","questions":[{"round":"","question":"之前做的数据分析，最后怎么帮助业务做决定？","answer":"我会选一个明确的决策点。比如转化下降时，先重算同口径的曝光和支付事件，对账排除漏数，再按入口、客户端版本、新老用户拆漏斗。定位某路由的报错后用真实日志去解释，给出修复和收敛范围。发布后检查错误率和支付恢复，并与未受影响分组对照。最后说明我负责口径、查询和复盘的哪部分。","followup":"若没有可用的对照组，报告中明确并发活动，并用时间序列和未受影响指标作为辅助证据。"},{"round":"","question":"简历里提到的 Agent Skill 在分析链路里是怎么实现的？","answer":"我会把技能定义成可复用的指标诊断流程。输入指标、时间窗、维度和权限，先从指标说明中取得口径，再让只读查询工具取数据。对空数据、维度不存在和查询超时返回明确错误。逐次记录口径版本、查询 ID、聚合结果和人工确认。评测覆盖错口径、漏筛选、数据延迟，比较复用前后返工次数和结论一致性。","followup":"SQL 由模型生成时，限定数据表、只读权限和最大扫描量，复杂口径先走审核。"}]}],"project":{"title":"核心指标波动诊断","scenario":"从模拟日志中找出注册首日和次日留存变化的真实来源。","method":"用 DuckDB 或 SQLite 构建事件事实表，清理重复上报和跨时区问题，写 cohort 及分渠道对照 SQL，给诊断过程保留查询快照。","validation":"用预埋的事件迟到、渠道结构变化和客户端报错 3 个故障验收。输出口径字典、可运行查询、对账表和一页决策简报。","questions":[{"round":"","question":"怎么写新增用户的次日留存？","answer":"按用户最早注册日建 cohort，活跃事件转到同一时区后去重为用户日，左连接注册日加一天的活跃记录。分母用该日新增用户数，分子用次日活跃的新用户数。排除次日数据尚未齐全的 cohort，并用跨午夜、重复注册测试。","followup":"若表从月初截断，仍需更早历史判首注册，或明确标注观察期内首次。"}]}},{"id":"business-analysis","name":"商业分析","group":"产品与分析","summary":"从业务目标、单位经济和决策约束出发，验证增长与利润机会。","jobs":[{"company":"字节跳动","title":"TikTok 商业分析实习生 · 国际化广告创意与品牌","city":"北京／上海／深圳","type":"日常实习","code":"7717510704454863109","date":"第三方收录 2026-12-10","evidence":"官网题名＋公开岗位正文","status":"官方链接可达，未验证提交","duties":"建立全球广告和创意产品的指标体系，分析产品表现和增长机会，完成专题复盘并推动协作落地。","requirements":"本科及以上在读，可全职实习至少 4 个月，有良好英文读写能力。","prefer":"商科、统计或计算机背景，SQL、商分或咨询经历，英语口语良好。","note":"官网回传题名，完整职责在职业聚合页复核。","sources":[{"label":"字节官方职位","url":"https://jobs.bytedance.com/campus/position/7717510704454863109/detail"},{"label":"岗位正文转录","url":"https://jobs.ultraai.site/jobs/bytedance_campus/7717510704454863109"}]},{"company":"快手","title":"电商经营分析实习生 · 商家政策","city":"见职位入口","type":"日常实习","code":"33710","date":"第三方收录 2026-12-09","evidence":"公开岗位正文","status":"企业投递状态待确认","duties":"分析商家政策与经营问题，协助策划资源政策，跟踪策略运行效果并做专题分析。","requirements":"具备数据分析基础，必须熟练 SQL，能保证数据准确性。","prefer":"互联网数分、商分、战略或财务实习。","note":"编号为第三方页面路径，企业职位编号待复核。","sources":[{"label":"岗位正文转录","url":"https://jobs.ultraai.site/jobs/kuaishou_trainee/33710"},{"label":"快手官方招聘","url":"https://zhaopin.kuaishou.cn/recruit/e/"}]}],"interviews":[{"company":"快手","title":"商业分析实习","source":"小红书 · 候选人复盘","scope":"同方向 · 实习","date":"2026 年 10 月帖","stage":"轮次未披露","note":"主题包括 SQL 与完整项目复盘。平台政策题在项目卡内作为练习。","questions":[{"round":"","question":"用 SQL 算新增用户留存，需要哪些数据和口径？","answer":"我先和面试官确认新增用注册还是首次有效打开，留存用自然日还是满 24 小时。以自然日为例，在事件表中按用户求首次日期，再左连接该用户第 N 天是否有效活跃。按 cohort 汇总留存人数除以新增人数。上线前检查当天事件是否齐全、用户去重和跨时区，输出渠道及版本维度。","followup":"如果新增用户增长但留存下跌，做固定渠道权重和同渠道留存的拆解，验证构成效应。"},{"round":"","question":"挑一个分析项目，从业务问题讲到决策。","answer":"我会先说面临的决策，例如补贴是否继续。对账后拆净收入、核销成本和履约变动成本，用同周期对照或分组实验估计增量贡献。回收期按真实资金流呈现，同时按客群区分短期搬运和真实新增。最后把结果写成扩量、调整和停投的阈值，并约定下一次复核。","followup":"结果显著但样本较小，我会附区间和暴露人数，先放大验证范围。"}]}],"project":{"title":"商家补贴增量与利润","scenario":"模拟电商平台给商家发券，比较统一补贴和分层发放。","method":"分析订单、退款、折扣承担方、支付和履约成本，按商家聚类分组。估计每个新增有效订单的净成本和增量贡献，做毛利及手续费敏感性分析。","validation":"交付财务对账表、按商家层级的增量图、利润和撤补贴后的推荐方案。用模拟的零增量样例检验归因设计。","questions":[{"round":"","question":"交易额涨了，怎么判断补贴值得加码？","answer":"先估计扣退款的增量成交，再计算平台费率收益减去平台补贴和新增履约成本。分组检查是否只是提前消费或跨商家搬量，复核补贴停后留存。加码先从下限仍为正且供给容量足的分组开始。","followup":"对照商家被活动影响时，考虑按区域或互不干扰的商家簇实验。"}]}},{"id":"product-operations","name":"产品运营","group":"产品与分析","summary":"看功能的使用和业务落地，准备用户反馈、运营动作、实验与版本协同。","jobs":[{"company":"360","title":"B2B 产品运营实习生","city":"北京","type":"实习","code":"J12507","date":"第三方显示 2026-11-26","evidence":"官网入口＋公开转录","status":"官网入口可达，申请待确认","duties":"协助客户使用数据、满意度和投诉处理，核查数据并识别使用风险，推进内部反馈。","requirements":"本科及以上，具备相当于 CET-6 或雅思 6.5 的英语水平。","prefer":"相关专业或业务实践。","note":"官网详细条件以招聘页为准。","sources":[{"label":"360 官方职位","url":"https://360campus.zhiye.com/campus/detail?jobAdId=16aa78a9-6813-4295-b598-bf9ba550ca40"},{"label":"岗位转录","url":"https://www.ruyuejian.com/job/417023e0-a5b1-4b06-807c-9dd42c55dbda"}]}],"interviews":[{"company":"小红书","title":"创新社交产品运营实习","source":"小红书 · 候选人复盘","scope":"同方向 · 实习","date":"2026 年 10 月面试，12 月帖","stage":"轮次未披露","note":"复盘提到个人优势与活动经历。该记录未给出活动指标的具体追问。","questions":[{"round":"","question":"你适合做产品运营的优势是什么？","answer":"我会选两项能证明的优势。比如用户分层把一次性试用和重复用户分开，针对重复用户做流程提示，针对新用户做引导，再用次周重复使用率评估。跨团队推进时设好验收、每日回看异常并汇报决策。面试里尽量用自己真正做过的样本规模、观察周期和失败动作来说明。","followup":"如果没有上线权限，可以讲自己的反馈分类、建议被采纳的证据和小规模验证。"},{"round":"","question":"讲一个校园活动里遇到的困难，你怎么推进？","answer":"我会讲一个明确的约束，比如报名多但到场率低。我核对渠道和时间段，向流失者做短访谈确认提醒时机和地点信息是瓶颈，再设置行前提醒、候补和统一签到。复盘采用按报名来源和时间切分的到场率，解释活动规模或天气带来的偏差。","followup":"现场应急和下一轮流程改进分开讲，给出自己做的决策。"}]}],"project":{"title":"社交产品首周激活","scenario":"模拟活动匹配小程序，帮助新用户完成第一次建立连接。","method":"定义核心动作、首日触达和无行为召回规则。为不同用户做引导文案与两套流程，记录曝光、完成、互相同意连接和屏蔽事件。","validation":"用 7 天 cohort 对照，观察首次有效连接率、次周回访、通知退订和投诉，整理版本协作和复盘备忘。","questions":[{"round":"","question":"活动拉了很多注册，怎么判断产品激活真的变好？","answer":"把活动获客单独标记，固定新注册 cohort 比较完成有效连接的人数比例和时间。追踪次周重复使用及退订，复核奖励驱动的短期行为。若样本小，先用流程事件和用户回访确定激活障碍。","followup":"运营提示曝光增加时，分母仍用意向分配的用户，而非只统计已打开提示的人。"}]}},{"id":"user-research","name":"用户研究","group":"产品与分析","summary":"从决策问题反推招募、访谈和问卷，交付可行动的证据与局限。","jobs":[{"company":"小红书","title":"用户研究实习生 · 增长方向","city":"北京","type":"实习","code":"21208","date":"转录原始日期 2026-11-19，收录 11-20","evidence":"官方链接＋公开岗位转录","status":"正文见转录，申请待确认","duties":"协助拉新、激活、留存相关用研，开展定性和定量研究、分析反馈并提炼洞察。","requirements":"每周 4 天，可实习 5～6 个月。","prefer":"用户研究、心理学、社会学或相关实习背景。","note":"转录描述了练习所需的量化与访谈能力。","sources":[{"label":"小红书官方职位","url":"https://job.xiaohongshu.com/campus/intern/position/21208"},{"label":"岗位转录","url":"https://www.ruyuejian.com/job/ea56a3fc-e599-45b3-813d-b93de057da34"}]}],"interviews":[{"company":"去哪儿网","title":"用户研究实习","source":"小红书 · 候选人复盘","scope":"同方向 · 实习","date":"2026 年 12 月编辑","stage":"轮次未披露","note":"原帖能核对问卷、量表及个人在访谈中的分工。","questions":[{"round":"","question":"项目里的问卷是怎么设计的？什么叫成熟量表？","answer":"先写研究问题与测量对象。比如预订信任，拆成价格透明、条款理解和付款安全感。查既有经过验证的量表，保留其维度和计分规则，检查目标人群、语言及场景适配。先做认知访谈让用户复述题义，再小样本试填看缺失、分布和量表内部一致性，随后正式发放。结果报样本结构和可能的抽样偏差。","followup":"改了测量维度或计分后，重新做可靠性和构念有效性检查。"},{"round":"","question":"你在访谈与分析里具体做了什么？","answer":"我会说清自己完善筛选条件、试访、主持了几次，哪些部分由队友承担。分析时先给问题设初始编码，从逐条记录里补新编码，和另一位分析者交换独立标注，把分歧回到原语境解决，再汇总不同旅客类型的共性和反例。最后写建议影响哪个产品决策。","followup":"小样本访谈适合解释机制，估计渗透率时再用有代表性的调查。"}]}],"project":{"title":"旅行预订流失研究","scenario":"围绕用户在付款前退出这一问题，确定退款信息、总价提示或支付体验的改造优先顺序。","method":"先从漏斗抽取退出阶段，按首次使用、常用和近期放弃三个群体招募。用任务观察与半结构访谈发现机制，用问卷和行为样本校准覆盖。","validation":"提交招募矩阵、访谈提纲、编码本及带反例的建议。改版前后用相同任务衡量完成率与理解正确率。","questions":[{"round":"","question":"研究结果和埋点数据不一致时怎么处理？","answer":"先核对是否同一人群、时间窗和指标。把访谈中的说法转成行为假设，在兼顾不同人群的日志或观察里验证。若日志显示多数人没看条款而访谈说所有人都担心，就用任务观察确认用户如何推断退款规则，再分层报告。","followup":"保留能否支撑广泛外推的证据等级。"}]}},{"id":"domestic-ecommerce","name":"国内电商运营","group":"电商与市场","summary":"类目、品牌商家和平台运营。准备供给诊断、商家沟通、商品数据和活动复盘。","jobs":[{"company":"字节跳动","title":"抖音电商商品产品运营实习生 · 类目／品牌","city":"北京","type":"日常实习","code":"","date":"第三方展示 2026-12-07","evidence":"公开岗位转录","status":"企业投递状态待确认","duties":"整理商品类目规则和争议案例，使用 SQL 分析错放和申诉，协同模型、策略和运营团队验证改进。","requirements":"JD 正文为本科及以上在读、每周 5 天、至少 6 个月。","prefer":"数学、统计、计算机背景或运营、产品、数分经历，了解抖音电商。","note":"转录页摘要与正文的每周天数冲突，投递前向招聘方复核。","sources":[{"label":"岗位正文转录","url":"https://www.deizao.cn/index/index/shixixq/jobid/316312"},{"label":"字节官方实习入口","url":"https://jobs.bytedance.com/campus/"}]},{"company":"快手","title":"品牌商家运营实习生 · 电商","city":"深圳","type":"实习","code":"","date":"第三方收录 2026-12-04","evidence":"公开岗位转录","status":"企业投递状态待确认","duties":"按业务规则分配品牌商家，定期核验两套系统的数据，处理业务人员变动带来的商家归属和业绩同步。","requirements":"本科及以上，实习每周至少 5 天、不少于 6 个月。","prefer":"统计、电商、信管或市场专业，平台商家运营经验。","note":"适合准备商家维表、资源交割和跨系统对账。","sources":[{"label":"岗位正文转录","url":"https://jinliqiuzhi.com/jobs/1193182.html"},{"label":"快手官方招聘","url":"https://zhaopin.kuaishou.cn/recruit/e/"}]}],"interviews":[{"company":"字节跳动","title":"抖音电商商品产品运营 · 类目／品牌","source":"小红书 · 候选人复盘","scope":"同名岗位 · 实习","date":"2026 年 10 月面试，11 月编辑","stage":"一面、二面、三面","note":"同名岗位历史复盘，12 月招聘的批次待核对。保留原帖能确认的内容。","questions":[{"round":"一面","question":"你平时怎么用 AI？它在哪段运营工作里有用？","answer":"我会拿商品分类争议举例。先用规则和 SQL 汇总高频错放类型，再让模型按给定标签归纳低风险样本并输出证据字段。人工复核边界类目、属性冲突和商家申诉。比较模型前后的每百单审核时间、错放率和退回率，并监控高频类目的规则漂移。规则更新后回跑固定样本。","followup":"可继续说明哪些商品信息需要脱敏后再使用，以及无法明确归类时如何回到人工流程。"},{"round":"二面","question":"跨团队意见冲突时你怎么推进？涉及哪些合作方？","answer":"我会先对齐风险和目标，比如算法想追覆盖率，商家侧更担心误分影响流量，产品负责申诉体验。拿误分损失和人工审核容量做评估，选一个类目小规模试点，确定负责人与完成时间。周会前用可复现 SQL 和样本对账，灰度期间同步申诉及漏判，达到阈值再放量。","followup":"如果业务认为整体错误率很低，复查高交易量、高申诉类目的影响，避免整体平均掩盖问题。"},{"round":"三面","question":"能实习多久、每周到岗几天？","answer":"给出能兑现的最早到岗日、每周天数和结束时间。若考试会影响某几天，主动给具体时间和交接安排。随后用一句话说明可以承担的可交付模块，比如每日复核样本和每周完成类目质量报告。","followup":"按自己的排课与招聘正文作答。"}]}],"project":{"title":"商品类目错放和商家申诉治理","scenario":"运营一个模拟 3C 店铺群，降低高曝光商品错放导致的搜索和申诉损失。","method":"维护类目树、边界案例和争议队列，记录商品、类目版本、流量、申诉及复核结果。以规则基线和模型辅助为两组，设计试点与回滚阈值。","validation":"交付类目字典、分析 SQL、质量看板。跟踪分层准确率、有效申诉、处理时间和成交守护指标。","questions":[{"round":"","question":"整体准确率上涨但申诉变多，怎么查？","answer":"先对齐申诉去重、样本曝光时间及案件处理滞后。按类目和商品曝光强度看误分，检查新类目是否调高申诉入口可见性。找出高影响类目后优先回滚该规则，保留完整样本复评。","followup":"同时量化申诉总量与每千个有效商品的申诉率。"}]}},{"id":"crossborder-ecommerce","name":"跨境电商运营","group":"电商与市场","summary":"连接市场、商家供给和跨境履约。用本地化和贡献利润判断运营动作。","jobs":[{"company":"字节跳动","title":"TikTok Shop 行业商家运营实习生","city":"深圳","type":"日常实习","code":"A195525A","date":"2026-12-13 核对，网页未标发布日期","evidence":"企业官网正文","status":"官方职位详情可见，未验证提交","duties":"支持规模化育商、商家分层和触达，跟踪行业目标，优化招商线索和育商流程。","requirements":"本科及以上在读，每周 5 天，可实习 3 个月以上。","prefer":"熟悉电商平台运营，能用数据定位问题并协调多团队。","note":"准备商家入驻到首单的分析和运营方案。","sources":[{"label":"字节官方职位","url":"https://careers.larksuite.com/campus/position/7717192636037286197/detail"}]},{"company":"小红书","title":"redshop 跨境电商商家运营实习生 · 直邮","city":"上海","type":"实习","code":"21192","date":"第三方收录 2026-09-22","evidence":"官方链接＋公开岗位转录","status":"时效待复核","duties":"联系跨境商家、介绍直邮流程并推进意向商家入驻，关注兴趣品类及商家上线进度。","requirements":"本科或研究生在读，每周 5 天，持续 3～6 个月，要求沟通拓展和数据分析能力。","prefer":"直邮或跨境平台经验，英语口语、Agent 或兴趣类目经验。","note":"9 月样本保留作职责参考，当前名额请到官网确认。","sources":[{"label":"小红书官方职位","url":"https://job.xiaohongshu.com/campus/position/21192"},{"label":"岗位正文转录","url":"https://jinliqiuzhi.com/jobs/551870.html"}]}],"interviews":[{"company":"usmile","title":"跨境电商运营实习","source":"小红书 · 候选人复盘","scope":"同方向 · 品牌侧实习","date":"2026 年 9 月面试，11 月编辑","stage":"HR、业务面","note":"品牌出海岗位与平台育商的职责不同，适合准备市场与店铺经营追问。","questions":[{"round":"业务面","question":"你做的是什么市场和品类？客单价、单量和自己负责的模块分别是什么？","answer":"我会说明站点、品类、时间区间、付费口径及数据范围。客单价用净销售额除以有效订单数，日单量同时给平均值和大促波动。明确自己负责选品、上架还是报表，拿一个商品同步到店铺的过程讲清检查字段、语言尺码、物流承诺、库存映射及上线结果。","followup":"涉及保密时给可披露的区间或相对变化，讲清退货和折扣如何处理。"},{"round":"业务面","question":"说一个你最有成就感的跨境运营案例。","answer":"我会选一个有基线和复核的案例。比如发现新款上架后流量足但成交低，按来源拆详情到下单并抽查问答，定位尺寸表达不清。用当地习惯更新尺寸表和主图说明，覆盖一部分相似商品对比成熟窗口的转化和退货原因。最后交代我改了什么、选了哪些对照、是否同期改价。","followup":"如果转化涨但退款也涨，按订单周追成熟退款，重算净贡献再决定是否推广。"}]}],"project":{"title":"直邮商家首单与利润看板","scenario":"以三类兴趣商品模拟商家入驻后 30 天拿到首单。","method":"建立商家建联到支付留存漏斗，按站点维护汇率、物流、退款和佣金假设。针对缺资料、物流不可用和英文详情不全各做一项运营动作。","validation":"回算商家首单率、入驻耗时、按订单成熟期的净贡献。演示坏单、物流时效变化和汇率变动的敏感性。","questions":[{"round":"","question":"两个站点同款商品 GMV 一样，怎么选规模化市场？","answer":"用相同币种和净订单口径算净贡献，再看物流承诺、退款滞后、本地内容制作成本及可扩商家数。先选择边际订单仍有贡献且履约稳定的站点。用小规模扩量检查获客成本上升与库存受限情形。","followup":"站点预算少时可先跑相同周期的小额测试，并报告差异来自流量还是承接。"}]}},{"id":"marketing-planning","name":"市场策划","group":"电商与市场","summary":"以目标、人群、渠道和执行约束设计整合活动，再用增量和成本复盘。","jobs":[{"company":"滴滴","title":"市场营销实习生 · 能源事业群","city":"北京","type":"日常实习","code":"MJ021028","date":"第三方显示 2026-12-11 发布，12-12 更新","evidence":"公开岗位转录","status":"企业投递状态待确认","duties":"对接区域加油商户营销和宣发，协助非油品专项策划、活动执行、物料库存和物流，配合区域沟通和效果统计。","requirements":"本科及以上，能尽快到岗，每周至少 5 天。","prefer":"6 个月以上，市场／传播专业或品牌、广告、互联网经验。","note":"官方实习站按编号检索，正文见转录。","sources":[{"label":"岗位正文转录","url":"https://offerseek.ai/jobs/385700"},{"label":"滴滴官方实习入口","url":"https://app.mokahr.com/social-recruitment/didiglobal/6222"}]}],"interviews":[{"company":"公司未披露","title":"互联网整合营销秋招","source":"小红书 · 候选人复盘","scope":"校招近岗 · 公司未披露","date":"2026 年 10 月编辑","stage":"一面、二面","note":"属于校招整合营销，供市场策划题型参考。","questions":[{"round":"一面","question":"介绍一个喜欢的营销案例。你怎么证明成绩来自策略？","answer":"我会从目标人群和动作讲起。比如为返校人群做一次区域活动，先确认购买阻力是对套餐不了解，再用内容解释和限定体验。衡量时保留相似地区或门店作为对照，跟踪触达、参与到核销，按同周期计算增量成本。大促同步时再分品类和渠道改变量说明证据边界。","followup":"如果只能拿到传播数据，用渠道追踪和区域差异作辅助，并说明增量还需要对照验证。"},{"round":"二面","question":"为了商业化目标，怎么选投放平台和资源？","answer":"我会先确定目标是触达、获客还是成交，再用受众覆盖、内容规格、转化路径及效果可追踪性筛选。小预算先测内容与渠道组合，记录完整成本、增量转化和退款。把已有品牌人群和新客分开，防止单看归因转化高估渠道。扩量时按获客边际成本和客服供给设置止损。","followup":"线下渠道用门店券、活动码和对照区域补追踪，跨渠道用户尽量识别重复。"}]}],"project":{"title":"区域联动促销策划","scenario":"为两个模拟商圈设计一周新品推广，兼顾预算、门店承接和核销体验。","method":"输出受众策略、传播材料、门店物料清单、排期及舆情应对。给渠道分配独立编码，保留匹配对照商圈和活动前趋势。","validation":"根据模拟数据对账预算，计算新增交易和每新增顾客成本，监控排队、缺货及退款。答辩用一页表展示哪些做法值得复用。","questions":[{"round":"","question":"曝光超预期但核销少，怎么复盘？","answer":"先查资格、投放覆盖区域和券核销系统，再拆领券、到店、验券和实际成交。挑几个典型门店做动线复查。如果券很难理解就统一信息，如果缺货或验券失败就先修履约。修完在一部分门店验证下一批核销率。","followup":"如预约转化延迟，等相同活动后观察窗口后评估。"}]}},{"id":"social-media","name":"新媒体运营","group":"电商与市场","summary":"围绕内容脚本、账号节奏、受众互动及转化迭代账号。","jobs":[{"company":"扇贝","title":"新媒体运营实习生 · 海外视频","city":"南京","type":"实习","code":"","date":"实习平台刷新 2026-12-08","evidence":"招聘平台正文","status":"页面标截止 2026-12-17，未验证提交","duties":"运营海外短视频账号，做选题、英文或多语言脚本、剪辑、发布和互动，按完播、增长与转化复盘。","requirements":"本科及以上在读，每周至少 4 天、至少 3 个月，熟悉海外平台内容和规则。","prefer":"海外账号作品，生成或剪辑工具，跨境电商和出海 App 经验。","note":"公开页面可见岗位条件与截止日期。","sources":[{"label":"实习僧招聘正文","url":"https://www.shixiseng.com/intern/inn_qg38oxt8hei0?pcm=pc_SearchList"}]},{"company":"携程","title":"新媒体实习 · 视频组","city":"上海","type":"历史实习","code":"","date":"实习平台刷新 2026-10-28","evidence":"招聘平台正文","status":"页面明确显示下线","duties":"参与视频脚本、剪辑和账号数据监测，结合业务做内容策划和迭代。","requirements":"每周 5 天，至少 3 个月。","prefer":"提交能体现策划、剪辑和结果的作品。","note":"保留作岗位要求对照。页面另有截止日期，状态以下线提示为准。","sources":[{"label":"实习僧历史正文","url":"https://www.shixiseng.com/intern/inn_d3irspqcb031?pcm=pc_SearchList"}]}],"interviews":[{"company":"CSDN","title":"新媒体运营实习","source":"小红书 · 候选人复盘","scope":"同方向 · 实习","date":"2026 年 11 月帖","stage":"一面","note":"原帖提及实际账号、图文及投放经历。","questions":[{"round":"一面","question":"展示一个运营过的账号，你具体参与了什么？","answer":"我会先给目标、受众和账号处在哪个阶段，再用三条作品说明自己负责选题、图文、发布还是复盘。每条展示分发到阅读或播放、有效互动和关注的链路，比较同类型内容而非用最爆一条代表整体。最后说明复盘后做了哪些改动，例如压短开头、补足信息或推进系列化。","followup":"讲清没有投放和有预算加热时，作品指标是否可直接比较。"},{"round":"一面","question":"做过图文和付费推广吗？怎么判断一次投放值得？","answer":"我会先说明目的是曝光、注册还是成交。图文用统一版式比较标题和首图，观察有效阅读和后续点击。投放保持账户受众和预算清楚，单独记录自然和付费流量，用落地页有效转化率和单位获客成本评估。对无效点击、重复转化和归因窗口进行对账。","followup":"没做过付费投放可以当场讲测试方案，清楚标明用过的实际运营数据。"}]},{"company":"腾讯","title":"内容运营","source":"牛客 · 候选人复盘","scope":"历史参考 · 内容运营近岗","date":"帖内记为 1 月面试，窗口外","stage":"第一轮业务面","note":"属于内容运营近岗。候选人讲内容选择与实际效果衡量。","questions":[{"round":"业务面","question":"你为什么选这个内容形式，怎么看实际效果？","answer":"我会让形式服务用户任务。教程重信息密度和可复用，就做结构清晰的图文或分步短视频。先比较同类作品在相似流量来源下的有效阅读完成率、收藏与回访，再用落地页点击或后续任务完成定位价值。若播放高却退出快，切片查看开头承诺和正文是否一致。","followup":"尽量使用自己能解释内容目标与统计口径的作品。"}]}],"project":{"title":"新媒体四周内容实验","scenario":"为一个学习工具做图文与短视频账号样板，测试选题和开头。","method":"固定三条内容支柱和产能预算，用对照组改变开头或标题其中一项，记录目标用户、发布时间、流量来源、观看和转化。","validation":"交付内容日历、脚本、作品和每周复盘，分自然与付费渠道展示完成、收藏、关注和转化趋势。","questions":[{"round":"","question":"一条视频爆了，怎么识别能否复用？","answer":"拆自然分发、合作转发和热点流量来源，检查受众是否与账号目标相符。找出可能有效的因素，比如选题或叙事节奏，只改一个变量做后续同类视频。用多条的中位指标和转化对照再决定系列化。","followup":"观察爆款之后的用户留存，排除低质量账号或外部流量的一次性波动。"}]}},{"id":"supply-chain","name":"供应链管理","group":"供应链与采购","summary":"准备需求预测、库存与履约的联合决策。通过异常诊断解释成本和服务水平的取舍。","jobs":[{"company":"博世中国","title":"供应链计划实习生 · PT","city":"杭州","type":"实习","code":"","date":"实习平台刷新 2026-12-10","evidence":"招聘平台正文","status":"页面标截止 2027-02-25，未验证提交","duties":"协助需求和库存计划相关数据维护、亚太发货及 SAP 单据支持，跟踪计划和实际差异。","requirements":"本科及以上，具备分析与沟通能力，每周 5 天。","prefer":"可持续 6 个月，物流／供应链／统计背景，Office 或 Power BI。","note":"页面正文还列出直接发货的发票处理。","sources":[{"label":"实习僧招聘正文","url":"https://www.shixiseng.com/intern/inn_yynglvzg3qhe?pcm=pc_SearchList"}]},{"company":"美团","title":"供应链管理岗","city":"北京","type":"校招近岗","code":"","date":"官网列表更新 2026-08-17","evidence":"企业官网列表职责","status":"窗口外历史参考","duties":"参与 S&OP，制定发货计划和提升准确率，支持仓配按需求安排人力。","requirements":"官网列表标为应届岗，其他条件按招聘批次复核。","prefer":"熟悉预测、库存和仓配计划的衔接。","note":"官网样本用于理解岗位分工，属于 9 月窗口外的校招近岗。","sources":[{"label":"美团官方职位列表","url":"https://zhaopin.meituan.com/web/position?bg=BG022&hiringType=4_1&jfJgList=11009_-1"}]}],"interviews":[{"company":"联想","title":"供应链方向秋招","source":"小红书 · 候选人复盘","scope":"校招近岗 · 供应链","date":"2026 年 9 月编辑","stage":"一面","note":"帖子中的 Python 和数据经验是候选人被追问的项目。","questions":[{"round":"一面","question":"你怎么理解供应链？怎么判断自己适合这个岗位？","answer":"我会用一个订单从需求预测、计划、采购、库存到交付和售后的流转解释，再指出各环节约束。计划岗优先看预测、库存覆盖与缺货，履约岗关注交付、异常与成本。我会用一个自己做过的对账或需求预测项目讲清数据、处理和异常跟进，最后说明想深耕计划还是交付。","followup":"如果面试官问仓库用工，讲清如何把到货及出货计划转换为工作量和班次。"},{"round":"一面","question":"在实习中用 Python 做了什么？有可以核对的交付吗？","answer":"我会说一个完整脚本的输入、关键规则及输出，比如用 Python 合并销售、在途和库存，按物料与仓库对齐 ID。加缺失、负库存、重复入库和单位转换检查，抽样与 ERP 记录核对。输出带异常原因的报告及可回溯日志，用处理覆盖和发现异常的时间验证。","followup":"若数据经常晚到，记录输入时间戳并设可重跑的日快照。"}]},{"company":"美团","title":"零售供应链实习","source":"牛客 · 候选人复盘","scope":"历史参考 · 同方向实习","date":"2023 年 3 月面试，窗口外","stage":"一面、二面","note":"早于 2026 年 9 月，作为预测与经营案例参考。","questions":[{"round":"","question":"做需求预测时考虑什么因素？怎么评估效果？","answer":"先定义 SKU、仓、时间粒度与采购提前期，再清理缺货截断、促销、节假日和价格变化。用季节朴素法做基线，按业务场景加入促销或新品映射，对历史做滚动回测。报告 WAPE 和偏差方向，也模拟缺货、周转与滞销，防止错误全压到安全库存。","followup":"低销量商品按聚合级和误差规模分开，看分母接近零时指标是否稳定。"},{"round":"","question":"手机品类表现下降，怎么定位是需求、供给还是渠道问题？","answer":"我会先确定下降是订单、收入还是毛利，以相同时段、相同商品范围核对。然后拆流量、转化和客单价，联查缺货率、竞品价格和新品到货。若核心机型流量正常但不可售曝光多，回查在途和交期。抽查 SKU 和仓，验证补货或页面调整后恢复是否发生。","followup":"同步看行业大盘和替代机型，区分市场需求下降与缺货造成的销量断面。"}]}],"project":{"title":"预测、补货和库存异常模拟","scenario":"对 30 个 SKU、两个仓模拟活动与供货延迟，制定可解释的补货策略。","method":"用周季节朴素法和包含促销变量的方案滚动回测，从提前期内需求、在途和目标服务水平推导订货点。加入到货延期、最小订货量与多仓调拨限制。","validation":"比较偏差、WAPE、缺货率、周转和报废损失。确认预测误差下降和业务收益在何种分组同步改善。","questions":[{"round":"","question":"怎么选安全库存？","answer":"先按业务约定的服务水平估计提前期需求分位数，分位数和平均需求的差可作为初始安全库存。库存位置用在手量加已订未到量，再扣积欠或预留量。定期检查时还要把盘点间隔计入保护期。回放各 SKU 的缺货率、资金占用与滞销，验证按品类调整缓冲量是否值得。","followup":"若供应不稳定，将提前期作为随机变量回放，再检验是否增加备用供应来源。"}]}},{"id":"procurement","name":"采购","group":"供应链与采购","summary":"围绕需求、寻源、总成本、合规和供应商履约准备案例。","jobs":[{"company":"小红书","title":"采购实习生","city":"上海","type":"实习","code":"21610","date":"转录显示发布 2026-12-02、更新 12-03","evidence":"官方链接＋公开岗位转录","status":"正文见转录，投递待确认","duties":"支持服务品类的寻源、资质核验、询比价、合同审批、下单付款和档案管理，协同业务、财务、法务及内控。","requirements":"连续实习至少 6 个月，具备逻辑分析、细节把控和沟通能力。","prefer":"采购实习经历。","note":"转录中的每周天数存在明显排版或录入错误，需向招聘方复核。","sources":[{"label":"小红书官方职位","url":"https://job.xiaohongshu.com/campus/intern/position/21610"},{"label":"岗位正文转录","url":"https://www.ruyuejian.com/job/bbc84af5-9972-44d5-85df-7a4ee514376a"}]},{"company":"美团","title":"采购与供应链计划","city":"北京／深圳","type":"转正实习 · 历史","code":"","date":"转录发布 2026-03-02","evidence":"招聘平台正文","status":"牛客页面明确显示已结束","duties":"硬件和间接服务采购、供应商及品类管理，部分项目涉及委外和供应链计划。","requirements":"本科及以上、专业不限，熟练办公软件和流程分析工具。","prefer":"能讲清采购全流程和跨部门推进。","note":"该批次早于 9 月，供理解采购与计划相邻边界。","sources":[{"label":"牛客历史招聘正文","url":"https://www.nowcoder.com/jobs/detail/324708"},{"label":"历史岗位转录","url":"https://campus.niuqizp.com/job-vrU5taaC5.html"}]}],"interviews":[{"company":"腾讯","title":"采购商务管理实习","source":"小红书 · 候选人复盘","scope":"同方向 · 实习","date":"2026 年 12 月帖","stage":"一面、二面、HR 面","note":"三轮关注从转岗动机到采购的业务价值以及 AI 应用。","questions":[{"round":"一面","question":"为什么从数据分析背景转向采购？举一个跨团队合作例子。","answer":"我会把数据技能连到采购决策。比如建立不同供应商的统一报价台账，计算含运费、交期和售后成本的可比价格，再和业务、财务及供应商核对验收范围。在一次选择中提前确认必须交付的规格，比较试单表现，给出主供和备供建议。用真实经历讲自己负责的环节以及风险有没有降低。","followup":"如果原经历来自校园活动，可用场地／物料采购，说明预算、验收和授权边界。"},{"round":"二面","question":"采购的核心价值是什么？","answer":"我会把它归结为在质量、交付和合规约束下优化全生命周期成本。短期会先统一需求和可比报价，保留供应商筛选理由。长期跟踪准时足量交付、质量、合同承诺和供应风险。报价低但返工多时把损失加回总拥有成本，给决策人看风险和备选。","followup":"启动双供前，评估最低采购量、认证成本和业务中断损失。"},{"round":"HR 面","question":"如果不用考虑模型调用成本，AI 可以帮采购做什么？","answer":"我会从报价和合同条款比对做起。结构化提取费用、交付和付款等字段，保留原文定位和置信度，交采购人员复核。对供应商背景资料先按授权做最小范围访问。上线时抽样核对遗漏和误填，比较人均核单时间、异常召回和返工数，审批及供应商选择由有权限的人确认。","followup":"先保证来源可追溯、敏感信息控制和审批链完整，再扩到预测或谈判材料辅助。"}]},{"company":"卡夫亨氏","title":"采购实习","source":"牛客 · 候选人复盘","scope":"历史参考 · 同方向实习","date":"2022 年 12 月帖，窗口外","stage":"两轮","note":"原帖提到采购流程、职责理解等基础问题。","questions":[{"round":"","question":"一笔标准采购从需求到付款怎么走？","answer":"我会从业务提出数量、规格、交期和预算开始。然后核验供应商、做询比价及审批，签约下单，按合同验收。付款前将采购订单、收货凭据和发票三单匹配，并留存审批和变更记录。异常如数量或税率不符先冻结对应发票行，交相关方确认后再推进。","followup":"紧急单也需要授权和补充的过程留痕，不能把临时处理当常规流程。"}]}],"project":{"title":"间接采购询比价与履约模拟","scenario":"为模拟企业采购会务服务，比较供应商的报价、交付和替代方案。","method":"制作需求书、供应商核验矩阵、统一报价模板、加权评分表，以及从采购申请到付款的流程。设计规格变更、交付延误和发票差异三类异常。","validation":"提交推荐备忘、报价审计数据和履约周报。调整交期罚金、取消条款、税费和质量权重检验推荐是否稳定。","questions":[{"round":"","question":"怎么比较一家低价但交期波动大的供应商？","answer":"先按同规格和合同责任重算总拥有成本，包括运输、返工、急单及延期价值。结合历史准时率和保守交期范围做情景。需求关键时可试单、拆配或设备供，并把试单验收和风险触发阈值写清。","followup":"若供应商数据不足，降低评估置信度，用小订单收集真实交付和质量证据。"}]}}]}</script>
 <script>
-const data=JSON.parse(document.getElementById("dataset").textContent);
-const content=document.getElementById("content");
-const directions=document.getElementById("directions");
-const select=document.getElementById("roles");
-const sections={jobs:"招聘岗位",interviews:"面经与回答",projects:"项目与练习"};
-const el=(tag,text,cls)=>{
-  const node=document.createElement(tag);
-  if(text)node.textContent=text;
-  if(cls)node.className=cls;
+'use strict';
+const data = JSON.parse(document.getElementById('dataset').textContent);
+const $ = id => document.getElementById(id);
+const content = $('content');
+const directions = $('directions');
+const select = $('roles');
+const sections = { jobs: '招聘岗位 JD', interviews: '面经与回答', projects: '模拟项目与练习' };
+
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null && text !== '') node.textContent = text;
+  if (cls) node.className = cls;
   return node;
 };
-function link(label,url,external=false){
-  const node=el("a",label);
-  node.href=url;
-  if(external){node.target="_blank";node.rel="noopener noreferrer";}
+
+function link(label, url, cls = '', external = false) {
+  const node = el('a', label, cls);
+  node.href = url;
+  if (external) { node.target = '_blank'; node.rel = 'noopener noreferrer'; }
   return node;
 }
-function route(role,view="jobs"){
-  return role?"#"+new URLSearchParams({role:role.id,view}).toString():"#";
+
+function route(role, view = 'jobs') {
+  return role ? '#' + new URLSearchParams({ role: role.id, view }).toString() : '#';
 }
-function fields(pairs){
-  const list=el("dl");
-  for(const [label,value] of pairs){
-    if(value)list.append(el("dt",label),el("dd",value));
+
+function fields(pairs) {
+  const list = el('dl', '', 'field-grid');
+  for (const [label, value] of pairs) {
+    if (!value) continue;
+    const row = el('div', '', 'field-row');
+    row.append(el('dt', label), el('dd', value));
+    list.append(row);
   }
   return list;
 }
-function questionList(items){
-  const list=el("div","","questions");
-  for(const item of items){
-    const detail=el("details");
-    detail.append(el("summary",item.round?item.round+" · "+item.question:item.question),el("p","参考回答 · "+item.answer));
-    if(item.followup)detail.append(el("p","追问 · "+item.followup));
+
+function questionList(items, openFirst = false) {
+  const list = el('div', '', 'qa-list');
+  items.forEach((item, idx) => {
+    const detail = el('details', '', 'qa-item');
+    detail.open = openFirst && idx === 0;
+    const summary = el('summary');
+    const titleWrap = el('span');
+    if (item.round) titleWrap.append(el('span', item.round, 'qa-round'));
+    titleWrap.append(item.question);
+    summary.append(el('span', String(idx + 1).padStart(2, '0'), 'qa-num'), titleWrap);
+
+    const body = el('div', '', 'qa-body');
+    const ans = el('p', '', 'qa-answer');
+    ans.append(el('strong', '参考回答'), item.answer);
+    body.append(ans);
+    if (item.followup) {
+      const fu = el('p', '', 'qa-followup');
+      fu.append(el('strong', '延伸追问'), item.followup);
+      body.append(fu);
+    }
+    detail.append(summary, body);
     list.append(detail);
-  }
+  });
   return list;
 }
-function jobCard(j){
-  const card=el("article","","card");
-  card.append(el("h3",j.company+" · "+j.title),el("p",[j.city,j.type,j.code].filter(Boolean).join(" · "),"meta"));
-  const status=el("p","","chips");
-  status.append(el("span",j.evidence,"chip"),el("span",j.status,"chip"+(j.status.includes("待")||j.status.includes("下线")?" warn":"")));
-  card.append(status,fields([["日期",j.date],["工作职责",j.duties],["任职要求",j.requirements],["加分与准备",j.prefer],["核对说明",j.note]]));
-  const sources=el("div","","links");
-  for(const source of j.sources)sources.append(link(source.label,source.url,true));
+
+function jobCard(j) {
+  const card = el('article', '', 'card');
+  const head = el('div', '', 'card-head');
+  head.append(el('h3', `${j.company} · ${j.title}`));
+  const meta = el('div', '', 'card-meta');
+  for (const text of [j.city, j.type, j.code, j.date].filter(Boolean)) {
+    meta.append(el('span', text, 'pill num'));
+  }
+  const isWarn = j.status.includes('待') || j.status.includes('下线');
+  meta.append(el('span', j.evidence, 'pill pill-b'));
+  meta.append(el('span', j.status, isWarn ? 'pill pill-warn' : 'pill pill-ok'));
+  head.append(meta);
+  card.append(head);
+
+  card.append(fields([
+    ['工作职责', j.duties],
+    ['任职要求', j.requirements],
+    ['加分与准备', j.prefer],
+    ['核对说明', j.note]
+  ]));
+
+  const sources = el('div', '', 'card-links');
+  for (const source of j.sources) sources.append(link(source.label + ' ↗', source.url, 'btn btn-sm', true));
   card.append(sources);
   return card;
 }
-function interviewCard(i){
-  const card=el("article","","card");
-  card.append(el("h3",i.company+" · "+i.title),el("p",[i.source,i.scope,i.date,i.stage].join(" · "),"meta"));
-  if(i.note)card.append(el("p",i.note,"note"));
-  card.append(questionList(i.questions));
+
+function interviewCard(i, openFirst) {
+  const card = el('article', '', 'card');
+  const head = el('div', '', 'card-head');
+  head.append(el('h3', `${i.company} · ${i.title}`));
+  const meta = el('div', '', 'card-meta');
+  for (const text of [i.source, i.scope, i.date, i.stage].filter(Boolean)) {
+    meta.append(el('span', text, 'pill'));
+  }
+  head.append(meta);
+  card.append(head);
+  if (i.note) card.append(el('p', i.note, 'note-box'));
+  card.append(questionList(i.questions, openFirst));
   return card;
 }
-function overview(){
-  const all=el("div","","overview");
-  for(const role of data.roles)all.append(link(role.name,route(role)));
-  content.append(el("h1","B 类 · 产品与业务岗位"),
-    el("p",data.roles.length+" 个方向 · 更新于 "+data.checked,"meta"),
-    el("p","从左侧或下方选择岗位，查看招聘、已核实的面试问题与项目练习。","intro"),
-    all,
-    el("p","岗位卡标注 JD 的出处和投递核查状态。面经标注轮次、日期和匹配程度。原帖对应关系保留在本地。","note"));
-}
-function render(){
-  const params=new URLSearchParams(location.hash.slice(1));
-  const role=data.roles.find(item=>item.id===params.get("role"));
-  const view=Object.hasOwn(sections,params.get("view"))?params.get("view"):"jobs";
-  content.replaceChildren();
-  select.value=role?.id||"";
-  for(const item of directions.querySelectorAll("a")){
-    item.setAttribute("aria-current",String(item.dataset.role===role?.id));
-    const destination=data.roles.find(candidate=>candidate.id===item.dataset.role);
-    item.href=route(destination,view);
+
+function updateBreadcrumb(role, view) {
+  const crumb = $('breadcrumb');
+  crumb.replaceChildren();
+  const sep = () => crumb.append(el('span', '/', 'crumb-sep'));
+  crumb.append(link('总览', 'index.html'));
+  sep();
+  crumb.append(link('B 类 · 产品与业务', '#'));
+  if (role) {
+    sep();
+    crumb.append(el('span', role.group));
+    sep();
+    crumb.append(el('span', role.name, 'crumb-current'));
+    sep();
+    crumb.append(el('span', sections[view]));
+  } else {
+    sep();
+    crumb.append(el('span', '方向总览', 'crumb-current'));
   }
-  if(!role){overview();return;}
-  document.title=role.name+" · B 类岗位";
-  content.append(el("h1",role.name),el("p",role.summary,"intro"));
-  const nav=el("nav","","actions");
-  nav.setAttribute("aria-label","当前岗位资料");
-  for(const [key,label] of Object.entries(sections)){
-    const a=link(label,route(role,key));
-    a.setAttribute("aria-current",String(view===key));
+
+  const actions = $('context-actions');
+  actions.replaceChildren();
+  if (role) {
+    actions.append(link('← 全部 B 类方向', '#', 'btn btn-sm'));
+  } else {
+    actions.append(link('切换至 A 类技术面经', 'interview-map.html', 'btn btn-sm'));
+  }
+}
+
+function renderOverview() {
+  const totalJobs = data.roles.reduce((s, r) => s + r.jobs.length, 0);
+  const totalInterviews = data.roles.reduce((s, r) => s + r.interviews.length, 0);
+  const totalQs = data.roles.reduce((s, r) => s + r.interviews.reduce((a, b) => a + b.questions.length, 0), 0);
+
+  const hero = el('section', '', 'overview-hero');
+  hero.append(
+    el('span', 'B 类 · 产品与业务', 'pill pill-b'),
+    el('h1', 'B 类岗位方向总览'),
+    el('p', '按「产品与分析」「电商与市场」「供应链与采购」三大板块组织，每个方向均包含可核验的招聘 JD、真实面经复盘与可独立完成的模拟项目。')
+  );
+  const stats = el('div', '', 'overview-stats');
+  stats.append(
+    el('span', `${data.roles.length} 个细分方向`, 'pill num'),
+    el('span', `${totalJobs} 条招聘 JD`, 'pill num'),
+    el('span', `${totalInterviews} 份面经 · ${totalQs} 道题`, 'pill num'),
+    el('span', `更新于 ${data.checked}`, 'pill num')
+  );
+  hero.append(stats);
+  content.append(hero);
+
+  const groups = [];
+  const groupMap = new Map();
+  for (const role of data.roles) {
+    if (!groupMap.has(role.group)) {
+      const list = [];
+      groupMap.set(role.group, list);
+      groups.push([role.group, list]);
+    }
+    groupMap.get(role.group).push(role);
+  }
+
+  groups.forEach(([groupName, items], idx) => {
+    const sec = el('section', '', 'overview-group');
+    const head = el('div', '', 'overview-group-head');
+    head.append(
+      el('span', String(idx + 1).padStart(2, '0'), 'overview-group-idx'),
+      el('h2', groupName),
+      el('span', `${items.length} 个方向`, 'pill num')
+    );
+    const grid = el('div', '', 'overview-grid');
+    for (const role of items) {
+      const qCount = role.interviews.reduce((s, i) => s + i.questions.length, 0);
+      const card = el('article', '', 'overview-card');
+      const h3 = el('h3');
+      h3.append(link(role.name, route(role, 'jobs')));
+      card.append(h3, el('p', role.summary));
+      const cStats = el('div', '', 'card-stats');
+      cStats.append(
+        el('span', `${role.jobs.length} 条 JD`, 'stat-chip'),
+        el('span', `${role.interviews.length} 篇面经 · ${qCount} 题`, 'stat-chip'),
+        el('span', `1 个模拟项目`, 'stat-chip')
+      );
+      card.append(cStats);
+      const cAct = el('div', '', 'card-actions');
+      cAct.append(
+        link('招聘 JD →', route(role, 'jobs'), 'card-link'),
+        link('面经', route(role, 'interviews'), 'card-link card-link-sub'),
+        link('模拟项目', route(role, 'projects'), 'card-link card-link-sub')
+      );
+      card.append(cAct);
+      grid.append(card);
+    }
+    sec.append(head, grid);
+    content.append(sec);
+  });
+
+  content.append(el('p', '说明：岗位卡标注 JD 出处与投递核查状态；面经标注轮次、月份和匹配程度；原帖对应关系保留在本地。', 'note-box'));
+}
+
+function render() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const role = data.roles.find(item => item.id === params.get('role'));
+  const view = Object.hasOwn(sections, params.get('view')) ? params.get('view') : 'jobs';
+  content.replaceChildren();
+  select.value = role?.id || '';
+  $('overview-nav').setAttribute('aria-current', String(!role));
+
+  for (const item of directions.querySelectorAll('a[data-role]')) {
+    item.setAttribute('aria-current', String(item.dataset.role === role?.id));
+    const destination = data.roles.find(candidate => candidate.id === item.dataset.role);
+    item.href = route(destination, view);
+  }
+  updateBreadcrumb(role, view);
+
+  if (!role) {
+    document.title = 'B 类 · 产品与业务 · 实习准备站';
+    renderOverview();
+    return;
+  }
+
+  document.title = `${role.name} · B 类产品与业务`;
+  const qCount = role.interviews.reduce((s, i) => s + i.questions.length, 0);
+  const pCount = role.project.questions.length;
+
+  const hero = el('header', '', 'role-hero');
+  hero.append(el('span', `B 类 · ${role.group}`, 'pill pill-b'), el('h1', role.name), el('p', role.summary, 'role-hero-desc'));
+
+  const viewBar = el('div', '', 'view-bar');
+  const nav = el('nav', '', 'seg-tabs');
+  nav.setAttribute('aria-label', '当前岗位资料视角');
+  for (const [key, label, count] of [
+    ['jobs', '招聘岗位 JD', `${role.jobs.length}`],
+    ['interviews', '面经与回答', `${qCount} 题`],
+    ['projects', '模拟项目与练习', `${pCount} 题`]
+  ]) {
+    const a = link('', route(role, key));
+    a.setAttribute('aria-current', String(view === key));
+    a.append(el('span', label), el('span', count, 'seg-count'));
     nav.append(a);
   }
-  content.append(nav);
-  if(view==="jobs"){
+  viewBar.append(nav);
+  hero.append(viewBar);
+  content.append(hero);
+
+  if (view === 'jobs') {
     content.append(...role.jobs.map(jobCard));
-  }else if(view==="interviews"){
-    content.append(...role.interviews.map(interviewCard),el("p","题目按候选人复盘转述。参考回答和补充追问为备考示例，请结合本人经历作答。","note"));
-  }else{
-    const p=role.project;
-    const article=el("article","","card");
-    article.append(el("h3",p.title),el("p","岗位模拟项目","meta"),
-      fields([["场景",p.scenario],["实现与选型",p.method],["交付与验收",p.validation]]),
-      questionList(p.questions));
+  } else if (view === 'interviews') {
+    const toolbar = el('div', '', 'qa-toolbar');
+    toolbar.append(el('span', `${role.interviews.length} 份面经复盘 · 共 ${qCount} 道重点题`));
+    const btns = el('div', '', 'context-actions');
+    const exp = el('button', '展开全部', 'btn btn-sm');
+    exp.type = 'button';
+    exp.onclick = () => content.querySelectorAll('.qa-item').forEach(d => d.open = true);
+    const col = el('button', '收起全部', 'btn btn-sm');
+    col.type = 'button';
+    col.onclick = () => content.querySelectorAll('.qa-item').forEach(d => d.open = false);
+    btns.append(exp, col);
+    toolbar.append(btns);
+    content.append(toolbar);
+    role.interviews.forEach((interview, idx) => content.append(interviewCard(interview, idx === 0)));
+    content.append(el('p', '题目按候选人复盘转述；参考回答与延伸追问为备考示例，面试时请结合本人真实经历作答。', 'note-box'));
+  } else {
+    const p = role.project;
+    const article = el('article', '', 'card');
+    const head = el('div', '', 'card-head');
+    head.append(el('span', '岗位模拟项目', 'pill pill-b'), el('h2', p.title));
+    article.append(
+      head,
+      fields([
+        ['业务场景', p.scenario],
+        ['实现与选型', p.method],
+        ['交付与验收', p.validation]
+      ]),
+      el('h3', `项目答辩模拟题 · ${p.questions.length} 题`),
+      questionList(p.questions, true)
+    );
     content.append(article);
-    if(role.resumeSample){
-      const r=role.resumeSample;
-      const sample=el("article","","card");
-      sample.append(el("h3","匿名简历观察"),el("p",r.scope,"meta"),el("p",r.summary),el("p",r.limit,"note"));
+
+    if (role.resumeSample) {
+      const r = role.resumeSample;
+      const sample = el('article', '', 'card');
+      const sHead = el('div', '', 'card-head');
+      sHead.append(el('h3', '匿名简历观察'), el('p', r.scope, 'card-meta'));
+      sample.append(sHead, el('p', r.summary), el('p', r.limit, 'note-box'));
       content.append(sample);
-    }else{
-      content.append(el("p","本方向暂未收录可公开的简历样本。上面的项目可用模拟数据独立完成。","note"));
+    } else {
+      content.append(el('p', '本方向暂未收录可公开的匿名简历样本。可先用模拟数据独立完成上方项目并准备答辩追问。', 'note-box'));
     }
   }
 }
-select.append(new Option("查看 B 类全部岗位",""));
-let group="";
-for(const role of data.roles){
-  if(role.group!==group){
-    group=role.group;
-    directions.append(el("p",group,"group"));
+
+$('rail-checked').textContent = `核对更新 ${data.checked}`;
+$('rail-total').textContent = `${data.roles.length} 方向`;
+select.append(new Option('B 类全部方向总览', ''));
+
+let currentGroup = '';
+let currentOptgroup = null;
+for (const role of data.roles) {
+  if (role.group !== currentGroup) {
+    currentGroup = role.group;
+    directions.append(el('p', currentGroup, 'rail-group'));
+    currentOptgroup = document.createElement('optgroup');
+    currentOptgroup.label = currentGroup;
+    select.append(currentOptgroup);
   }
-  const a=link(role.name,route(role));
-  a.dataset.role=role.id;
+  const qCount = role.interviews.reduce((s, i) => s + i.questions.length, 0);
+  const a = link('', route(role), 'rail-item');
+  a.dataset.role = role.id;
+  a.append(el('span', role.name), el('span', `${role.jobs.length}JD·${qCount}题`, 'rail-badge'));
   directions.append(a);
-  select.append(new Option(role.name,role.id));
+  currentOptgroup.append(new Option(`${role.name}（${role.jobs.length}JD · ${qCount}题）`, role.id));
 }
-select.addEventListener("change",()=>{
-  const selected=data.roles.find(role=>role.id===select.value);
-  const current=new URLSearchParams(location.hash.slice(1)).get("view");
-  location.hash=route(selected,Object.hasOwn(sections,current)?current:"jobs");
+
+select.addEventListener('change', () => {
+  const selected = data.roles.find(role => role.id === select.value);
+  const current = new URLSearchParams(location.hash.slice(1)).get('view');
+  location.hash = route(selected, Object.hasOwn(sections, current) ? current : 'jobs');
 });
-window.addEventListener("hashchange",()=>{document.title="B 类岗位 · 实习准备";render();window.scrollTo(0,0);});
+
+window.addEventListener('hashchange', () => {
+  render();
+  window.scrollTo(0, 0);
+});
+
 render();
 </script>
 </body>
