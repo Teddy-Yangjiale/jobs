@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按技术岗位查面经、练习题目，并浏览匿名简历中的项目和技术选型。">
-  <title>技术实习准备</title>
+  <meta name="description" content="按技术研发、产品和业务岗位查招聘、面经和项目练习。">
+  <title>实习准备站</title>
   <style>
     :root {
       color-scheme: light;
@@ -30,6 +30,7 @@
     a span { color: #475b52; line-height: 1.6; }
     strong { font-size: 1.3rem; }
     .shortcuts { margin-top: 2rem; }
+    .section-links { margin: 0 0 .9rem; }
     .shortcuts h2 { margin: 0 0 .9rem; font-size: 1.35rem; }
     .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
     .role-card { padding: .85rem 1rem 1rem; border: 1px solid #c7d6cd; border-radius: .75rem; background: #fff; }
@@ -40,20 +41,30 @@
 </head>
 <body>
   <main>
-    <h1>技术实习准备</h1>
-    <p class="intro">按岗位查面经和参考答案，结合真实简历中的项目练习技术追问。</p>
-    <nav class="main-links" aria-label="全部备考资料">
-      <a href="interview-map.html">
-        <strong>面经地图</strong>
-        <span>按公司、岗位和轮次阅读面经，打开快速练习。</span>
+    <h1>实习准备站</h1>
+    <p class="intro">按岗位查看招聘职责和面试复盘，结合参考答案与项目练习准备面试。</p>
+    <nav class="main-links" aria-label="岗位分类">
+      <a href="#a-roles">
+        <strong>A 类 · 技术研发</strong>
+        <span>9 个方向，含技术面经和匿名简历项目。</span>
       </a>
-      <a href="resume-projects.html">
-        <strong>简历项目库</strong>
-        <span>浏览匿名项目经历，查看技术选型、模拟题及追问答案。</span>
+      <a href="#b-roles">
+        <strong>B 类 · 产品与业务</strong>
+        <span>12 个方向，含招聘岗位、面经和项目练习。</span>
       </a>
     </nav>
-    <section class="shortcuts" aria-labelledby="roles-heading">
-      <h2 id="roles-heading">按岗位查资料</h2>
+    <section id="a-roles" class="shortcuts" aria-labelledby="roles-heading">
+      <h2 id="roles-heading">A 类 · 技术研发</h2>
+      <nav class="main-links section-links" aria-label="A 类资料总览">
+        <a href="interview-map.html">
+          <strong>面经地图</strong>
+          <span>按公司、岗位和轮次阅读面经，打开快速练习。</span>
+        </a>
+        <a href="resume-projects.html">
+          <strong>简历项目库</strong>
+          <span>浏览匿名项目经历，查看技术选型、模拟题及追问答案。</span>
+        </a>
+      </nav>
       <div class="role-grid">
         <article class="role-card">
           <h3>基础模型</h3>
@@ -116,6 +127,113 @@
           <div class="role-links">
             <a href="interview-map.html#role=%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97" aria-label="高性能计算面经">面经</a>
             <a href="resume-projects.html#role=%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97" aria-label="高性能计算简历项目库">简历项目库</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="b-roles" class="shortcuts" aria-labelledby="business-heading">
+      <h2 id="business-heading">B 类 · 产品与业务</h2>
+      <nav class="main-links section-links" aria-label="B 类资料总览">
+        <a href="business-roles.html">
+          <strong>打开 B 类岗位总览</strong>
+          <span>按岗位阅读招聘职责、面经和项目练习。</span>
+        </a>
+      </nav>
+      <div class="role-grid">
+        <article class="role-card">
+          <h3>AI 产品经理</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=ai-product&amp;view=jobs" aria-label="AI 产品经理岗位">岗位</a>
+            <a href="business-roles.html#role=ai-product&amp;view=interviews" aria-label="AI 产品经理面经">面经</a>
+            <a href="business-roles.html#role=ai-product&amp;view=projects" aria-label="AI 产品经理项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>产品经理</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=product-manager&amp;view=jobs" aria-label="产品经理岗位">岗位</a>
+            <a href="business-roles.html#role=product-manager&amp;view=interviews" aria-label="产品经理面经">面经</a>
+            <a href="business-roles.html#role=product-manager&amp;view=projects" aria-label="产品经理项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>数据分析</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=data-analysis&amp;view=jobs" aria-label="数据分析岗位">岗位</a>
+            <a href="business-roles.html#role=data-analysis&amp;view=interviews" aria-label="数据分析面经">面经</a>
+            <a href="business-roles.html#role=data-analysis&amp;view=projects" aria-label="数据分析项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>商业分析</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=business-analysis&amp;view=jobs" aria-label="商业分析岗位">岗位</a>
+            <a href="business-roles.html#role=business-analysis&amp;view=interviews" aria-label="商业分析面经">面经</a>
+            <a href="business-roles.html#role=business-analysis&amp;view=projects" aria-label="商业分析项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>产品运营</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=product-operations&amp;view=jobs" aria-label="产品运营岗位">岗位</a>
+            <a href="business-roles.html#role=product-operations&amp;view=interviews" aria-label="产品运营面经">面经</a>
+            <a href="business-roles.html#role=product-operations&amp;view=projects" aria-label="产品运营项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>用户研究</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=user-research&amp;view=jobs" aria-label="用户研究岗位">岗位</a>
+            <a href="business-roles.html#role=user-research&amp;view=interviews" aria-label="用户研究面经">面经</a>
+            <a href="business-roles.html#role=user-research&amp;view=projects" aria-label="用户研究项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>国内电商运营</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=domestic-ecommerce&amp;view=jobs" aria-label="国内电商运营岗位">岗位</a>
+            <a href="business-roles.html#role=domestic-ecommerce&amp;view=interviews" aria-label="国内电商运营面经">面经</a>
+            <a href="business-roles.html#role=domestic-ecommerce&amp;view=projects" aria-label="国内电商运营项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>跨境电商运营</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=crossborder-ecommerce&amp;view=jobs" aria-label="跨境电商运营岗位">岗位</a>
+            <a href="business-roles.html#role=crossborder-ecommerce&amp;view=interviews" aria-label="跨境电商运营面经">面经</a>
+            <a href="business-roles.html#role=crossborder-ecommerce&amp;view=projects" aria-label="跨境电商运营项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>市场策划</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=marketing-planning&amp;view=jobs" aria-label="市场策划岗位">岗位</a>
+            <a href="business-roles.html#role=marketing-planning&amp;view=interviews" aria-label="市场策划面经">面经</a>
+            <a href="business-roles.html#role=marketing-planning&amp;view=projects" aria-label="市场策划项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>新媒体运营</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=social-media&amp;view=jobs" aria-label="新媒体运营岗位">岗位</a>
+            <a href="business-roles.html#role=social-media&amp;view=interviews" aria-label="新媒体运营面经">面经</a>
+            <a href="business-roles.html#role=social-media&amp;view=projects" aria-label="新媒体运营项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>供应链管理</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=supply-chain&amp;view=jobs" aria-label="供应链管理岗位">岗位</a>
+            <a href="business-roles.html#role=supply-chain&amp;view=interviews" aria-label="供应链管理面经">面经</a>
+            <a href="business-roles.html#role=supply-chain&amp;view=projects" aria-label="供应链管理项目练习">项目练习</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>采购</h3>
+          <div class="role-links">
+            <a href="business-roles.html#role=procurement&amp;view=jobs" aria-label="采购岗位">岗位</a>
+            <a href="business-roles.html#role=procurement&amp;view=interviews" aria-label="采购面经">面经</a>
+            <a href="business-roles.html#role=procurement&amp;view=projects" aria-label="采购项目练习">项目练习</a>
           </div>
         </article>
       </div>
