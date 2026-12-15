@@ -1144,7 +1144,7 @@ $('rail-summary').textContent = `${data.cases.length} 份 · ${totalProjectsAll}
 
 const metrics = $('metrics');
 for (const [number, description] of [
-  [`${data.cases.length}/${data.target}`, '已审核发布'],
+  [`${data.pilotCount ?? data.cases.length}/${data.target}`, 'OCR 试点已发布'],
   [String(data.candidates), '原始候选帖'],
   [String(data.withImages), '已采图样本'],
   [String(data.ocr), 'OCR 文本库'],

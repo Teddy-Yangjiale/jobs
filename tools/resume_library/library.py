@@ -16,6 +16,7 @@ from tools.site_ui import inject_shared_ui
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = ROOT / ".local" / "resume-library"
 TEMPLATE = Path(__file__).with_name("site.html")
+IMAGE_REVIEWS = Path(__file__).with_name("image-reviews.json")
 REPORT = ROOT / "reports" / "resume-projects.html"
 ROLES = (
     "基础模型", "后训练", "视觉算法", "Agent 开发", "Agentic RL",
@@ -222,11 +223,14 @@ def public_case(record, review, pages):
     partial_date = record.get("partial_date", "")
     partial = re.fullmatch(r"(发布于|编辑于) (\d{2})-\d{2}", partial_date)
     case["partialDate"] = f"{partial[1]} {int(partial[2])} 月" if partial else ""
-    case["source"] = "小红书简历图片" if record.get("url") else "本地简历图片"
+    if pages is None:
+        case["source"] = "小红书简历图片 · 网页人工核读"
+    else:
+        case["source"] = "小红书简历图片" if record.get("url") else "本地简历图片"
     case["projects"] = []
     page_hashes = set()
     for project in review.get("projects", []):
-        project_hashes = ocr_evidence(project, pages)
+        project_hashes = ocr_evidence(project, pages) if pages is not None else set()
         page_hashes.update(project_hashes)
         item = public_fields(project, ("name", "kind", "work", "pipeline", "result"))
         if item["kind"] not in PROJECT_KINDS:
@@ -238,7 +242,7 @@ def public_case(record, review, pages):
             decision = public_fields(choice, ("topic", "status", "detail", "alternative", "validation"))
             if decision["status"] not in STATUS:
                 raise ValueError("技术选型证据状态无效")
-            if decision["status"] == "explicit":
+            if decision["status"] == "explicit" and pages is not None:
                 if ocr_evidence(choice, pages) - project_hashes:
                     raise ValueError("已写明技术的 OCR 证据需要归属本案例使用的图片")
             item["decisions"].append(decision)
@@ -305,10 +309,22 @@ def build_site(intake, ocr, reviews, *, candidate_count=0):
         cases.append(case)
     if len(cases) > PILOT_TARGET:
         raise ValueError("试点发布上限为 100 份")
+    pilot_count = len(cases)
+    seen_ids = {case["id"] for case in cases}
+    for review in read_json(IMAGE_REVIEWS, []):
+        case_id = review.get("id", "")
+        if (not re.fullmatch(r"image-review-[a-z0-9-]+", case_id) or case_id in seen_ids
+                or review.get("anonymous_reviewed") is not True):
+            raise ValueError("网页简历需要唯一编号与匿名化复核")
+        case, _ = public_case(review, review, pages=None)
+        case["id"] = case_id
+        cases.append(case)
+        seen_ids.add(case_id)
     data = {
         "cases": cases,
         "roles": ROLES,
         "target": PILOT_TARGET,
+        "pilotCount": pilot_count,
         "candidates": candidate_count,
         "withImages": sum(record.get("status") == "images_saved" for record in intake.values()),
         "ocr": sum(any(page.get("lines") for page in pages) for pages in ocr.values()),

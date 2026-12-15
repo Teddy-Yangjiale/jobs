@@ -7,7 +7,8 @@
 **[打开实习准备站](https://teddy-yangjiale.github.io/jobs/)**，浏览器直接使用。
 
 - [A 类面经地图](https://teddy-yangjiale.github.io/jobs/interview-map.html) · 从岗位总览进入，按公司和轮次查看题目、参考回答和快速练习。
-- [A 类简历项目库](https://teddy-yangjiale.github.io/jobs/resume-projects.html) · 浏览 100 份匿名简历、243 段项目与经历及 625 道模拟题。
+- [A 类简历项目库](https://teddy-yangjiale.github.io/jobs/resume-projects.html) · 浏览 100 份 OCR 试点简历和后续人工核读的简历。每份带匿名项目拆解和岗位模拟题。
+- [Agent 开发面经](https://teddy-yangjiale.github.io/jobs/interview-map.html#role=Agent%20%E5%BC%80%E5%8F%91)和 [Agent 开发简历项目](https://teddy-yangjiale.github.io/jobs/resume-projects.html#role=Agent%20%E5%BC%80%E5%8F%91)可直接打开。
 
 - [B 类岗位、面经与项目练习](https://teddy-yangjiale.github.io/jobs/business-roles.html) · 按岗位查看 JD、分轮面经、原帖摘记和简历项目。简历材料标注图中项目、本人公开复盘或模拟练习。原帖对应关系保留在本地。
 
@@ -58,6 +59,8 @@ Copy-Item .codex/config.example.toml .codex/config.toml
 在本地 `review.json` 逐份对照图片和 `ocr.json`，从项目或经历提取职责、流程和明示结果。每段经历标注 OCR 证据的 `page` 和 `line`，均从 1 起算。给技术选型标明 `explicit`、`inferred` 或 `unknown`，说明替代方案及验证方法。`simulations` 按目标岗位填写，每个岗位至少三道模拟题，每道包含 `project`（所属项目序号）、`question`、`answer`、`followUp` 和 `followUpAnswer`。
 
 检查项目描述的匿名化后，将 `anonymous_reviewed` 设为 `true`，将状态设为 `reviewed`。执行 `python -m tools.resume_library.library build`，已核对的项目和题目才会出现在 `reports/resume-projects.html`。
+
+网页中人工核读的增补案例写入 `tools/resume_library/image-reviews.json`，使用相同的项目选型、验证和模拟题字段，公开记录标注「网页人工核读」。原帖链接和图中依据保存在本地。完整构建时，这些增补与 OCR 试点一同展示。
 
 ## 重新生成 HTML
 

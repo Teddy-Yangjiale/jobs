@@ -20648,29 +20648,32 @@
     {
       "role": "Agent 开发",
       "company": "字节跳动",
-      "stage": "作者面试复盘",
-      "level": "招聘类型未披露",
+      "stage": "日常实习二面",
+      "level": "日常实习",
       "platform": "小红书",
       "evidence": "候选人原帖",
-      "discovery": "沿来源复查",
+      "discovery": "内置浏览器原帖复查",
       "id": "case-002d624d9d7361bd",
-      "title": "Agent 开发 · 作者面试复盘",
+      "title": "Agent 开发 · 日常实习二面",
       "date": "2026-09",
       "audit": {
-        "date": "2026-12-08",
-        "mode": "archive",
+        "date": "2026-12-16",
+        "mode": "live_original",
         "new": 0,
         "before": 26,
         "shortlist": [
           4,
-          7,
-          11,
+          8,
+          10,
+          18,
+          20,
           21
         ],
         "counts": {
           "direct": 19,
-          "pending": 3,
-          "background": 4
+          "followup": 2,
+          "background": 4,
+          "paraphrase": 1
         }
       },
       "questions": [
@@ -20738,10 +20741,10 @@
           "recordId": 9
         },
         {
-          "text": "其次有必要实现吗？",
+          "text": "这三个存储有没有必要做到强一致事务？",
           "round": "二面",
           "lane": "技术原理",
-          "auditState": "pending",
+          "auditState": "followup",
           "recordId": 10
         },
         {
@@ -20780,17 +20783,17 @@
           "recordId": 15
         },
         {
-          "text": "是分层记忆吗？",
+          "text": "Coding Agent 的记忆是否应该分层？",
           "round": "二面",
           "lane": "技术原理",
-          "auditState": "pending",
+          "auditState": "followup",
           "recordId": 16
         },
         {
           "text": "上下文压缩策略是什么？",
           "round": "二面",
           "lane": "技术原理",
-          "auditState": "background",
+          "auditState": "paraphrase",
           "recordId": 17
         },
         {
@@ -20815,7 +20818,7 @@
           "recordId": 20
         },
         {
-          "text": "手撕：排序链表（实现了mergeTwo和找中间节点，分治卡了半天没写出来）",
+          "text": "现场编程：对链表排序。",
           "round": "二面",
           "lane": "手写与推导",
           "auditState": "direct",
@@ -20829,7 +20832,7 @@
           "recordId": 22
         },
         {
-          "text": "现在AI发展这么快速，训练过的语料量也很大。关于架构设计可以交给多个Agent进行讨论决策，多数情况是优于我们这些普通人的思路的，那你觉得这个优势还存在吗，你认为有什么破局之路吗？",
+          "text": "当多个 Agent 已能参与架构评审时，工程师独特的价值在哪里？",
           "round": "二面",
           "lane": "技术原理",
           "auditState": "direct",
@@ -20846,7 +20849,7 @@
           "text": "一周可到岗几天？",
           "round": "二面",
           "lane": "技术原理",
-          "auditState": "pending",
+          "auditState": "background",
           "recordId": 25
         },
         {
@@ -20856,7 +20859,8 @@
           "auditState": "background",
           "recordId": 26
         }
-      ]
+      ],
+      "summary": "追问混合检索与多存储一致性、Coding Agent 上下文压缩与拆任务，另有排序链表。"
     },
     {
       "role": "后训练",
@@ -23815,6 +23819,156 @@
           "recordId": 3
         }
       ]
+    },
+    {
+      "id": "case-agent-nov-tencent",
+      "role": "Agent 开发",
+      "company": "腾讯",
+      "stage": "一面",
+      "title": "Agent 开发 · 一面 · 架构与检索",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11 月，面试日期未披露",
+      "level": "招聘类型未披露",
+      "platform": "小红书",
+      "evidence": "候选人原帖图片 · 人工核读",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "原帖第二张图记录了架构、交互、评测与检索。题目来自候选人回忆。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "介绍上层 Agent 的架构和任务分派。这个层级与 Harness 中的子 Agent 有什么区别？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "如何用 AI 做出更好的交互？举一个可借鉴的产品交互。",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "选一个了解的 Agent 评测集或任务，解释环境与评分。",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "RAG 整体链路是什么？召回之后按什么信号排序？",
+          "round": "一面",
+          "lane": "技术原理",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "检索的召回率与准确率有什么区别？",
+          "round": "一面",
+          "lane": "技术原理",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 6,
+          "text": "Redis 有序集合为什么用跳表？",
+          "round": "一面",
+          "lane": "技术原理",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-16",
+        "mode": "live_image",
+        "before": 0,
+        "new": 6,
+        "shortlist": [
+          1,
+          3,
+          6
+        ],
+        "counts": {
+          "paraphrase": 5,
+          "followup": 1
+        }
+      }
+    },
+    {
+      "id": "case-agent-nov-startup",
+      "role": "Agent 开发",
+      "company": "初创公司（未披露）",
+      "stage": "一面／二面（具体归属未披露）",
+      "title": "Agent 开发 · 两轮 · 长记忆与文档解析",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11 月，面试日期未披露",
+      "level": "招聘类型未披露",
+      "platform": "小红书",
+      "evidence": "候选人原帖正文",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "正文连续列出两轮问题，涉及 Coding Agent 切片、文档证据、OCR 冲突和向量缓存。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "为什么改变长记忆切片结构？碎片化输入会怎样影响关键信息保留？",
+          "round": "一面／二面（具体归属未披露）",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "只允许修 Linux 日志、不能改 Windows。压缩后怎样保护限制？",
+          "round": "一面／二面（具体归属未披露）",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "切片的 1 KB 是什么口径？重要指令跨边界怎么办？",
+          "round": "一面／二面（具体归属未披露）",
+          "lane": "技术原理",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "VLM → OCR → VLM 三段分别负责任务的哪部分？输出如何带证据？",
+          "round": "一面／二面（具体归属未披露）",
+          "lane": "技术原理",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "OCR 高置信度就直接采纳吗？重试两次有冲突怎么办？",
+          "round": "一面／二面（具体归属未披露）",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 6,
+          "text": "Embedding 的 LRU＋TTL 缓存存什么？怎样处理并发、失败与跨用户复用？",
+          "round": "一面／二面（具体归属未披露）",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-16",
+        "mode": "live_original",
+        "before": 0,
+        "new": 6,
+        "shortlist": [
+          1,
+          3,
+          6
+        ],
+        "counts": {
+          "paraphrase": 3,
+          "followup": 3
+        }
+      }
     }
   ],
   "profiles": {}
