@@ -6,7 +6,9 @@
 
 **[打开实习准备站](https://teddy-yangjiale.github.io/jobs/)**，浏览器直接使用。
 
-- [A 类本期新增 100 篇](https://teddy-yangjiale.github.io/jobs/#updates) · 2026-12-21 核读，含 60 篇招聘线索、29 篇面经的 41 道代表题和 11 份匿名求职项目。支持按后训练、多模态和 Agent 开发筛选。原题按帖意转述，工程回答和模拟练习由本站整理。
+- [面经与简历精读](https://teddy-yangjiale.github.io/jobs/#focus) · 2026-12-21 核读。64 篇面经与题单整理为 530 组问答，18 份匿名简历各附 3 组模拟题及追问。紧密相关的问题会合并，原帖转述与本站示例分开展示。[另有 4 篇历史参考](https://teddy-yangjiale.github.io/jobs/#focus-history)，面试时间早于 9 月。
+  - [后训练](https://teddy-yangjiale.github.io/jobs/#focus-post) · [多模态与视觉](https://teddy-yangjiale.github.io/jobs/#focus-vision) · [Agent 开发](https://teddy-yangjiale.github.io/jobs/#focus-agent) · [只看简历](https://teddy-yangjiale.github.io/jobs/#focus-resumes)
+- [A 类上一批 100 篇](https://teddy-yangjiale.github.io/jobs/#updates) · 2026-12-21 核读，含 60 篇招聘线索、29 篇面经的 41 道代表题和 11 份匿名求职项目。支持按后训练、多模态和 Agent 开发筛选。原题按帖意转述，工程回答和模拟练习由本站整理。
   - [后训练](https://teddy-yangjiale.github.io/jobs/#updates-post) · [多模态与视觉](https://teddy-yangjiale.github.io/jobs/#updates-vision) · [Agent 开发](https://teddy-yangjiale.github.io/jobs/#updates-agent)
 - [A 类近期招聘](https://teddy-yangjiale.github.io/jobs/#openings) · 可按方向筛选，附近岗面经和匿名项目。实际名额请以团队和企业招聘系统为准。
 

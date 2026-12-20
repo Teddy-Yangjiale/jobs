@@ -133,6 +133,19 @@ def build_home_data(root: Path = ROOT) -> dict:
             for c in resumes["cases"] if c["id"].startswith("image-review-wave-")
         ],
     }
+    focus = {
+        "interviews": [
+            {"id": a["id"], "roles": [a["role"]], "title": a["company"] + " · " + a["stage"],
+             "text": a["title"].split(" · ", 1)[-1], "meta": f'{len(a["questions"])} 题 · {a["dateLabel"]}',
+             "history": a["level"] == "历史参考", "search": " ".join(q["text"] for q in a["questions"])}
+            for a in interviews["articles"] if a["id"].startswith("case-focus-")
+        ],
+        "projects": [
+            {"id": c["id"], "roles": c["roles"], "title": c["title"],
+             "text": c["summary"], "meta": "、".join(c["projects"][0]["technologies"])}
+            for c in resumes["cases"] if c["id"].startswith("image-review-focus-")
+        ],
+    }
     a_role_stats = {}
     for role in interviews["roles"]:
         articles = [a for a in interviews["articles"] if a["role"] == role]
@@ -200,6 +213,7 @@ def build_home_data(root: Path = ROOT) -> dict:
         "range": interviews.get("range", ""),
         "openings": openings,
         "updates": updates,
+        "focusStudy": focus,
         "businessChecked": business.get("checked", ""),
         "repoUrl": REPO_URL,
         "rawJobsUrl": RAW_JOBS_REPORT_URL,

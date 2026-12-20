@@ -1372,5 +1372,1073 @@
         }
       ]
     }
+  },
+  {
+    "id": "image-review-focus-1",
+    "title": "垂直问答的难例与拒答校准",
+    "summary": "垂直知识问答实习包含数据筛选、低秩微调和偏好对构建。",
+    "roles": [
+      "后训练"
+    ],
+    "partial_date": "发布于 09-18",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "垂直问答的难例与拒答校准",
+        "kind": "实习经历",
+        "work": "垂直知识问答实习包含数据筛选、低秩微调和偏好对构建。",
+        "pipeline": "清洗改写后筛难例，LoRA 对比训练，再用偏好对讨论回答边界。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "SFT",
+          "LoRA",
+          "DPO"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "如何分离数据收益和目标收益",
+            "detail": "固定基础模型与评测题，先对比原样本和难例增强，再只改变偏好目标。",
+            "alternative": "只做监督微调，保留相同难例比例。",
+            "validation": "准确率、格式、拒答与人工复核分别记录，避免靠多拒答刷高准确率。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "后训练": [
+        {
+          "project": 1,
+          "question": "怎样构造难例？",
+          "answer": "从相近概念、例外条款和证据缺失三个桶取样，每条保留可核实的依据。",
+          "followUp": "改写后如何防泄漏？",
+          "followUpAnswer": "先按知识条目和语义簇划分，再在训练簇内改写，近邻命中测试题就移除。"
+        },
+        {
+          "project": 1,
+          "question": "怎样做偏好对？",
+          "answer": "保持问题和证据不变，对比有依据的限定结论和缺条件的绝对回答。",
+          "followUp": "如何去掉文风偏好？",
+          "followUpAnswer": "平衡长短、格式和语气，让盲审者只评价事实与适用条件。"
+        },
+        {
+          "project": 1,
+          "question": "如何验收拒答？",
+          "answer": "有证据和无证据问题各建一组，分别报告误拒和无依据作答。",
+          "followUp": "模型只会说不知道呢？",
+          "followUpAnswer": "检查拒答样本占比，补入只需澄清一个条件即可回答的正例。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-2",
+    "title": "工具轨迹的监督、偏好与组采样",
+    "summary": "在可执行环境中处理工具调用轨迹，并尝试三种训练信号。",
+    "roles": [
+      "后训练"
+    ],
+    "partial_date": "发布于 12-17",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "工具轨迹的监督、偏好与组采样",
+        "kind": "其他经历",
+        "work": "在可执行环境中处理工具调用轨迹，并尝试三种训练信号。",
+        "pipeline": "AppWorld 执行校验、语法树去重、低秩监督训练、同状态偏好和组采样。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "AppWorld",
+          "AST",
+          "Qwen3",
+          "LoRA",
+          "DPO",
+          "GRPO"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "动作可执行不代表任务完成",
+            "detail": "从同一初始状态回放，检查目标变化及不允许的副作用。",
+            "alternative": "固定工具集合，只用成功示范训练。",
+            "validation": "固定工具可见范围，比较监督基线、偏好训练和组优化的成功率及每题调用次数。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "后训练": [
+        {
+          "project": 1,
+          "question": "语法树为什么能帮助去重？",
+          "answer": "结构归一能去掉格式差异，仍应保留决定业务语义的常量和参数顺序。",
+          "followUp": "两段代码结构不同却等价呢？",
+          "followUpAnswer": "在若干独立初态比较终态和副作用，不能只凭一次成功认定等价。"
+        },
+        {
+          "project": 1,
+          "question": "同状态偏好如何构造？",
+          "answer": "冻结任务、环境快照和已知信息，分叉执行两个候选动作，用后续任务结果定偏好。",
+          "followUp": "两条都完成呢？",
+          "followUpAnswer": "先比越权和冗余写入，只有差异可信才取舍，否则标平局。"
+        },
+        {
+          "project": 1,
+          "question": "如何评价动态工具检索？",
+          "answer": "以意图和依赖关系组织候选，比较全部工具、关键词召回和依赖补全。",
+          "followUp": "组采样为什么全败？",
+          "followUpAnswer": "先查正确工具是否进候选，再看格式和执行错误，奖励没有区分时别先调学习率。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-3",
+    "title": "视频分类与多源内容理解",
+    "summary": "用画面、语音和画面文字提取视频内容信号，服务分类、实体与互动预测。",
+    "roles": [
+      "视觉算法"
+    ],
+    "partial_date": "发布于 12-15",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "视频分类与多源内容理解",
+        "kind": "实习经历",
+        "work": "用画面、语音和画面文字提取视频内容信号，服务分类、实体与互动预测。",
+        "pipeline": "抽帧和转写后结合文字识别与模型理解，另有数据调度及分析组件。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "FFmpeg",
+          "ASR",
+          "OCR",
+          "Qwen",
+          "Kafka",
+          "Airflow",
+          "ClickHouse"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "三类证据需要共同时间基准",
+            "detail": "为每段保留起止时间，对齐附近帧和文字，避免拼接无关实体。",
+            "alternative": "单独使用均匀抽帧的画面。",
+            "validation": "按视频来源隔离，比较单帧、加语音、再加文字三档，观察字幕密集与静音子集。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "视觉算法": [
+        {
+          "project": 1,
+          "question": "短事件如何不漏？",
+          "answer": "均匀抽帧作基线，镜头变化或语音关键点附近加密。",
+          "followUp": "成本不增加怎么比？",
+          "followUpAnswer": "固定总帧数，分别报告短事件召回与平均视频延迟。"
+        },
+        {
+          "project": 1,
+          "question": "多源实体冲突怎么办？",
+          "answer": "先保留各自证据和时间，语音提到的人未必出现在画面。",
+          "followUp": "怎样设计负例？",
+          "followUpAnswer": "构造旁白与字幕指向不同实体的片段，检查模型是否错误合并。"
+        },
+        {
+          "project": 1,
+          "question": "互动预测怎样防泄漏？",
+          "answer": "只使用预测时点可得的内容和特征，标签取之后固定窗口。",
+          "followUp": "同片搬运怎么办？",
+          "followUpAnswer": "相似片段归簇后切分，另外报告新创作者上的结果。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-4",
+    "title": "带坐标的图文笔记检索",
+    "summary": "笔记图片转为带位置的文本，检索后保留可回看的引用与权限。",
+    "roles": [
+      "视觉算法"
+    ],
+    "partial_date": "发布于 12-13",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "带坐标的图文笔记检索",
+        "kind": "其他经历",
+        "work": "笔记图片转为带位置的文本，检索后保留可回看的引用与权限。",
+        "pipeline": "识别区域分段，关键词与向量并行召回，用名次融合并定位原图。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "PaddleOCR",
+          "ChromaDB",
+          "BGE",
+          "RRF"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "让引用落到原始区域",
+            "detail": "用文档版本、页号与框关联片段，重切分时更新位置索引。",
+            "alternative": "只用识别文本，不使用空间位置。",
+            "validation": "比较只检索识别文本和增加布局信息，检查引用命中与跨团队隔离。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "视觉算法": [
+        {
+          "project": 1,
+          "question": "如何验证坐标准确？",
+          "answer": "保存缩放和旋转变换，反投影到原始页面，抽样叠加核查。",
+          "followUp": "识别正确但指错位置呢？",
+          "followUpAnswer": "检查页版本、裁剪偏移与段落合并时的坐标变换。"
+        },
+        {
+          "project": 1,
+          "question": "两路检索如何兼顾？",
+          "answer": "编号和术语依赖精确词，改写问题依赖向量，按排名融合。",
+          "followUp": "怎么验证融合有效？",
+          "followUpAnswer": "分关键词与自然语言两组，比单路和融合的前几名证据覆盖。"
+        },
+        {
+          "project": 1,
+          "question": "权限在哪里检查？",
+          "answer": "候选召回先限定团队和文档权限，生成前复检引用。",
+          "followUp": "撤权后还有缓存呢？",
+          "followUpAnswer": "缓存键带权限版本，撤权触发失效，旧会话回读也重新授权。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-5",
+    "title": "多语音频清洗与语音指令训练",
+    "summary": "把多源语音样本统一到可训练格式，处理转写、噪声与说话人变化。",
+    "roles": [
+      "视觉算法"
+    ],
+    "partial_date": "编辑于 12-10",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "多语音频清洗与语音指令训练",
+        "kind": "其他经历",
+        "work": "把多源语音样本统一到可训练格式，处理转写、噪声与说话人变化。",
+        "pipeline": "统一协议，归一多语数字、日期与货币，筛选伪标签后用于语音模型微调。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "SpeechLLM",
+          "SFT",
+          "ASR"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "语义正确优先于字面一致",
+            "detail": "保留原始与规范文本两份，按语言与语境转换数字。",
+            "alternative": "先用人工标签训练，分离伪标签带来的影响。",
+            "validation": "用人工逐字转写子集对比筛选前后错误率，同时核对金额、时间和说话人归属。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "视觉算法": [
+        {
+          "project": 1,
+          "question": "日期歧义怎么处理？",
+          "answer": "结合语言地区和语境，不确定的保留候选并送复核。",
+          "followUp": "如何发现归一规则错？",
+          "followUpAnswer": "维护跨语言最小对照集，逐次修改后回放金额、年份和编号。"
+        },
+        {
+          "project": 1,
+          "question": "伪标签怎样筛？",
+          "answer": "按置信度、音文长度和多模型分歧排序，再分语言人工抽查。",
+          "followUp": "小语种被过滤太多呢？",
+          "followUpAnswer": "分语言校准阈值，分别看保留率和人工错误率。"
+        },
+        {
+          "project": 1,
+          "question": "说话人切换有什么影响？",
+          "answer": "切段若跨人，模型可能把甲的问题当成乙的答案。",
+          "followUp": "如何验证？",
+          "followUpAnswer": "对边界附近样本人工标说话人，比较固定切段与按发言切段后的归属错误。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-6",
+    "title": "多模型编程助手的并行工作区",
+    "summary": "跨模型适配工具调用，用独立工作区承载子任务并压缩长对话。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 12-18",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "多模型编程助手的并行工作区",
+        "kind": "其他经历",
+        "work": "跨模型适配工具调用，用独立工作区承载子任务并压缩长对话。",
+        "pipeline": "统一调用事件，以 JSONL 记录对话，子任务在独立工作区运行，工具经协议接入。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "JSONL",
+          "MCP",
+          "Git worktree"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "隔离代码变更与隔离进程不同",
+            "detail": "工作区可隔开文件改动，仍应限制进程权限和共用服务。",
+            "alternative": "单工作区顺序执行，各任务结束后清理变更。",
+            "validation": "让两个任务修改同一文件、同时重启，检查变更归属、恢复顺序与合并冲突。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "适配不同模型保留哪些字段？",
+          "answer": "统一事件类型、调用编号、参数、完成原因和错误，留下原协议版本。",
+          "followUp": "流式参数碎片怎么办？",
+          "followUpAnswer": "按编号积累到完整事件再解析，切勿用未完成参数执行。"
+        },
+        {
+          "project": 1,
+          "question": "压缩会丢什么？",
+          "answer": "最容易丢掉失败命令、未完成修改和约束。",
+          "followUp": "怎样测试？",
+          "followUpAnswer": "在压缩前后重放下一轮，对比修改文件集合与是否重复失败操作。"
+        },
+        {
+          "project": 1,
+          "question": "子任务如何合并？",
+          "answer": "固定基线提交，每个工作区回传差异和测试，再集中合并。",
+          "followUp": "单独都通过就够吗？",
+          "followUpAnswer": "合并后重跑跨模块回归，尤其检查依赖和配置冲突。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-7",
+    "title": "会话隔离与流式工具问答",
+    "summary": "文档问答结合会话记忆、异步任务和受控工具执行。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 12-17",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "会话隔离与流式工具问答",
+        "kind": "其他经历",
+        "work": "文档问答结合会话记忆、异步任务和受控工具执行。",
+        "pipeline": "按词元切文档并入库，按会话取上下文，工具结果以事件流回传。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "Java",
+          "Spring AI",
+          "PgVector",
+          "MCP",
+          "SSE"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "流式展示和业务执行分开",
+            "detail": "输出事件只承载进度，异步任务维护真实状态，连接中断不重复发起。",
+            "alternative": "短任务用同步请求，完成后一次返回。",
+            "validation": "覆盖双用户同名会话、浏览器重连、工具超时和重复提交。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "如何防止串会话？",
+          "answer": "按租户、用户和会话联合限定读写范围，工具权限随请求绑定。",
+          "followUp": "缓存也要隔离吗？",
+          "followUpAnswer": "是，权限版本进入缓存键，切换身份后旧引用再次校验。"
+        },
+        {
+          "project": 1,
+          "question": "分块为何按词元？",
+          "answer": "让检索片段与实际模型预算一致，给问题和回复预留空间。",
+          "followUp": "表格被切开怎么办？",
+          "followUpAnswer": "按语义边界回退并给分块补表头，评估跨行问题的召回。"
+        },
+        {
+          "project": 1,
+          "question": "断线重连怎么恢复？",
+          "answer": "事件带单调序号，客户端记录最后收到的位置，再连接时补读。",
+          "followUp": "补读也重跑工具吗？",
+          "followUpAnswer": "只回放事件，工具结果按调用号持久化，执行与展示解耦。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-8",
+    "title": "企业制度问答的权限与依据",
+    "summary": "制度检索先限制可访问范围，再混合召回并标注条文依据。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "编辑于 12-04",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "企业制度问答的权限与依据",
+        "kind": "其他经历",
+        "work": "制度检索先限制可访问范围，再混合召回并标注条文依据。",
+        "pipeline": "权限筛选后结合关键词与向量，用名次融合并运行自动化回归。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "BM25",
+          "BGE",
+          "RRF",
+          "pytest"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "检索命中不能代替授权",
+            "detail": "比较授权前置与只在回答末端过滤的风险，确保模型看不到无权片段。",
+            "alternative": "用授权范围内的关键词搜索作基线。",
+            "validation": "同问不同角色、制度换版、条款例外及无依据拒答纳入回归。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "权限变化如何马上生效？",
+          "answer": "实时授权限定候选，撤销后清缓存与旧索引引用。",
+          "followUp": "怎样证明没泄漏？",
+          "followUpAnswer": "用仅限某角色的虚拟条款测试其他账号，核查候选和最终答案。"
+        },
+        {
+          "project": 1,
+          "question": "制度编号为什么有用？",
+          "answer": "便于回查版本和适用范围，避免引用错误年份。",
+          "followUp": "同一编号新旧版并存呢？",
+          "followUpAnswer": "按生效期与问题时间选择，日期缺失时说明依据版本。"
+        },
+        {
+          "project": 1,
+          "question": "如何设计自动化回归？",
+          "answer": "为每问保存可用条款、禁止条款和应否拒答。",
+          "followUp": "表达变化会误判吗？",
+          "followUpAnswer": "先断言编号与权限，再对开放表述做语义复核。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-9",
+    "title": "运维平台的接口工具与状态恢复",
+    "summary": "社招近岗。把设施管理接口与文档检索接入助手，保留任务检查点。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 11-26",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "运维平台的接口工具与状态恢复",
+        "kind": "其他经历",
+        "work": "社招近岗。把设施管理接口与文档检索接入助手，保留任务检查点。",
+        "pipeline": "注册接口描述，检索和重排运维文档，结合缓存及数据库恢复状态。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "OpenAPI",
+          "pgvector",
+          "Redis",
+          "PostgreSQL"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "接口能被发现不代表可以执行",
+            "detail": "将读写权限、参数模式与确认步骤独立于接口文档维护。",
+            "alternative": "固定高频接口白名单，不动态注册。",
+            "validation": "通过接口换版、缓存清空与写入超时三类故障验证兼容性。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "接口太多如何选？",
+          "answer": "按业务对象和操作类型粗筛，再给出有区分性的必填参数。",
+          "followUp": "近似接口选错呢？",
+          "followUpAnswer": "建立同对象查询与变更的混淆集，变更类强制确认。"
+        },
+        {
+          "project": 1,
+          "question": "如何避免引用错设施？",
+          "answer": "先按设施标识与有效版本过滤，再做语义排序。",
+          "followUp": "同名设施如何处理？",
+          "followUpAnswer": "要求补充精确编号，不从文本相似度猜测业务实体。"
+        },
+        {
+          "project": 1,
+          "question": "恢复时信哪一份状态？",
+          "answer": "以持久记录的最新已确认版本为准，缓存只加速读取。",
+          "followUp": "外部写入状态未知呢？",
+          "followUpAnswer": "先按业务号查询，无法核实时暂停并交人工对账。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-10",
+    "title": "票据约束下的行程排程",
+    "summary": "从票据识别出发，把出发时间、交通和费用交给约束求解。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 11-23",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "票据约束下的行程排程",
+        "kind": "其他经历",
+        "work": "从票据识别出发，把出发时间、交通和费用交给约束求解。",
+        "pipeline": "状态图串接景点检索、路线计费、票据解析和排程，数据库保存进度。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "LangGraph",
+          "OCR",
+          "CP-SAT",
+          "MySQL"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "可行性与偏好分开求解",
+            "detail": "把已订票时刻设为硬条件，偏好景点作为优化目标，模型只负责解释。",
+            "alternative": "按时间顺序贪心插入活动。",
+            "validation": "同一行程比较贪心和求解器，检查票据冲突、总路程和无解解释。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "如何表示交通时间？",
+          "answer": "若先去甲再去乙，乙的开始时间不早于甲结束加转移耗时。",
+          "followUp": "高峰期怎么办？",
+          "followUpAnswer": "按出发时间段取不同耗时，并用延迟场景回放。"
+        },
+        {
+          "project": 1,
+          "question": "票据识别错怎么办？",
+          "answer": "保留原区域和置信度，日期、出发地等硬条件先核对。",
+          "followUp": "未确认能排吗？",
+          "followUpAnswer": "只生成标明假设的草案，禁止把猜测固化为已订事项。"
+        },
+        {
+          "project": 1,
+          "question": "无解时怎么解释？",
+          "answer": "定位相互冲突的时间窗与交通边，列可放宽项。",
+          "followUp": "用户删掉景点呢？",
+          "followUpAnswer": "更新状态版本，保留锁定行程，重算可变部分并验证全局可行。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-11",
+    "title": "旅行计划中的局部重排",
+    "summary": "行程遇到临时变化时，只更新受影响的节点，并模拟外部故障。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 11-03",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "旅行计划中的局部重排",
+        "kind": "其他经历",
+        "work": "行程遇到临时变化时，只更新受影响的节点，并模拟外部故障。",
+        "pipeline": "接入地图与交通工具，在预算和时间窗下调整计划，对比行动循环。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "Python",
+          "React",
+          "OpenAI SDK",
+          "ReAct"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "局部修改不等于局部验收",
+            "detail": "只重排受影响路段，随后重新核算全程费用和后续时间余量。",
+            "alternative": "每次从头规划，比较影响范围。",
+            "validation": "用闭馆、交通中断、服务超时测试行程可行率、改变次数和成本。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "变化怎样传播？",
+          "answer": "从失效节点沿时间和地点依赖向后检查，遇到足够缓冲时停止传播。",
+          "followUp": "预算超了呢？",
+          "followUpAnswer": "扩大调整范围，优先释放非必选开销，不能突破硬预算。"
+        },
+        {
+          "project": 1,
+          "question": "怎样公平比较两种方法？",
+          "answer": "固定地图快照、故障序列和调用预算，分别跑全量重规划与局部修复。",
+          "followUp": "哪项最容易漏？",
+          "followUpAnswer": "对用户已有安排的改动数量，单看可行率看不出打扰程度。"
+        },
+        {
+          "project": 1,
+          "question": "地图服务超时怎么做？",
+          "answer": "限次重试，只对有时间戳且足够新的缓存结果作临时估算。",
+          "followUp": "如何展示不确定？",
+          "followUpAnswer": "区分已确认路段和待核实路段，指出可能错过的后续安排。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-12",
+    "title": "跨页规则表与桌游问答",
+    "summary": "面向规则手册的多意图问答，处理跨页表格与例外条款。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 10-15",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "跨页规则表与桌游问答",
+        "kind": "其他经历",
+        "work": "面向规则手册的多意图问答，处理跨页表格与例外条款。",
+        "pipeline": "解析手册，父子分块，混合召回和重排，再按意图推进对话。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "MinerU",
+          "BM25",
+          "RRF",
+          "Ragas"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "短块检索与完整规则互补",
+            "detail": "用子段命中术语，再带回父段前提和例外。",
+            "alternative": "按固定长度切块，关闭父段回填。",
+            "validation": "按单条、跨页、规则冲突分组，分别测依据覆盖和最终裁定正确率。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "如何拼接跨页表？",
+          "answer": "检查列布局、标题和延续标识，保留每一行的页码。",
+          "followUp": "误拼如何发现？",
+          "followUpAnswer": "用相邻但属于不同章节的同形表格作为负例。"
+        },
+        {
+          "project": 1,
+          "question": "用户连续追问怎么办？",
+          "answer": "记录当前游戏版本、角色和阶段，识别追问是否继承这些条件。",
+          "followUp": "切换游戏时呢？",
+          "followUpAnswer": "清空不再适用的状态并重选规则库，避免串用旧规则。"
+        },
+        {
+          "project": 1,
+          "question": "自动评价可靠吗？",
+          "answer": "自动评价用于找证据不支持的回答，争议规则另请熟悉玩法的人裁定。",
+          "followUp": "如何验证重排收益？",
+          "followUpAnswer": "固定召回集合，统计重排前后包含例外条款的前几名比例。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-13",
+    "title": "充电设施的故障问答与报表",
+    "summary": "围绕巡检、故障与报表任务，建立混合检索和分层记忆。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "编辑于 09-19",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "充电设施的故障问答与报表",
+        "kind": "其他经历",
+        "work": "围绕巡检、故障与报表任务，建立混合检索和分层记忆。",
+        "pipeline": "服务分发任务、取回证据并推送进度，用标准问题集评检索。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "FastAPI",
+          "LangChain",
+          "SSE",
+          "Recall",
+          "MRR",
+          "nDCG"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "首个命中与全部依据是两个指标",
+            "detail": "单一故障码查询重视首个相关结果，多条件巡检重视相关证据覆盖。",
+            "alternative": "先用设备编号和关键词检索。",
+            "validation": "按设备和故障类型留出，比较关键词检索与混合检索，复核报告证据。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "巡检和报表如何分流？",
+          "answer": "识别单设备查询与批量统计所需参数，缺时间或设备范围先补问。",
+          "followUp": "同时要求两者呢？",
+          "followUpAnswer": "先生成统一证据集，再分别形成明细和汇总，并核对数量。"
+        },
+        {
+          "project": 1,
+          "question": "为什么同时看三种指标？",
+          "answer": "召回看找全，倒数排名看首次命中，折损增益考虑相关等级和位置。",
+          "followUp": "只有一个相关片段呢？",
+          "followUpAnswer": "重点看首个命中位置，同时报告未命中的占比。"
+        },
+        {
+          "project": 1,
+          "question": "旧故障记忆会误导吗？",
+          "answer": "设备历史只用于提出假设，结论需由当前记录支持。",
+          "followUp": "怎么测？",
+          "followUpAnswer": "构造故障恢复后出现不同告警的样例，检查引用时间和设备编号。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-14",
+    "title": "室内巡检研发任务的依赖编排",
+    "summary": "将巡检研发任务拆分为带依赖的步骤，结合文档检索和人工审批。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "编辑于 09-01",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "室内巡检研发任务的依赖编排",
+        "kind": "其他经历",
+        "work": "将巡检研发任务拆分为带依赖的步骤，结合文档检索和人工审批。",
+        "pipeline": "生成依赖、检测环、传播阻塞，状态图驱动工具调用与复核。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "LangGraph",
+          "ReAct",
+          "FastAPI",
+          "ROS2"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "执行前先验证依赖图",
+            "detail": "模型可提议步骤，程序验证前置任务和审批状态，避免错误顺序。",
+            "alternative": "固定审批流程，手工维护依赖。",
+            "validation": "制造循环依赖、前置失败及审批驳回，检查受阻节点和独立分支。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "如何找依赖环？",
+          "answer": "统计入度，反复移除入度零节点，剩余部分再深搜定位具体环。",
+          "followUp": "剩下的都在环里吗？",
+          "followUpAnswer": "未必，还可能是依赖环的下游，需区分根因与被阻塞节点。"
+        },
+        {
+          "project": 1,
+          "question": "审批后计划变了怎么办？",
+          "answer": "审批绑定动作参数和计划版本，实质内容改变就重新确认。",
+          "followUp": "如何恢复？",
+          "followUpAnswer": "从已确认检查点读取，只执行通过当前版本校验的待办。"
+        },
+        {
+          "project": 1,
+          "question": "文档如何避免版本混用？",
+          "answer": "按软件版本和模块筛选，再用关键词匹配接口名、向量匹配意图。",
+          "followUp": "怎么验证？",
+          "followUpAnswer": "准备旧版可用但新版废弃的接口题，要求引用正确版本。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-15",
+    "title": "工具执行审计与故障注入",
+    "summary": "编程助手持久记录工具执行状态，遇到未知结果时阻止盲目重试。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 12-11",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "工具执行审计与故障注入",
+        "kind": "其他经历",
+        "work": "编程助手持久记录工具执行状态，遇到未知结果时阻止盲目重试。",
+        "pipeline": "工具调用前后写事务日志，通过进程中断测试恢复行为。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "Python",
+          "SQLite",
+          "ReAct",
+          "MCP"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "本地提交不覆盖远端副作用",
+            "detail": "区分已登记、已发送、结果未知和已确认，不以进程退出判断动作失败。",
+            "alternative": "只记录最终任务状态，观察故障后丢失哪些信息。",
+            "validation": "分别在发出前、外部生效后和结果提交后中断，核查最终副作用次数。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "什么时候最危险？",
+          "answer": "外部已经生效但本地还未记录结果，此时无条件重试会重复写入。",
+          "followUp": "如何恢复？",
+          "followUpAnswer": "先按业务号查证，若服务不支持核验就保留未知并人工处理。"
+        },
+        {
+          "project": 1,
+          "question": "事务应包含什么？",
+          "answer": "同一事务记录状态转移和结果索引，网络调用放在事务外。",
+          "followUp": "为何不一直持锁？",
+          "followUpAnswer": "远端慢响应会阻塞本地写入，且锁无法回滚外部操作。"
+        },
+        {
+          "project": 1,
+          "question": "如何证明修复有效？",
+          "answer": "为每个中断点保存期望状态和动作次数，重复执行并核对。",
+          "followUp": "只测正常重启够吗？",
+          "followUpAnswer": "还应测试连续崩溃、重复通知和同一任务被两个恢复者竞争。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-16",
+    "title": "编程助手的双层状态与沙箱",
+    "summary": "在已有编程助手上拆分任务和工具状态，并引入执行隔离与检查点。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 12-16",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "编程助手的双层状态与沙箱",
+        "kind": "开源经历",
+        "work": "在已有编程助手上拆分任务和工具状态，并引入执行隔离与检查点。",
+        "pipeline": "工具运行在受限环境，独立工作区存放修改，数据库保存恢复进度。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "Bubblewrap",
+          "Git worktree",
+          "SQLite"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "文件隔离与权限边界要分别验收",
+            "detail": "工作区避免修改混杂，运行限制还要覆盖可见目录、写入和资源。",
+            "alternative": "串行运行且只做目录隔离，单独评估恢复能力。",
+            "validation": "比较开关隔离时的任务成功率、额外耗时及越界写入被拒情况。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "为什么需要两层状态？",
+          "answer": "任务可能仍待审批，但某个工具已经成功。独立记录可避免恢复时重跑已完成动作。",
+          "followUp": "两层矛盾怎么办？",
+          "followUpAnswer": "依据工具结果重建任务进度，用版本检查拒绝过期更新。"
+        },
+        {
+          "project": 1,
+          "question": "工作区能当沙箱吗？",
+          "answer": "工作区只隔开版本控制文件，进程仍可能访问宿主其他资源。",
+          "followUp": "如何验收？",
+          "followUpAnswer": "用授权测试目录和无害样例验证读写边界，再确认合法构建仍能完成。"
+        },
+        {
+          "project": 1,
+          "question": "开源二改怎样说明贡献？",
+          "answer": "固定上游版本，列出新增状态迁移、检查点和隔离配置，展示对照故障轨迹。",
+          "followUp": "怎样排除模型变化？",
+          "followUpAnswer": "使用相同模型和工具输入回放，独立开关三个改动。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-17",
+    "title": "生成式推荐的语义编号与候选解码",
+    "summary": "生成式推荐近岗。材料展示离散表示与候选生成，没有描述偏好对齐训练。",
+    "roles": [
+      "后训练"
+    ],
+    "partial_date": "发布于 12-01",
+    "anonymous_reviewed": true,
+    "projects": [
+      {
+        "name": "生成式推荐的语义编号与候选解码",
+        "kind": "其他经历",
+        "work": "生成式推荐近岗。材料展示离散表示与候选生成，没有描述偏好对齐训练。",
+        "pipeline": "残差聚类得到语义编号，结合长短期兴趣建模并用束搜索生成候选。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "残差KMeans",
+          "Transformer",
+          "Beam Search",
+          "NDCG",
+          "Recall"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "生成有效编号与排好顺序分别检查",
+            "detail": "限制解码到可用编号前缀，并区分编码冲突和排序失误。",
+            "alternative": "用传统向量近邻召回，比较生成候选的覆盖。",
+            "validation": "按时间留出交互，对照不同束宽的非法编号率、召回、排序和延迟。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "后训练": [
+        {
+          "project": 1,
+          "question": "语义编号怎么构造？",
+          "answer": "先聚类物品表示，再对剩余误差逐层聚类，顺次拼接簇编号。",
+          "followUp": "编号碰撞呢？",
+          "followUpAnswer": "统计同码物品数，对冲突加区分标记或在候选集内再排序。"
+        },
+        {
+          "project": 1,
+          "question": "为什么拆长短兴趣？",
+          "answer": "长期偏好提供稳定信号，短期行为解释当前意图。",
+          "followUp": "怎样验证？",
+          "followUpAnswer": "分别移除两类历史，按新用户和兴趣切换用户比较召回。"
+        },
+        {
+          "project": 1,
+          "question": "怎么延伸到后训练？",
+          "answer": "可以构造同一历史下的候选偏好对，先用曝光一致的样本验证排序。此为延伸方案。",
+          "followUp": "未点击是负例吗？",
+          "followUpAnswer": "未曝光不能当作明确负反馈，需区分位置偏差和真实不感兴趣。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-review-focus-18",
+    "title": "商品审核助手的规则与复核",
+    "summary": "以电商赛题为背景的个人审核项目。材料没有给出可复查的线上结果。",
+    "roles": [
+      "Agent 开发"
+    ],
+    "partial_date": "发布于 12-20",
+    "anonymous_reviewed": true,
+    "evidence_type": "mixed",
+    "projects": [
+      {
+        "name": "商品审核助手的规则与复核",
+        "kind": "个人项目",
+        "work": "以电商赛题为背景的个人审核项目。材料没有给出可复查的线上结果。",
+        "pipeline": "目标是辅助商品审核，模型、服务结构和评分细节未披露。",
+        "result": "材料未提供可独立核验的统一对照结果。下列实验为准备建议。",
+        "technologies": [
+          "商品审核",
+          "Agent"
+        ],
+        "decisions": [
+          {
+            "status": "inferred",
+            "topic": "先明确审核证据再谈模型选型",
+            "detail": "建议从规则匹配基线开始，歧义样本再进入模型判断，保留人工复核。",
+            "alternative": "先用纯规则与人工复核，测模型能解决多少歧义。",
+            "validation": "建议按违规类别统计漏判、误拦和人工处理量，不把赛题成绩当上线效果。"
+          }
+        ]
+      }
+    ],
+    "simulations": {
+      "Agent 开发": [
+        {
+          "project": 1,
+          "question": "如何定义审核输入输出？",
+          "answer": "建议输入商品描述和适用规则版本，输出风险类别、依据片段与是否需复核。",
+          "followUp": "证据不够时呢？",
+          "followUpAnswer": "给出缺失字段与待确认状态，避免用模型猜测替代事实。"
+        },
+        {
+          "project": 1,
+          "question": "规则与模型如何分工？",
+          "answer": "可枚举限制交给确定性校验，语义含混才交给模型，争议进人工。",
+          "followUp": "规则更新怎么办？",
+          "followUpAnswer": "版本化规则库，变更后回放受影响品类并比较拦截差异。"
+        },
+        {
+          "project": 1,
+          "question": "个人项目怎么补评测？",
+          "answer": "用公开允许使用的样例建立独立测试集，按商品族隔离。",
+          "followUp": "哪些结果可以写进简历？",
+          "followUpAnswer": "只写真实运行的样本量、评判口径和失败案例，注明离线条件。"
+        }
+      ]
+    }
   }
 ]

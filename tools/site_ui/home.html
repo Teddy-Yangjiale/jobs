@@ -15,18 +15,18 @@
 }
 
 #openings { scroll-margin-top: 80px; }
-#updates { scroll-margin-top:80px; }
-#updates summary { cursor:pointer; font-weight:700; line-height:1.6; }
-#updates p { line-height:1.65; margin:10px 0; }
+#updates, #focus { scroll-margin-top:80px; }
+:is(#updates,#focus) summary { cursor:pointer; font-weight:700; line-height:1.6; }
+:is(#updates,#focus) p { line-height:1.65; margin:10px 0; }
 .update-controls { display:flex; flex-wrap:wrap; gap:10px; }
 .update-controls select, .update-controls input { min-width:0; max-width:100%; padding:9px; border:1px solid var(--line); border-radius:9px; color:inherit; background:var(--surface); font:inherit; }
 .update-controls input { flex:1 1 210px; }
-#update-list { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); margin:12px 0; }
-#update-list article { border:1px solid var(--line); border-radius:14px; padding:16px; overflow-wrap:anywhere; display:flex; flex-direction:column; align-items:flex-start; }
-#update-list h3 { font-size:17px; margin:8px 0 0; }
-#update-list small { line-height:1.55; opacity:.82; }
-#update-list .role-card-links { margin-top:auto; padding-top:8px; }
-#update-more[hidden] { display:none; }
+:is(#update-list,#focus-list) { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); margin:12px 0; }
+:is(#update-list,#focus-list) article { border:1px solid var(--line); border-radius:14px; padding:16px; overflow-wrap:anywhere; display:flex; flex-direction:column; align-items:flex-start; }
+:is(#update-list,#focus-list) h3 { font-size:17px; margin:8px 0 0; }
+:is(#update-list,#focus-list) small { line-height:1.55; opacity:.82; }
+:is(#update-list,#focus-list) .role-card-links { margin-top:auto; padding-top:8px; }
+#update-more[hidden], #focus-more[hidden] { display:none; }
 #openings summary { cursor: pointer; font-weight: 700; line-height: 1.6; }
 #openings p { line-height: 1.7; margin: 8px 0; }
 #openings .jobs-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr)); }
@@ -475,7 +475,8 @@
         <p class="hero-sub">按「大类 → 领域分组 → 细分方向 → 资料视角」四级组织。先定位目标方向，再切换面经地图、匿名简历项目库或岗位 JD，所有页面均支持离线阅读。</p>
       </div>
       <div class="hero-quick">
-        <a class="btn btn-primary" href="#updates" id="update-link">A 类 · 本期新增</a>
+        <a class="btn btn-primary" href="#focus">面经与简历精读</a>
+        <a class="btn" href="#updates" id="update-link">A 类 · 上一批</a>
         <a class="btn" href="#openings">A 类 · 近期招聘</a>
         <a class="btn btn-primary" href="interview-map.html">A 类 · 技术面经</a>
         <a class="btn btn-soft" href="resume-projects.html">A 类 · 简历项目</a>
@@ -485,6 +486,22 @@
     <div id="kpi-grid" class="kpi-grid" aria-label="站点数据概览"></div>
   </section>
 
+  <details class="hero" id="focus">
+    <summary>面经与简历精读 · 后训练 / 多模态 / Agent 开发</summary>
+    <p>12 月 21 日核读 · 64 篇面经与题单，530 组问答，18 份简历。另列 4 篇面试发生在 9 月前的历史参考。按原帖可见内容转述，相关追问有合并，页面时间不代表面试时间。口述示例、同类题讲解和项目模拟题由本站编写。</p>
+    <div class="update-controls">
+      <select id="focus-role" aria-label="精读方向">
+        <option value="">全部方向</option><option value="post">后训练</option><option value="vision">多模态 / 视觉</option><option value="agent">Agent 开发</option>
+      </select>
+      <select id="focus-type" aria-label="精读资料类型">
+        <option value="">本期面经与简历</option><option value="interviews">只看面经与题单</option><option value="resumes">只看简历项目</option><option value="history">历史参考</option>
+      </select>
+      <input type="search" id="focus-query" placeholder="搜公司、题目或技术" aria-label="搜索精读内容">
+    </div>
+    <p id="focus-count" role="status"></p>
+    <div id="focus-list"></div>
+    <button type="button" class="btn" id="focus-more">加载更多</button>
+  </details>
   <details class="hero" id="updates">
     <summary id="update-summary">A 类 · 本期新增</summary>
     <p>按小红书原帖去重，选题转述。面经含本站参考回答，项目含模拟追问。招聘只核读帖子，未核实剩余名额。日期以页面显示为准，未标年份的按本轮时间窗口整理。</p>
@@ -573,9 +590,50 @@ const items = [
   ...jobs.filter(j=>j.post.startsWith('case-wave-')).map(j=>({...j,type:'招聘'}))
 ];
 $('update-link').textContent += ' '+items.length+' 篇';
-$('update-summary').textContent = '12 月 21 日 · A 类新增 '+items.length+' 篇';
+$('update-summary').textContent = '12 月 21 日 · 上一批招聘、面经与项目 '+items.length+' 篇';
 let visibleUpdates = 9;
 const updateTopics={post:'后训练',vision:'视觉算法',agent:'Agent 开发'};
+const focusItems = [
+  ...data.focusStudy.interviews.map(x=>({...x,kind:x.history?'history':'interviews',url:'interview-map.html#post='+x.id})),
+  ...data.focusStudy.projects.map(x=>({...x,kind:'resumes',url:'resume-projects.html#case='+x.id+'&role='+encodeURIComponent(x.roles[0])}))
+];
+let focusLimit=9;
+function renderFocus(){
+  const role=updateTopics[$('focus-role').value], kind=$('focus-type').value, query=$('focus-query').value.trim().toLowerCase();
+  const matches=focusItems.filter(x=>(!role || x.roles.includes(role)) &&
+    (kind?x.kind===kind:!x.history) && [x.title,x.text,x.meta,x.search,...x.roles].join(' ').toLowerCase().includes(query));
+  const projects=matches.filter(x=>x.kind==='resumes').length;
+  $('focus-count').textContent=matches.length ? '面经与题单 '+(matches.length-projects)+' · 简历 '+projects+
+    '　已显示 '+Math.min(focusLimit,matches.length)+' / '+matches.length : '没有符合条件的资料';
+  $('focus-list').replaceChildren(...matches.slice(0,focusLimit).map(x=>{
+    const card=el('article'), links=el('div','role-card-links'), project=x.kind==='resumes';
+    links.append(linkEl(x.url,'card-link',project?'项目拆解与模拟题 →':'逐题练习 →'));
+    card.append(el('small','',(project?'简历':'面经')+' · '+x.roles[0]+' · '+x.meta),el('h3','',x.title),el('p','',x.text),links);
+    return card;
+  }));
+  $('focus-more').hidden=focusLimit>=matches.length;
+}
+function openFocus(){
+  if(!/^#focus(?:-|$)/.test(location.hash))return;
+  const keys=location.hash.split('-').slice(1);
+  $('focus-role').value=keys.find(k=>Object.hasOwn(updateTopics,k))||'';
+  $('focus-type').value=keys.find(k=>['history','resumes','interviews'].includes(k))||'';
+  $('focus-query').value='';
+  focusLimit=9;
+  renderFocus();
+  $('focus').open=true;
+  $('focus').scrollIntoView({block:'start'});
+}
+for(const id of ['focus-role','focus-type','focus-query']) $(id).oninput=()=>{
+  focusLimit=9;
+  history.replaceState(null,'',['#focus',$('focus-role').value,$('focus-type').value].filter(Boolean).join('-'));
+  renderFocus();
+};
+$('focus-more').onclick=()=>{focusLimit+=9;renderFocus()};
+document.querySelector('a[href="#focus"]').addEventListener('click',()=>{$('focus').open=true});
+window.addEventListener('hashchange',openFocus);
+renderFocus();
+openFocus();
 const crossTopics={
   'image-review-wave-1':['后训练'],'image-review-wave-3':['后训练'],
   'image-review-wave-11':['视觉算法'],'image-review-wave-4':['视觉算法'],

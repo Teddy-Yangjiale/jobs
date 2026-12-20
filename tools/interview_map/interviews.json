@@ -25904,6 +25904,6113 @@
           "paraphrase": 15
         }
       }
+    },
+    {
+      "id": "case-focus-1",
+      "role": "后训练",
+      "company": "Kimi",
+      "stage": "二面",
+      "level": "届别未明",
+      "title": "后训练 · 多轮环境、编程验证器与记忆",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-04（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 首图可读题单 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "过程分和结果分怎么配？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "多轮用户模拟器怎样搭？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "编程智能体的验证器怎么做？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "多轮摘要何时做，怎么累积？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "长期记忆如何写入、取回、遗忘？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "如何评估压缩带来的信息损失？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "误调用和漏调用怎么分别优化？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "上线看哪些核心指标？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "哪些环节必须留给人？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_image",
+        "before": 0,
+        "new": 9,
+        "shortlist": [
+          1,
+          5,
+          9
+        ],
+        "counts": {
+          "paraphrase": 8,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-2",
+      "role": "后训练",
+      "company": "未具名团队",
+      "stage": "秋招合记",
+      "level": "近岗参考",
+      "title": "后训练 · 长程任务与数据构造",
+      "date": "2026-09",
+      "dateLabel": "页面显示 09-28（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 首图可读题单 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "压缩打断连续轨迹，分段后如何分奖励？",
+          "round": "秋招合记",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "多路径、多种等价工具，成功但绕路怎么评分？",
+          "round": "秋招合记",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "用户会追问和改目标，环境如何设计？",
+          "round": "秋招合记",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "好的模拟用户怎么定义，难在哪里？",
+          "round": "秋招合记",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 5,
+          "text": "只训末轮、全轮、交互式多轮如何选？",
+          "round": "秋招合记",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "如何合成和质检 128K 到 256K 的工具轨迹？",
+          "round": "秋招合记",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "仓库修复、深度研究、任务拼接各有什么缺陷？",
+          "round": "秋招合记",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "怎样避免依靠记忆或联网拿到仓库答案？",
+          "round": "秋招合记",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 9,
+          "text": "合成问题怎么证明真实且有难度？",
+          "round": "秋招合记",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "深度研究任务怎样增加复杂度和反直觉性？",
+          "round": "秋招合记",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_image",
+        "before": 0,
+        "new": 10,
+        "shortlist": [
+          1,
+          5,
+          10
+        ],
+        "counts": {
+          "paraphrase": 6,
+          "followup": 4
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-3",
+      "role": "后训练",
+      "company": "腾讯",
+      "stage": "一面、二面 · 9 月匿名投稿",
+      "level": "届别未明",
+      "title": "后训练 · 注意力实现与组相对训练",
+      "date": "2026-09",
+      "dateLabel": "页面显示 09-24（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "缩放点积注意力原理？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "分头后为何交换第 1、2 维？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "拼头后为何用 contiguous？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "ReAct 怎样工作？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "多轮工具 RL 的损失怎么设计？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "每次调用后算还是等完整采样？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "Agent 与普通语言模型如何区别评估？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "多轮强化学习相比单轮难在哪？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "GRPO 损失设计有什么问题？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "GSPO 怎样改？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 11,
+          "text": "如何判断 Qwen3.5 9B 有无 Agent 能力？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "在线策略蒸馏是什么？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 13,
+          "text": "损失怎么写，为何常选反向 KL？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 14,
+          "text": "手写多头注意力要注意哪里？",
+          "round": "一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 15,
+          "text": "多工具 SFT 训练什么？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 16,
+          "text": "终局奖励怎样取得？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 17,
+          "text": "裁判需要看到工具观察吗？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 18,
+          "text": "参数出错但最终答对怎么评？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 19,
+          "text": "工具等待和批处理怎样优化？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 20,
+          "text": "多工具环境是否自建，如何接入训练？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 21,
+          "text": "已有框架为什么还自己写循环？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 22,
+          "text": "主智能体和子智能体怎样分工？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 23,
+          "text": "模型、知识、工具和路由各贡献多少？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 24,
+          "text": "坏版本如何定位环节？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 25,
+          "text": "怎样区分数据库、工具和模型耗时？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 26,
+          "text": "单智能体怎么降延迟？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 27,
+          "text": "交付后如何维护监控？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 27,
+        "shortlist": [
+          1,
+          14,
+          27
+        ],
+        "counts": {
+          "paraphrase": 17,
+          "followup": 10
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-4",
+      "role": "后训练",
+      "company": "同花顺",
+      "stage": "实习一面、HR 面",
+      "level": "明确实习",
+      "title": "后训练 · 搜索词质量与过程奖励",
+      "date": "2026-09",
+      "dateLabel": "页面编辑于 09-24（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "为什么做搜索智能体，三个痛点是什么？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "循环和保护条件如何设计？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "怎样训练过程奖励模型，把大裁判压到小模型？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "过程模型判什么，怎么证明可靠？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 5,
+          "text": "监督数据如何合成，教师怎么选？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "基准、总数据量和训练测试规模怎么报？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "查询偏好对怎样构造？",
+          "round": "实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "查询变好但答案准确率提升有限，为什么？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 9,
+          "text": "为什么再做 GRPO？",
+          "round": "实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "过程分怎么进入 GRPO，如何配权？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 11,
+          "text": "怎样重算优势，更新哪些 token？",
+          "round": "实习一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 12,
+          "text": "准确率、重复搜索率和步数变化怎么报告？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 13,
+          "text": "上百轮编程或工作任务怎么处理，窗口满了怎么办？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "长程训练最应关注什么？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 15,
+          "text": "训练各阶段如何分配资源？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 16,
+          "text": "多模态项目的背景和结果怎么讲？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 17,
+          "text": "怎样用编码助手做科研？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 18,
+          "text": "对实习有什么期望，何时到岗、能做多久？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 19,
+          "text": "项目自己提出还是导师安排？",
+          "round": "HR面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 20,
+          "text": "怎么筛论文并复现？",
+          "round": "HR面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 21,
+          "text": "为什么之前没有大厂实习，目前还有哪些意向？",
+          "round": "HR面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 22,
+          "text": "为何集中投智能体后训练，职业规划如何？",
+          "round": "HR面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 23,
+          "text": "了解问财吗，怎么看金融 Agent，有投资经验吗？",
+          "round": "HR面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 24,
+          "text": "到岗和实习周期能否确定？",
+          "round": "HR面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 24,
+        "shortlist": [
+          1,
+          12,
+          24
+        ],
+        "counts": {
+          "paraphrase": 16,
+          "followup": 8
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-5",
+      "role": "后训练",
+      "company": "腾讯元宝",
+      "stage": "一面、二面",
+      "level": "届别未明",
+      "title": "后训练 · 多教师路由和压缩轨迹",
+      "date": "2026-12",
+      "dateLabel": "页面相对时间折算约 12-15（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "多轮任务为什么按轮切换教师？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "训推概率比掩码怎么设，差异过大怎么办？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "各域为什么一比一，配额怎么定？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "估信号筛题等同于 GRPO 过滤全对全错吗？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "有验证器为何还计算概率，不直接采样过滤？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 6,
+          "text": "只用初始 SFT 模型筛一次可行吗？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "重复调用如何分别从 SFT 与 RL 处理？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "除了重复调用还监控哪些奖励投机？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 9,
+          "text": "蒸馏是否改变工具触发率和输出长度？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "按轮换教师多慢，前缀复用会怎样？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "专家总数、激活数和架构怎么核实？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "负载看每层还是整网？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 13,
+          "text": "只有 30 题的 AIME 跑几次，如何解释波动？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "混合 RL 与多教师合版如何取舍？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 15,
+          "text": "六个训练领域以外怎么测泛化？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 16,
+          "text": "手写 GRPO 损失，优势除不除标准差？",
+          "round": "一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 17,
+          "text": "整批只更新一次，重要性比率还有用吗？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 18,
+          "text": "k2 大而 k1 小怎么解释？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 19,
+          "text": "剔除的提示还会有价值吗，要全量重估吗？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 20,
+          "text": "教师看到全集还是子集，前缀偏移如何校准？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 21,
+          "text": "学生有没有超过教师，怎么证明？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 22,
+          "text": "为什么选反向 KL，怎么和正向比较？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 23,
+          "text": "学生分布漂移很大怎么调？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 24,
+          "text": "不同教师风格会干扰吗，难打分的情况怎么处理？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 25,
+          "text": "交付通用基座还是下游模型有何区别？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 26,
+          "text": "何时触发压缩，工具边界是什么？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 27,
+          "text": "SFT 与 RL 分别怎样处理压缩轨迹？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 28,
+          "text": "压缩后才有验收分，怎样传给早期步骤？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 28,
+        "shortlist": [
+          1,
+          14,
+          28
+        ],
+        "counts": {
+          "paraphrase": 18,
+          "followup": 10
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-6",
+      "role": "后训练",
+      "company": "华为（据主管面表述）",
+      "stage": "一面、二面、主管面",
+      "level": "届别未明",
+      "title": "后训练 · 消融设计与推理约束",
+      "date": "2026-11",
+      "dateLabel": "页面编辑于 11-20（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "实习背景、数据处理和训练链路怎么讲？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "消融里每种算法解决什么？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "不能训练时如何约束模型行为？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "PDF 解析怎么用多模态，为什么选这些工具？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "手写括号匹配？",
+          "round": "一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "经典 RLHF 三阶段是什么？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "GRPO 优势的局限，DAPO 和 GSPO 改在哪里？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "PPO 的 KL 和 clip 有何区别？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "评测异常后怎么证明是训练问题？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "奖励下降、截断异常与评测集如何处理？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 11,
+          "text": "手写最大子数组和？",
+          "round": "二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "跨学科合作怎么定目标，指标不高怎么办？",
+          "round": "主管面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 13,
+          "text": "如何面对分歧、压力与尚未解决的挫折？",
+          "round": "主管面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 14,
+          "text": "工作偏好、华为优先级与地点怎么答？",
+          "round": "主管面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 14,
+        "shortlist": [
+          1,
+          7,
+          14
+        ],
+        "counts": {
+          "paraphrase": 11,
+          "followup": 3
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-7",
+      "role": "后训练",
+      "company": "荣耀",
+      "stage": "实习近岗·公开面经综合整理",
+      "level": "近岗参考",
+      "title": "后训练 · 低秩训练与算法基础",
+      "date": "2026-10",
+      "dateLabel": "页面显示 10-14（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "作者综合整理公开面经，不能据此认定为同一场面试。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "项目难点、输入格式与基线如何交代？",
+          "round": "实习近岗",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "为什么用 7B 而不选更小模型？",
+          "round": "实习近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "LoRA 的秩和缩放如何定？",
+          "round": "实习近岗",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "监督数据怎样做，为什么还需要 RL？",
+          "round": "实习近岗",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "手机助手里的状态、动作和逐步奖励如何定义？",
+          "round": "实习近岗",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "比起 PPO 有何代价，一组全对或全错怎么办？",
+          "round": "实习近岗",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "如何证明效果来自方法，推理模型复现要看什么？",
+          "round": "实习近岗",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 7
+        },
+        "note": "该帖为题单或综合整理，按备考资料使用，未独立确认面试场次。"
+      }
+    },
+    {
+      "id": "case-focus-8",
+      "role": "后训练",
+      "company": "字节跳动",
+      "stage": "Agent RL 一面",
+      "level": "届别未明",
+      "title": "后训练 · 评分细则、模型合版与训推对齐",
+      "date": "2026-09",
+      "dateLabel": "页面显示 09-18（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "Rubric RL 怎么落地？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "基座怎么合版，多教师蒸馏的工程瓶颈是什么？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "在线蒸馏有哪些目标变体？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "训推不一致从哪来，怎么排查？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "怎么避免奖励鼓励冗长回答？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 5,
+        "shortlist": [
+          1,
+          3,
+          5
+        ],
+        "counts": {
+          "paraphrase": 4,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-9",
+      "role": "视觉算法",
+      "company": "阿里淘天",
+      "stage": "秋招一面、二面",
+      "level": "近岗参考",
+      "title": "视觉算法 · 图文模型与注意力",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-04（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "手写多头注意力，残差在哪里，为什么加？",
+          "round": "秋招一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "项目是不是表征学习，解决什么业务问题？",
+          "round": "秋招一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "输入是图还是视频，样本怎样配对，时长和采样如何定？",
+          "round": "秋招一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "效果来自理论机制还是堆算力？",
+          "round": "秋招一面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 5,
+          "text": "跨注意力在项目中做什么？",
+          "round": "秋招一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "DDP 与 FSDP 的流程和占用，7B 全参要多少显存？",
+          "round": "秋招一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "VAE 目标怎么推导和实现？",
+          "round": "秋招一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "最有深度的项目怎么讲，自动召回和标注提示怎样设计？",
+          "round": "秋招二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "多个模型打标怎么判断质量？",
+          "round": "秋招二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "数据分几类、抽样比例怎么定？",
+          "round": "秋招二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 11,
+          "text": "如何从 SFT 切到 DAPO，提升与投机怎样验证？",
+          "round": "秋招二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "部署怎么做负载均衡？",
+          "round": "秋招二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 13,
+          "text": "再解释全分片的通信？",
+          "round": "秋招二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "DPO、PPO、GRPO、DAPO 怎么选，DPO 胜在哪里？",
+          "round": "秋招二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 15,
+          "text": "手写交叉熵与稳定 softmax？",
+          "round": "秋招二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 15,
+        "shortlist": [
+          1,
+          8,
+          15
+        ],
+        "counts": {
+          "paraphrase": 13,
+          "followup": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-10",
+      "role": "视觉算法",
+      "company": "未具名海外业务团队",
+      "stage": "实习面试",
+      "level": "明确实习",
+      "title": "视觉算法 · 多模态审核和下游验收",
+      "date": "2026-09",
+      "dateLabel": "页面编辑于 09-18（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "多模态模型最终怎样进入业务？",
+          "round": "实习面试",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "图文视频如何采样去重，描述从哪里来？",
+          "round": "实习面试",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "微调后通用能力为何下降，还会更爱推理或幻觉？",
+          "round": "实习面试",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "如何用模型裁判评测？",
+          "round": "实习面试",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "为什么不用分类、目标检测和时序规则？",
+          "round": "实习面试",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "视频裁剪抽帧如何标注，注意力容易出什么问题？",
+          "round": "实习面试",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "精准率召回率在分布变化下代表什么？",
+          "round": "实习面试",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "蒸馏如何处理不同模态相关性？",
+          "round": "实习面试",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "手写二叉树最近公共祖先？",
+          "round": "实习面试",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 9,
+        "shortlist": [
+          1,
+          5,
+          9
+        ],
+        "counts": {
+          "paraphrase": 8,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-11",
+      "role": "视觉算法",
+      "company": "百度",
+      "stage": "一二面合记",
+      "level": "届别未明",
+      "title": "视觉算法 · 视频片段合并与多模态项目",
+      "date": "2026-10",
+      "dateLabel": "页面显示 10-31（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "实习内容、架构选型与可落地场景怎么说？",
+          "round": "一二面合记",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "一亿样本如何筛到四千万？",
+          "round": "一二面合记",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "融合部分的 Q、K、V 来自哪里？",
+          "round": "一二面合记",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "在线蒸馏为什么可能超过原基座？",
+          "round": "一二面合记",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "一致投票覆盖得了难样本吗，比例怎么算？",
+          "round": "一二面合记",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "哪些数据需要补，人工与合成怎么取舍？",
+          "round": "一二面合记",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "全量训练还是轻量微调，要多少卡？",
+          "round": "一二面合记",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "模型判断错误怎么兜底？",
+          "round": "一二面合记",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "解码嵌套重复字符串？",
+          "round": "一面手写",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "视频帧先选分数最高的 k 个，再按最小间隔合并返回片段，如何实现？",
+          "round": "二面手写",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 10,
+        "shortlist": [
+          1,
+          5,
+          10
+        ],
+        "counts": {
+          "paraphrase": 9,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-12",
+      "role": "视觉算法",
+      "company": "抖音",
+      "stage": "内容理解实习一面",
+      "level": "明确实习",
+      "title": "视觉算法 · 内容理解与最小路径和",
+      "date": "2026-09",
+      "dateLabel": "页面显示 09-25（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何介绍自己的项目并迁移到实际场景？",
+          "round": "内容理解实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "手写第 64 题最小路径和？",
+          "round": "内容理解实习一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-13",
+      "role": "视觉算法",
+      "company": "自变量机器人",
+      "stage": "10月19日一面",
+      "level": "届别未明",
+      "title": "视觉算法 · 语音训练与多头注意力",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-12（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "做过哪些语音训练和智能体工作？",
+          "round": "10月19日一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "手写多头注意力？",
+          "round": "10月19日一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-14",
+      "role": "Agent 开发",
+      "company": "字节跳动",
+      "stage": "评测一面",
+      "level": "届别未明",
+      "title": "Agent 开发 · 推理快路径与错因定位",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-09（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "首个项目优化了什么，快路径怎么看收益？",
+          "round": "评测一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "在开源项目上加了什么，EventBus、LangGraph 如何分工？",
+          "round": "评测一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "SM-2 是什么，如何动态调难度？",
+          "round": "评测一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "怎么管理 Agent 记忆？",
+          "round": "评测一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "MCP、Skill 怎么区分，怎么体现 AI 原生开发？",
+          "round": "评测一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "最长无重复子串？",
+          "round": "评测一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "设计能排查当前系统故障的 Agent？",
+          "round": "评测一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 7
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-15",
+      "role": "后训练",
+      "company": "未披露",
+      "stage": "实习业务面·学员转述",
+      "level": "明确实习",
+      "title": "后训练 · 从意图分桶到裁判校准",
+      "date": "2026-12",
+      "dateLabel": "页面相对时间折算约 12-20（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "怎么评估智能体端到端效果？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "为什么不同意图分开测？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "有标准答案时怎么判？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "开放式长答案怎么测？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "模型裁判有哪些缺陷？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "为何偏长？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "只改裁判提示够吗？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "为什么用评分细则作奖励？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "细则如何生成？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "逐题还是通用？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 11,
+          "text": "怎么定权重？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 12,
+          "text": "一次评完还是逐项？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 13,
+          "text": "答案正确但不同于参考怎么办？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "如何避免过拟合参考答案？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 15,
+          "text": "只看终局能判好吗？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 16,
+          "text": "如何测裁判准确性？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 17,
+          "text": "怎么算人机一致率？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 18,
+          "text": "低一致从哪里排查？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 19,
+          "text": "误判对 SFT 和 RL 有什么差别？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 20,
+          "text": "高一致率一定可靠吗？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 21,
+          "text": "细则需要独立测试吗？",
+          "round": "实习业务面·学员转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 22,
+          "text": "如何继续优化整套评测？",
+          "round": "实习业务面·学员转述",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 22,
+        "shortlist": [
+          1,
+          11,
+          22
+        ],
+        "counts": {
+          "paraphrase": 13,
+          "followup": 9
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-16",
+      "role": "Agent 开发",
+      "company": "多家中小企业",
+      "stage": "合集·轮次未拆",
+      "level": "届别未明",
+      "title": "Agent 开发 · 自研循环与行业落地",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-06（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "为什么自写循环，三类范式怎么选？",
+          "round": "合集·轮次未拆",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "长短记忆怎么组织，溢出及冷热缓存怎么处理？",
+          "round": "合集·轮次未拆",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "何时从监督训练切到强化，全零怎么办？",
+          "round": "合集·轮次未拆",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "微调后如何解决训推差异？",
+          "round": "合集·轮次未拆",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "教师太强学不动，如何看在线自蒸馏？",
+          "round": "合集·轮次未拆",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "PPO、DPO、GRPO、Dr.GRPO 怎么选，分数挤在一起怎么办？",
+          "round": "合集·轮次未拆",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "低秩更新为何有效？",
+          "round": "合集·轮次未拆",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "Qwen3 向量模型和重排与 BERT 有何区别？",
+          "round": "合集·轮次未拆",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "vLLM 怎样提速？",
+          "round": "合集·轮次未拆",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "行业应用如何平衡隐私与成本，壁垒在哪里？",
+          "round": "合集·轮次未拆",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 10,
+        "shortlist": [
+          1,
+          5,
+          10
+        ],
+        "counts": {
+          "paraphrase": 10
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-17",
+      "role": "后训练",
+      "company": "京东",
+      "stage": "风控实习一面·近岗",
+      "level": "近岗参考",
+      "title": "后训练 · 风控近岗的低秩初始化与数据设计",
+      "date": "2026-12",
+      "dateLabel": "页面编辑于 12-04（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "科研论文的数据、模型与任务如何快速讲清？",
+          "round": "风控实习一面·近岗",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "Agentic RL 与 SFT 数据、奖励、评测怎么衔接？",
+          "round": "风控实习一面·近岗",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "LoRA 公式及 A、B 怎么初始化，为何置零？",
+          "round": "风控实习一面·近岗",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 3,
+        "shortlist": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "paraphrase": 3
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-18",
+      "role": "后训练",
+      "company": "未披露",
+      "stage": "技术面·轮次未明",
+      "level": "届别未明",
+      "title": "后训练 · 在线蒸馏的梯度与混训",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-04（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "为什么用优势代替全词表 KL？",
+          "round": "技术面·轮次未明",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "两者梯度期望一致吗？",
+          "round": "技术面·轮次未明",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "无偏估计的定义和条件？",
+          "round": "技术面·轮次未明",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "轨迹平均与词元平均的稳定性区别？",
+          "round": "技术面·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "在线蒸馏需要 PPO 裁剪吗？",
+          "round": "技术面·轮次未明",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "专家负载需要平衡吗？",
+          "round": "技术面·轮次未明",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "最终反传损失具体有哪些？",
+          "round": "技术面·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "多教师蒸馏和混合强化只差奖励吗？",
+          "round": "技术面·轮次未明",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "先后分域训练与联合训练如何取舍？",
+          "round": "技术面·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 9,
+        "shortlist": [
+          1,
+          5,
+          9
+        ],
+        "counts": {
+          "paraphrase": 5,
+          "followup": 4
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-19",
+      "role": "Agent 开发",
+      "company": "腾讯",
+      "stage": "11 月三轮 · 匿名投稿",
+      "level": "届别未明",
+      "title": "Agent 开发 · 三轮从缓存到商业价值",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-27（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "ReAct、先规划再执行、反思怎么选？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "为什么不用现成框架？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "为什么不用检索或小模型替代压缩？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "如何讲上下文压缩层级和触发时机？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 5,
+          "text": "删除中间内容为何还可能命中缓存？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 6,
+          "text": "为何先做 MicroCompact 再做 AutoCompact？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "向量和重排如何训练与推理，和 BERT 有何不同？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "低秩更新如何前向、反传？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "vLLM 推理怎么加速？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "手写多头注意力？",
+          "round": "11月4日一面·匿名投稿",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "为什么先 SFT，何时转 RL？",
+          "round": "11月10日二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "基座全零怎么规划？",
+          "round": "11月10日二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 13,
+          "text": "教师全上下文，学生只有摘要会怎样？",
+          "round": "11月10日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "闭源教师太强，OPSD 怎么缓解？",
+          "round": "11月10日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 15,
+          "text": "PPO 四个角色谁更新？",
+          "round": "11月10日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 16,
+          "text": "何时选 Dr.GRPO，解决什么偏置？",
+          "round": "11月10日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 17,
+          "text": "奖励太集中怎么办？",
+          "round": "11月10日二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 18,
+          "text": "遇到技术难题如何处理？",
+          "round": "11月13日三面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 19,
+          "text": "技术价值和商业价值如何衡量？",
+          "round": "11月13日三面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 20,
+          "text": "垂直行业有哪些卡点？",
+          "round": "11月13日三面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 21,
+          "text": "基座增强后行业 Agent 的优势在哪里？",
+          "round": "11月13日三面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 21,
+        "shortlist": [
+          1,
+          11,
+          21
+        ],
+        "counts": {
+          "paraphrase": 16,
+          "followup": 5
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-20",
+      "role": "后训练",
+      "company": "MiniMax",
+      "stage": "11月27日二面",
+      "level": "届别未明",
+      "title": "后训练 · 训练并行与线上掉点",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-27（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "64 张 A100 训 70B 如何选并行与推翻初案？",
+          "round": "11月27日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "ZeRO-3 长序列为何骤慢？",
+          "round": "11月27日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "慢节点放大环形通信尾延迟怎么办？",
+          "round": "11月27日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "熵降、奖励和 KL 同涨怎么归因？",
+          "round": "11月27日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "噪声、长度偏置与偏移下怎么修偏好对？",
+          "round": "11月27日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "怎么区分奖励欠拟合、过拟合与投机？",
+          "round": "11月27日二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "10B 对话 P99 超标怎么调？",
+          "round": "11月27日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "怎样做块大小和批量联合实验？",
+          "round": "11月27日二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 9,
+          "text": "Transformer 到 LLaMA 的改动如何消融？",
+          "round": "11月27日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "如何区分路由、数据、容量与均衡项引发的偏载？",
+          "round": "11月27日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "后训练离线上涨线上不涨怎么查？",
+          "round": "11月27日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "两周只训一轮怎样提升复杂格式遵循？",
+          "round": "11月27日二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 12,
+        "shortlist": [
+          1,
+          6,
+          12
+        ],
+        "counts": {
+          "paraphrase": 11,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-21",
+      "role": "后训练",
+      "company": "腾讯TEG",
+      "stage": "两轮技术面、HR 面",
+      "level": "届别未明",
+      "title": "后训练 · 多教师分工与长程信用",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-20（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "多教师比单教师难在哪？",
+          "round": "11月10日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "十个任务要十个教师吗，如何防失衡？",
+          "round": "11月10日一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "闭源接口为何不能直接做在线蒸馏？",
+          "round": "11月10日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "SFT 和 RL 是否冻结路由？",
+          "round": "11月10日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "Agentic RL 如何分配信用？",
+          "round": "11月10日一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "如何设计细则，Harbor 怎么评？",
+          "round": "11月10日一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "多执行框架与多会话训练解决什么？",
+          "round": "11月10日一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "手写 GQA？",
+          "round": "11月10日一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "手写循环与框架区别？",
+          "round": "11月13日二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "细则怎么防投机？",
+          "round": "11月13日二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "组内方差接近零怎么办？",
+          "round": "11月13日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "轨迹奖励怎样落到词元？",
+          "round": "11月13日二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 13,
+          "text": "从 logits 算交叉熵？",
+          "round": "11月13日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "什么是熵崩塌，怎样防？",
+          "round": "11月13日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 15,
+          "text": "重要性采样和裁剪分别干什么？",
+          "round": "11月13日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 16,
+          "text": "岛屿题？",
+          "round": "11月13日二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 17,
+          "text": "如何解释性格测试字母？",
+          "round": "11月18日HR面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 18,
+          "text": "如何说自己的缺点？",
+          "round": "11月18日HR面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 18,
+        "shortlist": [
+          1,
+          9,
+          18
+        ],
+        "counts": {
+          "paraphrase": 16,
+          "followup": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-22",
+      "role": "视觉算法",
+      "company": "未披露",
+      "stage": "面试官复盘·非逐轮记录",
+      "level": "届别未明",
+      "title": "视觉算法 · 多模态工具与验收",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-16（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "模型看不清时如何改数据和工具？",
+          "round": "面试官复盘·非逐轮记录",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "稳定性和刷分问题如何解释机制？",
+          "round": "面试官复盘·非逐轮记录",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "核心指标取舍如何说清？",
+          "round": "面试官复盘·非逐轮记录",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 3,
+        "shortlist": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "paraphrase": 3
+        },
+        "note": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-23",
+      "role": "后训练",
+      "company": "腾讯",
+      "stage": "一面、二面 · 考点转述",
+      "level": "届别未明",
+      "title": "后训练 · 组大小和损失归零",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-16（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "个人负责的 SFT 到 RL 怎么讲？",
+          "round": "一面·考点转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "GRPO 与 PPO、组大小、优势和零损失怎么串起来？",
+          "round": "一面·考点转述",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "奖励、长度惩罚和刷分怎么验证？",
+          "round": "二面·考点转述",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "DAPO 与 GSPO 怎么用于长轨迹分析？",
+          "round": "二面·考点转述",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-24",
+      "role": "后训练",
+      "company": "字节跳动",
+      "stage": "二面",
+      "level": "届别未明",
+      "title": "后训练 · 过滤器与垂域替换",
+      "date": "2026-11",
+      "dateLabel": "页面编辑于 11-10（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "业务种子体系、题型和过滤模型输入怎么建？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "为什么训练过滤器，GRPO 奖励怎样设？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "不做 DPO 行吗，偏好对从哪来？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "如何解释 MOPD？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "原模型已专门优化，为什么替换后能全涨？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "ReLU 有什么用，激活如何选？",
+          "round": "二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "链表区间反转？",
+          "round": "二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 5,
+          "followup": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-25",
+      "role": "后训练",
+      "company": "美团",
+      "stage": "AI应用实习一面",
+      "level": "明确实习",
+      "title": "后训练 · 项目三问与模型数据流",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-08（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "为什么选它，备选为何放弃，如何排坑？",
+          "round": "AI应用实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "Transformer 从输入到输出怎样运行？",
+          "round": "AI应用实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "最近关注的模型技术是什么？",
+          "round": "AI应用实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 3,
+        "shortlist": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "paraphrase": 3
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-26",
+      "role": "后训练",
+      "company": "Shopee",
+      "stage": "基模组两轮",
+      "level": "届别未明",
+      "title": "后训练 · 搜索价值模型与零方差",
+      "date": "2026-11",
+      "dateLabel": "页面编辑于 11-06（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何从数据、奖励、优势排查零方差？",
+          "round": "基模组一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "优势、重要性比、裁剪是一回事吗？",
+          "round": "基模组一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "终局奖励不变，优势能怎么改？",
+          "round": "基模组一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "搜索价值模型用什么数据训练？",
+          "round": "基模组一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "用自己的还是外部轨迹？",
+          "round": "基模组一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 6,
+          "text": "SFT 样本最看重什么？",
+          "round": "基模组一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "数据集具体什么样，数量不足怎么办？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 4,
+          "followup": 3
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-27",
+      "role": "后训练",
+      "company": "蚂蚁（据帖中简称）",
+      "stage": "秋招近岗·考点汇总",
+      "level": "近岗参考",
+      "title": "后训练 · 注意力与工作流",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-04（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "介绍 GRPO？",
+          "round": "秋招近岗·考点汇总",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "注意力有哪些，如何写注意力与 Transformer？",
+          "round": "秋招近岗·考点汇总",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "模型训练、智能体与工作流怎么配合？",
+          "round": "秋招近岗·考点汇总",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 3,
+        "shortlist": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "paraphrase": 3
+        },
+        "note": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-28",
+      "role": "后训练",
+      "company": "科大讯飞",
+      "stage": "12月11日一面",
+      "level": "届别未明",
+      "title": "后训练 · 幻觉、解码与偏好优化",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-11（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "数据、训练细节和消融怎么展示？",
+          "round": "12月11日一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "RoPE 原理和长序列价值？",
+          "round": "12月11日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "自注意力怎么算，两类架构差别是什么？",
+          "round": "12月11日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "幻觉从哪来，怎样抑制？",
+          "round": "12月11日一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "温度、Top-k、Top-p 分别影响什么？",
+          "round": "12月11日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "贪心和束搜索如何选？",
+          "round": "12月11日一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "SFT、PPO、GRPO 如何关联？",
+          "round": "12月11日一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "DPO 怎么训，为什么可能更稳？",
+          "round": "12月11日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "MoE 结构和取舍？",
+          "round": "12月11日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "推理如何加速？",
+          "round": "12月11日一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "进程与线程，深浅拷贝各怎么选？",
+          "round": "12月11日一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 11,
+        "shortlist": [
+          1,
+          6,
+          11
+        ],
+        "counts": {
+          "paraphrase": 11
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-29",
+      "role": "Agent 开发",
+      "company": "快手",
+      "stage": "全栈实习一面·近岗",
+      "level": "近岗参考",
+      "title": "Agent 开发 · 模拟接口和协作边界",
+      "date": "2026-12",
+      "dateLabel": "页面相对时间折算约 12-15（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何辅助编程模拟 HTTP？",
+          "round": "全栈实习一面·近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "链表判环？",
+          "round": "全栈实习一面·近岗",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "三次握手怎么讲？",
+          "round": "全栈实习一面·近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "多智能体项目如何深挖？",
+          "round": "全栈实习一面·近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-30",
+      "role": "Agent 开发",
+      "company": "多家公司",
+      "stage": "11月五场合辑·近岗",
+      "level": "近岗参考",
+      "title": "Agent 开发 · 从规划到稳定运行",
+      "date": "2026-12",
+      "dateLabel": "页面相对时间折算约 12-17（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "核心能力是什么，从零怎么设计？",
+          "round": "11月五场合辑·近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "调用失败和重复循环怎么办？",
+          "round": "11月五场合辑·近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "多步规划如何实现？",
+          "round": "11月五场合辑·近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "上线如何保证稳定？",
+          "round": "11月五场合辑·近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-31",
+      "role": "Agent 开发",
+      "company": "字节／阿里／小红书",
+      "stage": "实习合辑·未分公司",
+      "level": "明确实习",
+      "title": "Agent 开发 · 技能演化与训练排障",
+      "date": "2026-12",
+      "dateLabel": "页面相对时间折算约 12-16（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何复述实习主线、难点和效果？",
+          "round": "实习合辑·未分公司",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "常见损失如何选和替换？",
+          "round": "实习合辑·未分公司",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "注意力为何缩放，复杂度和温度怎么理解？",
+          "round": "实习合辑·未分公司",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "训练异常如何查，批量、轮数、学习率怎么调？",
+          "round": "实习合辑·未分公司",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "技能如何写、测、迭代？",
+          "round": "实习合辑·未分公司",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "何时做强化，DPO、PPO、GRPO 和自改进怎么讲？",
+          "round": "实习合辑·未分公司",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "合成样本怎样得到，效果差怎么改？",
+          "round": "实习合辑·未分公司",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 7
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-32",
+      "role": "Agent 开发",
+      "company": "小红书",
+      "stage": "一面",
+      "level": "届别未明",
+      "title": "Agent 开发 · 海量日志的合规复核",
+      "date": "2026-12",
+      "dateLabel": "页面相对时间折算约 12-15（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "具体场景、训练参数和兜底如何交代？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "数亿词元日志怎样查违规？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "算法还是工程，近期学什么，了解 DSH 吗？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "如何保证代码质量和解决方案分歧？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-33",
+      "role": "Agent 开发",
+      "company": "赛舵智能",
+      "stage": "技术面·轮次未明",
+      "level": "届别未明",
+      "title": "Agent 开发 · 代码检索和单多智能体对照",
+      "date": "2026-12",
+      "dateLabel": "页面编辑于 12-13（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "代码库检索怎样提质，能否不用向量库？",
+          "round": "技术面·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "如何评价单体和多体？",
+          "round": "技术面·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "为什么单体不够，做过对照吗？",
+          "round": "技术面·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "为什么用 LangGraph，怎么理解图编排？",
+          "round": "技术面·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "MCP、A2A 和 Agent Card 有何区别？",
+          "round": "技术面·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "如何用 Codex 辅助开发，是否用过指定交互模式？",
+          "round": "技术面·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 6,
+        "shortlist": [
+          1,
+          3,
+          6
+        ],
+        "counts": {
+          "paraphrase": 5,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-34",
+      "role": "Agent 开发",
+      "company": "百度",
+      "stage": "一面",
+      "level": "届别未明",
+      "title": "Agent 开发 · 下游流量异常与记忆失效",
+      "date": "2026-12",
+      "dateLabel": "页面编辑于 12-12（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何理解 ReAct，何时退出？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "效果差如何定位，怎样避免规划错？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "怎样区分规划、工具调用、最终回答，有标准协议吗？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "用模型分析执行链后如何迭代？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "什么是技能，依赖服务流量突增怎么查？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "技能调用量正常呢？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "脚本次数也正常且没有重复逻辑呢？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "短期与长期为何区分，一年前的会话还能读吗？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "为什么压缩，除了模型摘要还有什么？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "百万窗口只用六七万，几十轮工具记录怎么处理？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 11,
+          "text": "A、B、C 失败，E 成功，删历史后如何避免重试？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 12,
+          "text": "模型压缩注意什么，换模型吗，对缓存有何影响？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 13,
+          "text": "长期记忆如何存，向量库必要吗？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "离职后怎么联想到原公司附近的餐厅？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 14,
+        "shortlist": [
+          1,
+          7,
+          14
+        ],
+        "counts": {
+          "paraphrase": 9,
+          "followup": 5
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-35",
+      "role": "Agent 开发",
+      "company": "中小企业",
+      "stage": "汇总·未分轮次",
+      "level": "届别未明",
+      "title": "Agent 开发 · 并行状态与问数框架",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-11（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "节点如何传状态，并发写入怎么合并？",
+          "round": "汇总·未分轮次",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "三种框架怎样做问数？",
+          "round": "汇总·未分轮次",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "管道符怎样传递输出，await 后面会执行吗？",
+          "round": "汇总·未分轮次",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "文档切块前后向量有什么区别，维度会变吗？",
+          "round": "汇总·未分轮次",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "MCP 的协议、传输和模型接入怎么讲？",
+          "round": "汇总·未分轮次",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "如何挂载工具和中间件，工具太多如何选？",
+          "round": "汇总·未分轮次",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "上下文怎样压缩？",
+          "round": "汇总·未分轮次",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 7
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-36",
+      "role": "Agent 开发",
+      "company": "百度",
+      "stage": "一面",
+      "level": "届别未明",
+      "title": "Agent 开发 · 技能、KV 与两级缓存",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-11（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "压缩影响执行吗？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "Skill 和 MCP 怎么分，好的技能怎么设计？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "KV Cache 和应用两级缓存分别干什么？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "MySQL、Redis 分别存什么，如何处理不一致？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "转方向和日常 AI 编程怎么讲？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 5,
+        "shortlist": [
+          1,
+          3,
+          5
+        ],
+        "counts": {
+          "paraphrase": 5
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-37",
+      "role": "Agent 开发",
+      "company": "阿里淘天",
+      "stage": "日常实习一面·偏后端",
+      "level": "明确实习",
+      "title": "Agent 开发 · 库存同步与图文研究",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-10（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "库存增加怎么同步到 Redis？",
+          "round": "日常实习一面·偏后端",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "中间组件延迟呢？",
+          "round": "日常实习一面·偏后端",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "Kafka 键值如何设计？",
+          "round": "日常实习一面·偏后端",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "订单号怎么生成，雪花算法在集群严格递增吗？",
+          "round": "日常实习一面·偏后端",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "现成编程助手为何不够，如何修缺口？",
+          "round": "日常实习一面·偏后端",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "图文召回混排吗，如何建测试集？",
+          "round": "日常实习一面·偏后端",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 6,
+        "shortlist": [
+          1,
+          3,
+          6
+        ],
+        "counts": {
+          "paraphrase": 5,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-38",
+      "role": "Agent 开发",
+      "company": "未披露",
+      "stage": "日常实习一面",
+      "level": "明确实习",
+      "title": "Agent 开发 · 多模态浏览器助手",
+      "date": "2026-12",
+      "dateLabel": "页面编辑于 12-10（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "从点击到结果怎么走，进度轮询还是推送？",
+          "round": "日常实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "模型失败、工具异常或超时分别怎么办？",
+          "round": "日常实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "上下文前后放什么？",
+          "round": "日常实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "CDP 如何对应请求和响应？",
+          "round": "日常实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "事务与排序复杂度如何讲？",
+          "round": "日常实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 5,
+        "shortlist": [
+          1,
+          3,
+          5
+        ],
+        "counts": {
+          "paraphrase": 5
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-39",
+      "role": "Agent 开发",
+      "company": "未披露",
+      "stage": "一面、二面",
+      "level": "届别未明",
+      "title": "Agent 开发 · 自动化运行时与工具选择",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-10（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "哪些工作独立完成，Agent 和 Runtime 怎么分？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "看不到全部工具怎么选，近似工具和容量怎么处理？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "自动化场景如何选模拟器，应对异常和平台限制？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "CDP、Python 容器、装饰器和生成器怎么解释？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "查询用 GET 还是 POST，Redis 和幂等如何结合？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "Docker、Git 和 AI 工具如何配合？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "Agent 和 Harness 怎么分，如何给新人讲技能？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 7
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-40",
+      "role": "Agent 开发",
+      "company": "小红书",
+      "stage": "一面·作者标注含AI整理",
+      "level": "届别未明",
+      "title": "Agent 开发 · 广告策略的执行边界",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-08（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "项目如何定位 OpenManus、执行环境和指标？",
+          "round": "一面·作者标注含AI整理",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "多体怎样限并发、拆记忆和审查？",
+          "round": "一面·作者标注含AI整理",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "Redis 结构和 Java 类加载怎么讲？",
+          "round": "一面·作者标注含AI整理",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "广告策略如何自我迭代？",
+          "round": "一面·作者标注含AI整理",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "该帖为题单或综合整理，按备考资料使用，未独立确认面试场次。"
+      }
+    },
+    {
+      "id": "case-focus-41",
+      "role": "Agent 开发",
+      "company": "字节跳动",
+      "stage": "后端一面",
+      "level": "届别未明",
+      "title": "Agent 开发 · 配置热更与结果推送",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-07（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "模型和工程如何划界，工具怎么注册？",
+          "round": "后端一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "多阶段提示、图状态和记忆怎么更新？",
+          "round": "后端一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "线程池和 SSE 怎么配合？",
+          "round": "后端一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "手写二叉树层序遍历？",
+          "round": "后端一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-42",
+      "role": "Agent 开发",
+      "company": "京东",
+      "stage": "技术题单·轮次未明",
+      "level": "届别未明",
+      "title": "Agent 开发 · 长任务恢复与客服事务",
+      "date": "2026-12",
+      "dateLabel": "页面相对时间折算约 12-16（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "画分层架构，如何落地 ReAct？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "工具请求格式或类型错误怎么处理？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "长任务卡住或容器启动要三十秒怎么办？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "对话过百轮如何压缩，丢信息怎么办？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "中断怎么恢复，根因错误如何重新诊断？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "分布式事务选 Saga 还是 TCC？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "退换货助手要哪些工具？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "和普通 API 相比怎样监控告警？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "服务故障如何降级和灰度？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "违规输出怎样拦截？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "如何理解用户截图？",
+          "round": "技术题单·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "飞书、钉钉、邮件知识问答如何设计？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 13,
+          "text": "智能体比普通模型调用多什么？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "外部超时和重试如何定？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 15,
+          "text": "库存准确性与幂等如何保证？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 16,
+          "text": "手写循环支持并行与异步调用？",
+          "round": "技术题单·轮次未明",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 16,
+        "shortlist": [
+          1,
+          8,
+          16
+        ],
+        "counts": {
+          "paraphrase": 16
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-43",
+      "role": "Agent 开发",
+      "company": "TikTok",
+      "stage": "策略运营实习·近岗",
+      "level": "近岗参考",
+      "title": "Agent 开发 · 英文介绍与业务验收",
+      "date": "2026-12",
+      "dateLabel": "页面编辑于 12-07（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "英文怎么讲上一段实习和个人贡献？",
+          "round": "策略运营实习·近岗",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "哪一项体现 AI 能力，如何设计业务助手？",
+          "round": "策略运营实习·近岗",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "怎样训练达到目标，亲自做过吗？",
+          "round": "策略运营实习·近岗",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 3,
+        "shortlist": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "paraphrase": 2,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-44",
+      "role": "Agent 开发",
+      "company": "华为",
+      "stage": "秋招应用一面·含AI整理",
+      "level": "近岗参考",
+      "title": "Agent 开发 · 实时知识与滑窗边界",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-07（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "Agent 和模型的能力边界，提示以外能做什么？",
+          "round": "秋招应用一面·含AI整理",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "获取和生成阶段的幻觉怎么拆？",
+          "round": "秋招应用一面·含AI整理",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "Java 容器和进程异常退出怎么排查？",
+          "round": "秋招应用一面·含AI整理",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "K-Median 与最长无重复子串如何做？",
+          "round": "秋招应用一面·含AI整理",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "该帖为题单或综合整理，按备考资料使用，未独立确认面试场次。"
+      }
+    },
+    {
+      "id": "case-focus-45",
+      "role": "Agent 开发",
+      "company": "美团",
+      "stage": "技术题单·轮次未明",
+      "level": "届别未明",
+      "title": "Agent 开发 · 从检索粒度到并发缓存",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-11（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "多体如何分配、并行跟踪和汇总？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "上下文不断膨胀如何保住关键信息？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "长短记忆冲突怎么办，用户刚改口呢？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "如何切分和召回，无标题 Markdown 怎么办？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "短问长文怎样融合 BM25 和向量，RRF 参数怎么定？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 6,
+          "text": "召回差如何排查？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "行程规划怎么实现？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "商品推荐怎样利用画像和行为？",
+          "round": "技术题单·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "意图识别怎么测，评测集需要多少？",
+          "round": "技术题单·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "工具成功率、JSON 校验和词元成本怎么优化？",
+          "round": "技术题单·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "手写线程安全 LRU？",
+          "round": "技术题单·轮次未明",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 11,
+        "shortlist": [
+          1,
+          6,
+          11
+        ],
+        "counts": {
+          "paraphrase": 9,
+          "followup": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-46",
+      "role": "Agent 开发",
+      "company": "蔚来",
+      "stage": "一面",
+      "level": "届别未明",
+      "title": "Agent 开发 · 研究报告的来源与记忆",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-05（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "搜索和原文是否外接，个人做了什么？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "节点怎么拆，换课题是否写死，为何五个子任务？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "来源如何核实，全是广告时不用模型怎么办？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "Writer 怎么写报告？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "记忆如何生成、存储、召回和解决冲突？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "多模态检索如何实现？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "AI 编程与新 Harness 如何评估？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 7
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-47",
+      "role": "Agent 开发",
+      "company": "抖音",
+      "stage": "实习二面",
+      "level": "明确实习",
+      "title": "Agent 开发 · SQL 变快后接口仍慢",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-04（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "项目记忆怎么做，还有何优化？",
+          "round": "实习二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "用项目区分工具和技能？",
+          "round": "实习二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "召回原理和切分怎么讲？",
+          "round": "实习二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "项目最大困难和收获？",
+          "round": "实习二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "智能体与工作流有什么差异，一条消息怎样执行？",
+          "round": "实习二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "数百毫秒 SQL 怎么优化？",
+          "round": "实习二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "SQL 从 800 毫秒降到 50，接口仍慢呢？",
+          "round": "实习二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "总共 80 毫秒、单次查询 10 毫秒还能省哪？",
+          "round": "实习二面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 9,
+          "text": "Agent 工程与后端差异，为什么选它？",
+          "round": "实习二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "1GB 内存里找 10GB 文件中含 ABCDEF 的行号？",
+          "round": "实习二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 10,
+        "shortlist": [
+          1,
+          5,
+          10
+        ],
+        "counts": {
+          "paraphrase": 8,
+          "followup": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-48",
+      "role": "Agent 开发",
+      "company": "华为",
+      "stage": "两轮技术面、主管面",
+      "level": "届别未明",
+      "title": "Agent 开发 · 编程助手与主管面协作",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-03（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "最投入的项目、Harness 和循环是什么关系？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "上下文怎么管，提高缓存命中靠什么？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "监督训练与蒸馏怎么区分？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "Q、K、V 如何算？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "生成验证有哪些瓶颈，怎样落地？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "如何提高长程规划？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "长期记忆有哪些实现？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "最大团队如何推进，琐事与向上协作怎么处理？",
+          "round": "主管面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "紧急任务、压力和奋斗精神如何看？",
+          "round": "主管面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 9,
+        "shortlist": [
+          1,
+          5,
+          9
+        ],
+        "counts": {
+          "paraphrase": 9
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-49",
+      "role": "Agent 开发",
+      "company": "蔚来",
+      "stage": "轮次未明·考点提炼",
+      "level": "届别未明",
+      "title": "Agent 开发 · 图回退与输入层次",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-03（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "图如何执行，能有环和回退吗？",
+          "round": "轮次未明·考点提炼",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "检查点保存什么，业务怎么用？",
+          "round": "轮次未明·考点提炼",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "调模型要哪些参数，系统提示、用户提示和输入有何不同？",
+          "round": "轮次未明·考点提炼",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "ReAct、先规划执行和反思各适合什么？",
+          "round": "轮次未明·考点提炼",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 3,
+          "followup": 1
+        },
+        "note": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-50",
+      "role": "视觉算法",
+      "company": "百度地图",
+      "stage": "二面",
+      "level": "届别未明",
+      "title": "视觉算法 · 细粒度道路标识与分割",
+      "date": "2026-12",
+      "dateLabel": "页面编辑于 12-07（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "基模实习与论文迭代有何贡献？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "SAM 3 数据怎么构造，细粒度文本检测漏了怎么办？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "与 DINO 加 SAM 1 组合相比呢？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "如何训练车道或路牌 VLM？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 3,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-51",
+      "role": "视觉算法",
+      "company": "未披露",
+      "stage": "工程师题单·未证实轮次",
+      "level": "届别未明",
+      "title": "视觉算法 · VLA 动作离散与架构",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-28（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "VLA 相比 VLM 多什么？",
+          "round": "工程师题单·未证实轮次",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "RT-2 怎样表示动作，有什么代价？",
+          "round": "工程师题单·未证实轮次",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "视觉编码器、语言主干和动作头如何分工？",
+          "round": "工程师题单·未证实轮次",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 3,
+        "shortlist": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "paraphrase": 3
+        },
+        "note": "该帖为题单或综合整理，按备考资料使用，未独立确认面试场次。"
+      }
+    },
+    {
+      "id": "case-focus-52",
+      "role": "视觉算法",
+      "company": "安克创新",
+      "stage": "具身近岗·轮次未明",
+      "level": "近岗参考",
+      "title": "视觉算法 · VLN 数采与分层记忆",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-26（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "VLN 训练数据比例如何探索？",
+          "round": "具身近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "怎样让 VLM 给仿真数据标注？",
+          "round": "具身近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "真机数据如何采，为什么质量差？",
+          "round": "具身近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "VLA 采集还注意什么？",
+          "round": "具身近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 5,
+          "text": "VLN 模型架构、输入输出是什么？",
+          "round": "具身近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "如何理解具身 Harness？",
+          "round": "具身近岗·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "上层 LLM 已规划，下层 VLA 还要记忆吗？",
+          "round": "具身近岗·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "自驾实习的数据飞轮怎么讲？",
+          "round": "具身近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 8,
+        "shortlist": [
+          1,
+          4,
+          8
+        ],
+        "counts": {
+          "paraphrase": 5,
+          "followup": 3
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-53",
+      "role": "视觉算法",
+      "company": "腾讯CSIG",
+      "stage": "9月两轮技术及主管与HR·题目未分轮",
+      "level": "届别未明",
+      "title": "视觉算法 · 视频后训练与指标归因",
+      "date": "2026-10",
+      "dateLabel": "页面编辑于 10-06（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "从绝对位置到旋转位置编码如何解释？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "视频怎么抽帧、保时序和去冗余？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "不同版本视觉编码器和图片处理差在哪？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "大图与长文档怎么压缩？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "RL 看哪些曲线，重要性比、优势、裁剪和 KL 如何配合？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "增强、自动标注和失败回流怎么组织？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "生成参数和思考模式怎么选？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "SFT、RL 及视觉语言模型训练分几步？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "vLLM、SGLang、KV、稀疏注意力和量化如何选？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "PPO 各网络和 GRPO 的区别？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "如何判断涨幅来自底座、监督还是强化？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "为何让模型口述置信度，不读内部概率？",
+          "round": "9月两轮技术及主管与HR·题目未分轮",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 12,
+        "shortlist": [
+          1,
+          6,
+          12
+        ],
+        "counts": {
+          "paraphrase": 11,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-54",
+      "role": "视觉算法",
+      "company": "哔哩哔哩",
+      "stage": "多模态Agent实习·正文四组考点",
+      "level": "明确实习",
+      "title": "视觉算法 · 视频任务的重复计费",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-12（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "标题提到 42 问，正文能辨认四组考点，仅收这四组。按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "视频生成超时怎样防重复收费？",
+          "round": "多模态Agent实习·正文四组考点",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "素材依赖如何调度，换图后怎么办？",
+          "round": "多模态Agent实习·正文四组考点",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "MCP 工具怎样按需加载？",
+          "round": "多模态Agent实习·正文四组考点",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "图片和扫描文档怎么入库？",
+          "round": "多模态Agent实习·正文四组考点",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 3,
+          "followup": 1
+        },
+        "note": "正文只能核实四组考点，标题中的 42 问未逐项可见。口述答案由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-55",
+      "role": "视觉算法",
+      "company": "美团",
+      "stage": "一面·口述编码未给题干",
+      "level": "届别未明",
+      "title": "视觉算法 · 研究说明与现场改需求",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-09（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "研究方向具体怎么做？",
+          "round": "一面·口述编码未给题干",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "如何用 AI 工具，临场数据处理题怎么应对？",
+          "round": "一面·口述编码未给题干",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-56",
+      "role": "后训练",
+      "company": "华为",
+      "stage": "12月1日技术面",
+      "level": "届别未明",
+      "title": "后训练 · 多源训练与注意力变体",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-01（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "数据怎么清洗、去重、配比？",
+          "round": "12月1日技术面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "低秩原理和不收敛如何排查？",
+          "round": "12月1日技术面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "PPO、GRPO、DPO 与各网络是什么关系？",
+          "round": "12月1日技术面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "KL 惩罚与裁剪有什么差别？",
+          "round": "12月1日技术面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "奖励模型怎么建，怎么找到投机？",
+          "round": "12月1日技术面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "专家路由怎么做？",
+          "round": "12月1日技术面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "MHA、GQA、MQA、MLA 怎么比较？",
+          "round": "12月1日技术面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "RMSNorm 与 LayerNorm 区别？",
+          "round": "12月1日技术面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "VLA、ViT 各做什么，图文怎样对齐？",
+          "round": "12月1日技术面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "和为 K 的最长连续子数组？",
+          "round": "12月1日技术面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 10,
+        "shortlist": [
+          1,
+          5,
+          10
+        ],
+        "counts": {
+          "paraphrase": 10
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-57",
+      "role": "视觉算法",
+      "company": "明略科技",
+      "stage": "技术面·轮次未明",
+      "level": "届别未明",
+      "title": "视觉算法 · 剪枝与校准集均衡",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-27（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "本地手写多头注意力？",
+          "round": "技术面·轮次未明",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "三数之和？",
+          "round": "技术面·轮次未明",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "为什么做这个项目，底座和数据如何选？",
+          "round": "技术面·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "剪枝如何设计，怎样证明有效？",
+          "round": "技术面·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "校准集如何准备、如何保证均衡？",
+          "round": "技术面·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 5,
+        "shortlist": [
+          1,
+          3,
+          5
+        ],
+        "counts": {
+          "paraphrase": 4,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-58",
+      "role": "视觉算法",
+      "company": "腾讯IEG",
+      "stage": "实习一面",
+      "level": "明确实习",
+      "title": "视觉算法 · 低秩合并与偏好目标推导",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-18（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "做过哪些微调，两个矩阵怎样作用到权重？",
+          "round": "实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "论文内容和评审情况怎么回答？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "如何讲 SFT 和后训练？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "RLHF、PPO、GRPO 和 DPO 有何关系？",
+          "round": "实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "如何推到无需显式奖励模型的监督目标？",
+          "round": "实习一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 6,
+          "text": "图编排能否流式推进，必须等回答结束吗？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "AI 辅助解题如何解释生成的循环？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "到岗、地点和实习时长怎么交代？",
+          "round": "实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 8,
+        "shortlist": [
+          1,
+          4,
+          8
+        ],
+        "counts": {
+          "paraphrase": 7,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-59",
+      "role": "视觉算法",
+      "company": "百度文心",
+      "stage": "校招近岗·轮次未明",
+      "level": "近岗参考",
+      "title": "视觉算法 · 增加 SFT 步数又不遗忘",
+      "date": "2026-11",
+      "dateLabel": "页面编辑于 11-10（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "图文数据来自哪里，怎样跨源去重和分场景？",
+          "round": "校招近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "用什么指标、训几轮、如何防偏离基座？",
+          "round": "校招近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "少训可能还没学好，只用 SFT 怎样增加步数？",
+          "round": "校招近岗·轮次未明",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "怎样分阶段冻结并设不同学习率？",
+          "round": "校招近岗·轮次未明",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 5,
+          "text": "PPO、GRPO 和 DPO 各适合什么？",
+          "round": "校招近岗·轮次未明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "接雨水怎么写，辅助编程最重要什么？",
+          "round": "校招近岗·轮次未明",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 6,
+        "shortlist": [
+          1,
+          3,
+          6
+        ],
+        "counts": {
+          "paraphrase": 4,
+          "followup": 2
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-60",
+      "role": "视觉算法",
+      "company": "网易有道",
+      "stage": "二面",
+      "level": "届别未明",
+      "title": "视觉算法 · 极端尺度与持续监督微调",
+      "date": "2026-10",
+      "dateLabel": "页面显示 10-28（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "不相交的线？",
+          "round": "二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "论文创新怎么落到极端多尺度检测？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "是否从上轮微调权重继续训练？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 3,
+        "shortlist": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "paraphrase": 3
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-61",
+      "role": "视觉算法",
+      "company": "字节电商",
+      "stage": "一面、二面",
+      "level": "届别未明",
+      "title": "视觉算法 · 新模态接入与输出设计",
+      "date": "2026-10",
+      "dateLabel": "页面编辑于 10-28（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "垂类基模该从头训还是适配，新模态如何接入？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "任务能力和世界知识怎么补，知识在哪里？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "离散和连续输出、语义空间、下游使用怎么讲？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "两有序数组合并后的第 k 小？",
+          "round": "一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "若能力已存在还要输出头吗，能否用 GRPO 激发？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "多词元预测和块输出如何提速？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "多模态推理模型怎么设计，关键词元怎么加权？",
+          "round": "二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "0-1 背包？",
+          "round": "二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 8,
+        "shortlist": [
+          1,
+          4,
+          8
+        ],
+        "counts": {
+          "paraphrase": 8
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-62",
+      "role": "Agent 开发",
+      "company": "未披露",
+      "stage": "未分轮次·考点转述",
+      "level": "届别未明",
+      "title": "Agent 开发 · 分层上下文的工具披露",
+      "date": "2026-12",
+      "dateLabel": "页面显示 12-08（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "上下文怎样分层，工具和技能描述放哪？",
+          "round": "未分轮次·考点转述",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "如何把 MCP 提供的信息逐步交给模型？",
+          "round": "未分轮次·考点转述",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "archive",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        },
+        "note": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-63",
+      "role": "后训练",
+      "company": "滴滴",
+      "stage": "实习两轮技术面",
+      "level": "明确实习",
+      "title": "后训练 · 课程学习与长轨迹归因",
+      "date": "2026-09",
+      "dateLabel": "页面编辑于 09-10（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "三种优化如何选，价值网络做什么？",
+          "round": "算法实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "组优势怎么算，全零或全一怎么办？",
+          "round": "算法实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "怎样联看奖励、KL 和裁剪比例？",
+          "round": "算法实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "工具调用流程如何设计？",
+          "round": "算法实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "Transformer、注意力和 softmax 怎么串起来？",
+          "round": "算法实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "GRPO 损失各项如何组合？",
+          "round": "算法实习二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "轨迹回报与词元优化的错位怎样处理？",
+          "round": "算法实习二面",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "奖励涨而效果不涨或训练不稳怎么查？",
+          "round": "算法实习二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "DAPO、GSPO 如何改善长程训练？",
+          "round": "算法实习二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "业务奖励和难度混采怎样设计？",
+          "round": "算法实习二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "archive",
+        "before": 0,
+        "new": 10,
+        "shortlist": [
+          1,
+          5,
+          10
+        ],
+        "counts": {
+          "paraphrase": 9,
+          "followup": 1
+        },
+        "note": "按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-64",
+      "role": "后训练",
+      "company": "未披露",
+      "stage": "学员复盘·仅列考点",
+      "level": "届别未明",
+      "title": "后训练 · 训练崩溃与系统验收",
+      "date": "2026-11",
+      "dateLabel": "页面显示 11-27（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "Agent 和 RAG 的执行、风控与评测怎么串起来？",
+          "round": "学员复盘·仅列考点",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "训推分离时怎样定位训练崩溃？",
+          "round": "学员复盘·仅列考点",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        },
+        "note": "按可见考点重述，非逐字面试记录。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-65",
+      "role": "后训练",
+      "company": "字节跳动",
+      "stage": "历史参考·8月底秋招一面",
+      "level": "历史参考",
+      "title": "后训练 · 自蒸馏与技能漂移",
+      "date": "2026-10",
+      "dateLabel": "页面显示 10-13（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "正文表明面试早于 9 月，单列历史参考。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "SFT 损失、标注和难例划分怎样做？",
+          "round": "历史参考·8月底秋招一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "OPD 和 OPSD 的上下文和损失如何区别？",
+          "round": "历史参考·8月底秋招一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "为何不用更大的教师或直接 RL？",
+          "round": "历史参考·8月底秋招一面",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "前缀缓存与 PagedAttention 有何区别？",
+          "round": "历史参考·8月底秋招一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "技能自进化如何避免漂移和旧题回退？",
+          "round": "历史参考·8月底秋招一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "一千条失败大半重复，如何防冲突？",
+          "round": "历史参考·8月底秋招一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 7,
+          "text": "手写 GQA 和滑窗要注意什么？",
+          "round": "历史参考·8月底秋招一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 5,
+          "followup": 2
+        },
+        "note": "正文表明面试早于 9 月，单列历史参考。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-66",
+      "role": "后训练",
+      "company": "腾讯",
+      "stage": "历史参考 · 4 月流程两轮",
+      "level": "历史参考",
+      "title": "后训练 · 垂域增训与偏好预检",
+      "date": "2026-12",
+      "dateLabel": "页面编辑于 12-11（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "正文表明面试早于 9 月，单列历史参考。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "增量预训练如何选数据比例？",
+          "round": "历史参考·4月流程一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "SFT 到何时切 RL，为什么没用 PPO？",
+          "round": "历史参考·4月流程一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "训练前怎样评偏好质量？",
+          "round": "历史参考·4月流程一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "成对字符串中找唯一元素，二分要什么条件？",
+          "round": "二面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "正文表明面试早于 9 月，单列历史参考。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-67",
+      "role": "后训练",
+      "company": "腾讯",
+      "stage": "历史参考 · 8 月两轮投稿",
+      "level": "历史参考",
+      "title": "后训练 · 多体路由与价值判别",
+      "date": "2026-09",
+      "dateLabel": "页面显示 09-05（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "正文表明面试早于 9 月，单列历史参考。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "多体增加多少时延，Hook 用在哪？",
+          "round": "历史参考·8月10日一面·投稿",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "数据来自模拟还是真实，是否有真值和人工标注？",
+          "round": "历史参考·8月10日一面·投稿",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "进度模型联合训吗，小型 MLP 就是价值函数吗？",
+          "round": "历史参考·8月10日一面·投稿",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "蒸馏与后训练如何区分，路由和查询轮数怎样定？",
+          "round": "8月12日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "一层、两层和多层怎么选，多体冲突怎么干预？",
+          "round": "8月12日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "调用上限会诱发幻觉吗，观察能识别吗？",
+          "round": "8月12日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "多模态数据如何验质和去重？",
+          "round": "8月12日二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "为何 GSPO，和 PPO、GRPO 如何消融，涨幅不明显呢？",
+          "round": "8月12日二面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "奖励权重怎么定，漏斗能做因果判断吗？",
+          "round": "8月12日二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 9,
+        "shortlist": [
+          1,
+          5,
+          9
+        ],
+        "counts": {
+          "paraphrase": 9
+        },
+        "note": "正文表明面试早于 9 月，单列历史参考。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
+    },
+    {
+      "id": "case-focus-68",
+      "role": "视觉算法",
+      "company": "百度",
+      "stage": "历史参考·8月4日一面",
+      "level": "历史参考",
+      "title": "视觉算法 · 图文对比与微调遗忘",
+      "date": "2026-09",
+      "dateLabel": "页面显示 09-21（非面试日期）",
+      "platform": "小红书",
+      "evidence": "小红书 · 原帖可见正文 · 题意转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "正文表明面试早于 9 月，单列历史参考。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "CLIP、BLIP 系列的演进怎么解释？",
+          "round": "历史参考·8月4日一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "InfoNCE 如何算？",
+          "round": "历史参考·8月4日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "怎样评估 LoRA 和灾难性遗忘？",
+          "round": "历史参考·8月4日一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "最长回文序列？",
+          "round": "历史参考·8月4日一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 4,
+        "shortlist": [
+          1,
+          2,
+          4
+        ],
+        "counts": {
+          "paraphrase": 4
+        },
+        "note": "正文表明面试早于 9 月，单列历史参考。按帖意整理，紧密相关的问题合并作答。口述示例和同类题实战讲解由本站编写。"
+      }
     }
   ],
   "profiles": {}

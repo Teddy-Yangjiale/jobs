@@ -1,3 +1,4 @@
+import json
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -225,6 +226,17 @@ def study_data(data):
     development_cases=load_cases()
     expanded_answers=load_expanded_answers()
     walkthroughs=load_walkthroughs('post-training-answers.txt') | load_walkthroughs('role-walkthroughs.txt')
+    focus=json.loads((BASE/'focus-answers.json').read_text(encoding='utf-8'))
+    data['focusGuides']=focus['guides']
+    for article_id, rows in focus['answers'].items():
+        for number, (topic, spoken) in enumerate(rows, 1):
+            if not spoken.strip() or (article_id, number) in walkthroughs:
+                raise ValueError(f"Empty or duplicate focus answer for {article_id} / {number}")
+            guide=focus['guides'][topic]
+            walkthroughs[article_id, number]={
+                'mode':'逐题详解', 'development':guide['development'],
+                'walkthrough':{'spoken':spoken}, 'focusGuide':topic,
+            }
     post_training_code=load_post_training_code()
     manual={}
     for name in ('visual-answers.txt','case-answers.txt','detailed-answers.txt'):
@@ -239,6 +251,8 @@ def study_data(data):
         for index, q in enumerate(article['questions']):
             key=(article['id'], q.get('recordId', index + 1))
             answer=walkthroughs.pop(key, None)
+            if article['id'].startswith('case-focus-') and not answer:
+                raise ValueError(f"Missing focus answer for {key}")
             if answer is None and article['role']=='后训练' and q.get('auditState')!='excluded':
                 raise ValueError(f"Missing post-training answer for {key}")
             if answer:

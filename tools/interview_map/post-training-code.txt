@@ -1,4 +1,5 @@
 [手撕代码，写了一个SFT时的loss]
+[SFT 损失、标注和难例划分]
 [SFT的目标函数]
 import torch.nn.functional as F
 
@@ -13,6 +14,7 @@ def sft_loss(logits, labels):
     return total / targets.ne(-100).sum().clamp_min(1)
 
 [手撕GRPO loss]
+[手写 GRPO 损失]
 [要求用 PyTorch 写一个简化版 GRPO Loss]
 import torch
 
@@ -29,6 +31,8 @@ def grpo_loss(logp, old_logp, rewards, mask, eps=0.2):
     return -torch.minimum(raw, clipped).masked_fill(~mask, 0).sum() / mask.sum().clamp_min(1)
 
 [现场实现 Multi-Head Attention]
+[手写多头注意力]
+[本地手写多头注意力]
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -123,6 +127,7 @@ def encode_word(word, merges):
     return tokens
 
 [手撕算法：判断链表是否有环]
+[链表判环？]
 def has_cycle(head):
     slow = fast = head
     while fast is not None and fast.next is not None:
@@ -133,6 +138,7 @@ def has_cycle(head):
     return False
 
 [手撕环节：二叉树层序遍历]
+[手写二叉树层序遍历？]
 from collections import deque
 
 def level_order(root):
@@ -174,3 +180,298 @@ def maximum_gap(values):
             largest = max(largest, start - previous)
             previous = end
     return largest
+
+[手写括号匹配？]
+def valid(s):
+    stack = []
+    pairs = {')': '(', ']': '[', '}': '{'}
+    for ch in s:
+        if ch in pairs.values():
+            stack.append(ch)
+        elif ch not in pairs or not stack or stack.pop() != pairs[ch]:
+            return False
+    return not stack
+
+[手写最大子数组和？]
+def max_sum(a):
+    if not a:
+        raise ValueError("需要非空数组")
+    best = cur = a[0]
+    for x in a[1:]:
+        cur = max(x, cur + x)
+        best = max(best, cur)
+    return best
+
+[手写二叉树最近公共祖先？]
+# 假设两个节点都在树中，按节点身份比较。
+def lca(root, a, b):
+    if root is None or root is a or root is b:
+        return root
+    left = lca(root.left, a, b)
+    right = lca(root.right, a, b)
+    return root if left and right else left or right
+
+[解码嵌套重复字符串？]
+# 输入为合法的 k[片段] 结构，次数可有多位。
+def decode(s):
+    stack, part, count = [], [], 0
+    for ch in s:
+        if ch.isdigit():
+            count = count * 10 + int(ch)
+        elif ch == '[':
+            stack.append((part, count))
+            part, count = [], 0
+        elif ch == ']':
+            prev, k = stack.pop()
+            prev.append(''.join(part) * k)
+            part = prev
+        else:
+            part.append(ch)
+    return ''.join(part)
+
+[视频帧先选分数最高的 k 个]
+import heapq
+
+def select_key_segments(scores, k, min_gap):
+    # 同分时优先较早帧，间隔等于 min_gap 时另开片段。
+    idx = heapq.nlargest(k, range(len(scores)), key=lambda i: (scores[i], -i))
+    out = []
+    for i in sorted(idx):
+        if out and i - out[-1][1] < min_gap:
+            out[-1] = (out[-1][0], i)
+        else:
+            out.append((i, i))
+    return out
+
+[手写第 64 题最小路径和？]
+def min_path(grid):
+    if not grid or not grid[0]:
+        return 0
+    dp = [float('inf')] * len(grid[0])
+    dp[0] = 0
+    for row in grid:
+        for j, x in enumerate(row):
+            dp[j] = min(dp[j], dp[j-1] if j else float('inf')) + x
+    return dp[-1]
+
+[最长无重复子串？]
+[K-Median 与最长无重复子串如何做？]
+def longest(s):
+    left = best = 0
+    last = {}
+    for i, ch in enumerate(s):
+        left = max(left, last.get(ch, -1) + 1)
+        best = max(best, i - left + 1)
+        last[ch] = i
+    return best
+
+[岛屿题？]
+# 按四邻接计数，输入为字符网格。
+def islands(grid):
+    seen = set()
+    count = 0
+    for r, row in enumerate(grid):
+        for c, cell in enumerate(row):
+            if cell != '1' or (r, c) in seen:
+                continue
+            count += 1
+            todo = [(r, c)]
+            seen.add((r, c))
+            while todo:
+                x, y = todo.pop()
+                for i, j in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                    if (0 <= i < len(grid) and 0 <= j < len(grid[i])
+                            and grid[i][j] == '1' and (i,j) not in seen):
+                        todo.append((i,j))
+                        seen.add((i,j))
+    return count
+
+[链表区间反转？]
+from types import SimpleNamespace
+
+def reverse_range(head, left, right):
+    # 假设 1 <= left <= right <= 链长
+    dummy = prev = SimpleNamespace(next=head)
+    for _ in range(left - 1):
+        prev = prev.next
+    tail = prev.next
+    for _ in range(right - left):
+        node = tail.next
+        tail.next = node.next
+        node.next = prev.next
+        prev.next = node
+    return dummy.next
+
+[手写线程安全 LRU？]
+from collections import OrderedDict
+from threading import Lock
+
+class LRU:
+    def __init__(self, capacity):
+        self.cap = max(capacity, 0)
+        self.items = OrderedDict()
+        self.lock = Lock()
+
+    def get(self, key):
+        with self.lock:
+            if key not in self.items:
+                return -1
+            self.items.move_to_end(key)
+            return self.items[key]
+
+    def put(self, key, value):
+        with self.lock:
+            self.items[key] = value
+            self.items.move_to_end(key)
+            if len(self.items) > self.cap:
+                self.items.popitem(last=False)
+
+[1GB 内存里找 10GB 文件]
+def matching_lines(stream, block=65536):
+    # 二进制输入，LF 分行。ABCDEF 没有相同的非空真前后缀。
+    pat = b'ABCDEF'
+    line, pos, found = 1, 0, False
+    while buf := stream.read(block):
+        for b in buf:
+            if b == 10:
+                line, pos, found = line + 1, 0, False
+            elif not found:
+                pos = pos + 1 if b == pat[pos] else int(b == pat[0])
+                if pos == len(pat):
+                    found = True
+                    yield line
+
+[和为 K 的最长连续子数组？]
+def longest_k(a, k):
+    first = {0: -1}
+    best = total = 0
+    for i, x in enumerate(a):
+        total += x
+        if total - k in first:
+            best = max(best, i - first[total - k])
+        first.setdefault(total, i)
+    return best
+
+[三数之和？]
+def triples(a):
+    a = sorted(a)
+    out = []
+    for i in range(len(a)-2):
+        if i and a[i] == a[i-1]:
+            continue
+        l, r = i + 1, len(a) - 1
+        while l < r:
+            s = a[i] + a[l] + a[r]
+            if s < 0:
+                l += 1
+            elif s > 0:
+                r -= 1
+            else:
+                out.append((a[i], a[l], a[r]))
+                x, y = a[l], a[r]
+                while l < r and a[l] == x:
+                    l += 1
+                while l < r and a[r] == y:
+                    r -= 1
+    return out
+
+[接雨水怎么写，辅助编程最重要什么？]
+def trap(h):
+    i, j = 0, len(h)-1
+    left = right = water = 0
+    while i <= j:
+        if left <= right:
+            left = max(left, h[i])
+            water += left - h[i]
+            i += 1
+        else:
+            right = max(right, h[j])
+            water += right - h[j]
+            j -= 1
+    return water
+
+[不相交的线？]
+def lines(a, b):
+    dp = [0] * (len(b)+1)
+    for x in a:
+        prev = 0
+        for j, y in enumerate(b, 1):
+            old = dp[j]
+            dp[j] = prev + 1 if x == y else max(dp[j-1], old)
+            prev = old
+    return dp[-1]
+
+[两有序数组合并后的第 k 小？]
+def kth(a, b, k):
+    if not 1 <= k <= len(a)+len(b):
+        raise ValueError("k 越界")
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if k == 1:
+            return min(a[i], b[j])
+        p = min(len(a), i+k//2)
+        q = min(len(b), j+k//2)
+        if a[p-1] <= b[q-1]:
+            k -= p-i
+            i = p
+        else:
+            k -= q-j
+            j = q
+    return b[j+k-1] if i == len(a) else a[i+k-1]
+
+[0-1 背包？]
+def pack(items, cap):
+    dp = [0] * (cap + 1)
+    for w, v in items:
+        for c in range(cap, w-1, -1):
+            dp[c] = max(dp[c], dp[c-w] + v)
+    return dp[cap]
+
+[最长回文序列？]
+def palindrome(s):
+    n = len(s)
+    dp = [[0]*n for _ in range(n)]
+    for i in range(n-1, -1, -1):
+        dp[i][i] = 1
+        for j in range(i+1, n):
+            if s[i] == s[j]:
+                dp[i][j] = 2 + dp[i+1][j-1]
+            else:
+                dp[i][j] = max(dp[i+1][j], dp[i][j-1])
+    return dp[0][-1] if n else 0
+
+[成对字符串中找唯一元素]
+# 相同项成对相邻，只有一个单项，数组非空。
+def single(a):
+    lo, hi = 0, len(a)-1
+    while lo < hi:
+        mid = ((lo+hi)//2) & ~1
+        if a[mid] == a[mid+1]:
+            lo = mid + 2
+        else:
+            hi = mid
+    return a[lo]
+
+[手写 GQA？]
+[手写 GQA 和滑窗]
+import torch.nn.functional as F
+
+def gqa(q, k, v):
+    # 训练用等长因果自注意力。演示时显式展开，部署时宜用原生分组核。
+    assert q.size(1) % k.size(1) == 0 and k.shape == v.shape
+    group = q.size(1) // k.size(1)
+    return F.scaled_dot_product_attention(
+        q, k.repeat_interleave(group, dim=1),
+        v.repeat_interleave(group, dim=1), is_causal=True
+    )
+
+[手写交叉熵与稳定 softmax]
+import torch
+
+def cross_entropy(logits, labels):
+    # 二维 logits，每行对应一个类别标签。
+    x = logits.float()
+    x = x - x.amax(dim=-1, keepdim=True)
+    z = x.exp().sum(dim=-1, keepdim=True)
+    log_probs = x - z.log()
+    return -log_probs.gather(1, labels[:, None]).mean(), x.exp() / z
