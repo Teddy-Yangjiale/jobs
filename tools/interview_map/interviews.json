@@ -1,5 +1,5 @@
 {
-  "range": "2026.09.01 – 2026.12.07",
+  "range": "2026.09.01 – 2026.12.20",
   "roles": [
     "基础模型",
     "后训练",
@@ -23967,6 +23967,830 @@
         "counts": {
           "paraphrase": 3,
           "followup": 3
+        }
+      }
+    },
+    {
+      "id": "case-dec-rl",
+      "role": "后训练",
+      "company": "字节跳动",
+      "stage": "轮次未披露",
+      "level": "日常实习",
+      "title": "后训练 · 多模态 Agent 后训练与 PPO 手写题",
+      "date": "2026-12",
+      "dateLabel": "原帖显示 5 天前，面试日未披露",
+      "platform": "小红书",
+      "evidence": "原帖正文与封面",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "封面明确公司。按正文 29 项依次整理，项目细节未公开。回答用文档识别任务演示思路，不能当成候选人成绩。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何介绍自己的 Agent 后训练项目，解决了什么问题？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "为什么从 SFT 转向 GRPO，监督训练还缺什么？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "RL 训练题如何构建，数据规模怎么报？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "如何设计后训练奖励？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "连续调用工具失败的轨迹怎么处理？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "Agent 接收什么输入、每一步输出什么？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "是否由同一个多模态模型做全部决策？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "项目里哪些行为体现了 Agent 的自主决策？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "怎样解释 ReAct，实际工具调用有几轮？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "图像增强和几何矫正具体怎么实现？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "为什么不用更强底座加 Harness 直接解决？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "项目准确率怎样评估？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 13,
+          "text": "后训练中最大的实际困难如何回答？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "遇到过模型钻奖励漏洞吗，怎么修？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 15,
+          "text": "第二个项目的完整工作流是什么？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 16,
+          "text": "超长页文件怎么处理？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 17,
+          "text": "第二个项目为何没有继续做模型后训练？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 18,
+          "text": "工作流与上下文管理分别做过什么优化？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 19,
+          "text": "Agent 在什么条件下退出？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 20,
+          "text": "工具调用失败后是否重试？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 21,
+          "text": "从采样到更新完整讲一轮 GRPO。",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 22,
+          "text": "PPO 和 GRPO 计算优势时有什么区别？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 23,
+          "text": "PPO 的优势估计具体怎么算？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 24,
+          "text": "PPO 对传统策略梯度最核心的改进是什么？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 25,
+          "text": "PPO 中重要性采样如何实现？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 26,
+          "text": "PPO 的 clip 目标应如何写？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 27,
+          "text": "概率比低于裁剪下界时，梯度一定为零吗？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 28,
+          "text": "手写二分类交叉熵损失，如何保证数值稳定？",
+          "round": "轮次未披露",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 29,
+          "text": "用等概率 rand5 构造等概率 rand7。",
+          "round": "轮次未披露",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-20",
+        "mode": "live_original",
+        "before": 0,
+        "new": 29,
+        "shortlist": [
+          1,
+          15,
+          29
+        ],
+        "counts": {
+          "paraphrase": 28,
+          "followup": 1
+        }
+      }
+    },
+    {
+      "id": "case-dec-vision",
+      "role": "视觉算法",
+      "company": "公司未披露",
+      "stage": "轮次未披露",
+      "level": "类型未披露",
+      "title": "视觉算法 · VLM 视觉增益、低奖励样本和长轨迹",
+      "date": "2026-11-24",
+      "dateLabel": "页面显示 11-24，面试日未披露",
+      "platform": "小红书",
+      "evidence": "候选人原帖正文",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "候选人回忆，原帖没有披露门控公式。相关追问按主题合并，回答中的对照实验为备考示例。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "项目负责哪些环节，实验如何设计，核心函数如何算出结果？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "如果出现意外实验现象，如何追到具体 token 的计算？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "低奖励的困难样本仍有训练价值吗？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "采样如何操作，怎样控制答案长度、难度和类别？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "榜单分数提高，怎么排除训练分布偏移，证明视觉理解增强？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "DeepSpeed ZeRO 的三个阶段各切分什么？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "相对 GRPO 改动了什么？门控函数的参数和子模块分别有什么作用？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "一千个 token 有八百个用于工具选择，最后错了，该如何给前面的动作分配责任？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "给定场景如何选工具并决定下一步？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "图像在不同视图间如何变换坐标？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-20",
+        "mode": "live_original",
+        "before": 0,
+        "new": 10,
+        "shortlist": [
+          1,
+          5,
+          10
+        ],
+        "counts": {
+          "paraphrase": 9,
+          "followup": 1
+        }
+      }
+    },
+    {
+      "id": "case-dec-vip",
+      "role": "后训练",
+      "company": "唯品会",
+      "stage": "一面",
+      "level": "实习",
+      "title": "后训练 · 项目追问中的 GRPO 与 DAPO",
+      "date": "2026-12",
+      "dateLabel": "原帖 12 月 11 日更新，面试具体日期未披露",
+      "platform": "小红书",
+      "evidence": "候选人原帖正文",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "求职者更新中明确提及这一道问题，原帖没有披露训练参数。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "结合项目，GRPO 和 DAPO 在训练上有哪些差别？",
+          "round": "一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-20",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-dec-byteinfra",
+      "role": "AI Infra",
+      "company": "字节跳动",
+      "stage": "轮次未披露",
+      "level": "日常实习",
+      "title": "AI Infra · 推理实习 · 缓存、权重预取与 MoE",
+      "date": "2026-12",
+      "dateLabel": "原帖写 11 月求职，发帖显示 12 小时前，具体面试日未披露",
+      "platform": "小红书",
+      "evidence": "候选人原帖图片 · 人工逐页核读",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "同一篇推理实习复盘的第 2 图。与蔚来、Shopee 分公司整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "双缓冲怎样让权重搬运与 GPU 计算重叠？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "有前缀缓存，多轮对话为什么仍然重算历史？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "多轮对话该压缩上下文还是保留 KV Cache？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "MoE 专家负载不均怎么办？必须分离 Prefill 和 Decode 吗？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "手写数组中的最长山脉。",
+          "round": "轮次未披露",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-20",
+        "mode": "live_image",
+        "before": 0,
+        "new": 5,
+        "shortlist": [
+          1,
+          3,
+          5
+        ],
+        "counts": {
+          "paraphrase": 4,
+          "followup": 1
+        }
+      }
+    },
+    {
+      "id": "case-dec-nio",
+      "role": "AI Infra",
+      "company": "蔚来汽车",
+      "stage": "轮次未披露",
+      "level": "日常实习",
+      "title": "AI Infra · 端侧显存、异步执行与两道算法题",
+      "date": "2026-12",
+      "dateLabel": "原帖写 11 月求职，发帖显示 12 小时前，具体面试日未披露",
+      "platform": "小红书",
+      "evidence": "候选人原帖图片 · 人工逐页核读",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "同一篇推理实习复盘的第 3–4 图，第五问跨页，已合并上下文。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "权重、激活和 KV Cache 分别占多少显存？如何推导 KV 公式？",
+          "round": "轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "INT8 怎样量化？端侧 batch 为 1 时如何缓解解码带宽瓶颈？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "锁页内存是什么，为什么不能被换出？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "CUDA Stream 和 Event 怎样完成跨流同步？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "上轮 token ID 尚未返回，下一批输入怎么排？采到 EOS 呢？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "手写滑动窗口最大值。",
+          "round": "轮次未披露",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "手写环形链表判断。",
+          "round": "轮次未披露",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-20",
+        "mode": "live_image",
+        "before": 0,
+        "new": 7,
+        "shortlist": [
+          1,
+          4,
+          7
+        ],
+        "counts": {
+          "paraphrase": 7
+        }
+      }
+    },
+    {
+      "id": "case-dec-shopee",
+      "role": "AI Infra",
+      "company": "Shopee",
+      "stage": "轮次未披露",
+      "level": "日常实习",
+      "title": "AI Infra · PD 分离、KV 迁移与缓存路由",
+      "date": "2026-12",
+      "dateLabel": "原帖写 11 月求职，发帖显示 12 小时前，具体面试日未披露",
+      "platform": "小红书",
+      "evidence": "候选人原帖图片 · 人工逐页核读",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "同一篇推理实习复盘第 5 图。网关选择、缓存迁移和淘汰感知是一组连续追问。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "四个 Prefill 和四个 Decode 实例，网关怎么配对？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "P1 完成预填充，KV 还在 P1，D2 怎么继续生成？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 3,
+          "text": "多轮对话怎样复用 KV，淘汰后调度器如何感知？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 4,
+          "text": "Python 列表切片是深拷贝还是浅拷贝？",
+          "round": "轮次未披露",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "手写环形打家劫舍。",
+          "round": "轮次未披露",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-20",
+        "mode": "live_image",
+        "before": 0,
+        "new": 5,
+        "shortlist": [
+          1,
+          3,
+          5
+        ],
+        "counts": {
+          "paraphrase": 3,
+          "followup": 2
+        }
+      }
+    },
+    {
+      "id": "case-dec-xhs",
+      "role": "Agent 开发",
+      "company": "小红书",
+      "stage": "一面",
+      "level": "实习",
+      "title": "Agent 开发 · 服务健康、热点与三千万人排行榜",
+      "date": "2026-12",
+      "dateLabel": "页面显示编辑于 3 天前，面试日未披露",
+      "platform": "小红书",
+      "evidence": "正文及 6 页图片 · 人工核读",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "约 75 分钟。正文补记两道设计题，图片中的连续追问按条件合并。开头没录到的 Java 细节不补写。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "给服务选三个健康指标，如何判断是否正常？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "50 万 QPS 打到 Redis 热点，怎样优化？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "MySQL 隔离性靠什么实现，当前读怎样隔离，SELECT 如何加排他锁？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "百万行表查询最后一页，LIMIT OFFSET 在哪里慢，怎样改？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "三千万人在线，每秒十万条弹幕，容许约一分钟延迟，怎样推到屏幕？降到每秒一万条全量投递又是多少？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "三千万人实时答题，答对加二、答错减一，只要本人名次或前后十人，如何实现？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "MySQL 更新扛不住、单个 Redis ZSet 太大，怎么保证延迟可接受且结果准确？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 8,
+          "text": "十道题如何分桶？若答对加五、答错零分，全局排名怎么算？",
+          "round": "一面",
+          "lane": "算法与代码",
+          "auditState": "followup",
+          "followup": true
+        },
+        {
+          "recordId": 9,
+          "text": "仅在链表指定闭区间内相邻两两交换，末尾落单保留。",
+          "round": "一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "字母网格中如何按水平或垂直相邻路径找单词？",
+          "round": "一面",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-20",
+        "mode": "live_image",
+        "before": 0,
+        "new": 10,
+        "shortlist": [
+          1,
+          5,
+          10
+        ],
+        "counts": {
+          "paraphrase": 8,
+          "followup": 2
+        }
+      }
+    },
+    {
+      "id": "case-dec-engineering",
+      "role": "Agent 开发",
+      "company": "多家公司未披露",
+      "stage": "跨场面试复盘",
+      "level": "类型未披露",
+      "title": "Agent 开发 · 工具可靠性、上下文和长期记忆",
+      "date": "2026-12-17",
+      "dateLabel": "图内复盘日期 12 月 17 日，覆盖 11 月 21 日至 12 月 17 日",
+      "platform": "小红书",
+      "evidence": "候选人原帖图片 · 人工逐页核读",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "原帖 4 图 15 问。没有将这些问题分配给特定公司。产品实现类回答提供设计和可验证方法，不推断闭源内部机制。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "用户取消时如何让任务真正停止？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "Agent 沙箱应该隔离什么？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 3,
+          "text": "工具失败或超时怎么办？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 4,
+          "text": "Agent 的幻觉怎么治理？",
+          "round": "跨场面试复盘",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 5,
+          "text": "多个 Agent 同时改一个文件怎么协调？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 6,
+          "text": "为什么会话越长，Agent 表现越差？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 7,
+          "text": "任务清单在 Agent 中有什么用？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 8,
+          "text": "如何解释 Claude Code 的长期记忆检索？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 9,
+          "text": "怎样编写真正有用的 CLAUDE.md？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 10,
+          "text": "怎样解释 Codex 长期记忆的实现？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 11,
+          "text": "多个 Agent 之间怎样传递上下文？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 12,
+          "text": "Tool 的设计原则有哪些？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 13,
+          "text": "需求模糊时 Agent 怎么澄清？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 14,
+          "text": "API 缓存命中和未命中的价格为何有差异？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 15,
+          "text": "怎样从头设计 Agent 长期记忆？",
+          "round": "跨场面试复盘",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-20",
+        "mode": "live_image",
+        "before": 0,
+        "new": 15,
+        "shortlist": [
+          1,
+          8,
+          15
+        ],
+        "counts": {
+          "paraphrase": 15
         }
       }
     }

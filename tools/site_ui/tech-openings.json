@@ -1,0 +1,145 @@
+{
+  "checked": "2026-12-20",
+  "jobs": [
+    {
+      "company": "字节跳动",
+      "title": "Coding Agent 后训练与 RL 数据",
+      "roles": [
+        "后训练",
+        "Agentic RL",
+        "Agent 开发"
+      ],
+      "city": "北京中关村",
+      "requirements": "28、29 届在校生 · 连续至少 6 个月 · 每周至少 4 天，课业期可协商",
+      "work": "从代码仓库的真实失败轨迹中挖掘难例，做 RL 数据配比、沙箱单测与自动评测，排查奖励漏洞。",
+      "skills": "Python、Linux、Git 和可复现实验。28 届看交付深度，29 届可用开源、竞赛或科研说明动手能力。",
+      "date": "组内直招 · 显示 3 天前",
+      "apply": "原帖私信说明届别和可实习时间。",
+      "post": "case-dec-rl",
+      "resume": "image-review-dec-vlm",
+      "scope": "同公司大模型近岗，未证实同组"
+    },
+    {
+      "company": "LongCat",
+      "title": "具身大脑方向 VLM 实习生",
+      "roles": [
+        "视觉算法",
+        "后训练",
+        "基础模型"
+      ],
+      "city": "城市未写",
+      "requirements": "相关专业本科及以上 · 每周 4 天以上 · 连续 6 个月以上",
+      "work": "做具身场景数据合成、模型训练、评测和算法落地，复现并改进视觉理解与推理方法。",
+      "skills": "能独立用 Python 训练、调试与评测。硕博、VLM 研究经历、相关论文或竞赛名次优先。",
+      "date": "带教者招募 · 编辑于 5 小时前",
+      "apply": "原帖邮箱投递或私信概述研究方向。",
+      "post": "case-dec-vision",
+      "resume": "image-review-dec-vlm",
+      "scope": "同行 VLM，面试公司未披露"
+    },
+    {
+      "company": "京东云",
+      "title": "AI Infra 推理引擎与调度",
+      "roles": [
+        "AI Infra",
+        "高性能计算"
+      ],
+      "city": "北京亦庄",
+      "requirements": "本科高年级、硕博在读 · 日常、暑期或 TGT · 周期未写",
+      "work": "基于 SGLang 或 vLLM 做优先级调度、分块预填充、PD 分离和 KV 管理，比较首字时间、逐字耗时及 GPU 效率。",
+      "skills": "计算机相关专业，Python 或 C++ 开发能力及 Linux 基础。CUDA、框架或系统性能优化经验加分。",
+      "date": "招聘图两页 · 12-10",
+      "apply": "原帖邮箱或私信，说明研究兴趣和可到岗时间。",
+      "post": "case-dec-shopee",
+      "resume": "image-review-dec-tier",
+      "scope": "同行推理调度，Shopee 日常实习"
+    },
+    {
+      "company": "腾讯混元",
+      "title": "AI Infra 青云及日常实习",
+      "roles": [
+        "AI Infra",
+        "高性能计算",
+        "Agentic RL"
+      ],
+      "city": "城市未写",
+      "requirements": "28 届及以后在校生 · 未写每周天数和周期",
+      "work": "同一招募涵盖六个方向。AI 系统自动优化、异构算力调度、分布式训练、推理框架与算子、压缩和软硬件协同、研发平台与 Agent 执行环境。",
+      "skills": "强调从模型、框架到硬件的系统分析。推理方向列有长上下文、KV Cache、通信优化及 Agentic RL 采样加速。",
+      "date": "腾讯青云计划发布 · 2 天前",
+      "apply": "按原帖指引检索「腾讯青云计划」，核对具体方向。",
+      "post": "case-dec-byteinfra",
+      "resume": "image-review-dec-schedule",
+      "scope": "同行推理实习，字节跳动"
+    },
+    {
+      "company": "快手",
+      "title": "内部 Agent 开发实习继任",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "杭州",
+      "requirements": "未写届别、学历及实习周期",
+      "work": "开发接入内部业务流程的编码与交付工具，跟进任务从需求到交付的全过程。",
+      "skills": "发布者偏好已有相关实习的候选人，未核实为统一筛选门槛。",
+      "date": "实习生找继任 · 1 小时前",
+      "apply": "原帖私信，由发布者筛选后转交团队。",
+      "post": "case-dec-engineering",
+      "resume": "image-review-dec-replay",
+      "scope": "同方向跨场复盘，公司未披露"
+    },
+    {
+      "company": "智元创新",
+      "title": "全模态大模型算法实习生",
+      "roles": [
+        "后训练",
+        "基础模型",
+        "视觉算法"
+      ],
+      "city": "上海线下",
+      "requirements": "28 届及以后 · 相关专业硕博在读 · 至少 6 个月，1 年优先",
+      "work": "全模态 SFT、RL 对齐与在线蒸馏，参与数据打分、思维链合成、评测体系及具身交互实验。",
+      "skills": "招聘图写有 985/211、相关方向一作或共同一作顶会顶刊，或大厂长期或旗舰模型实习经历。",
+      "date": "正文与图 1–3 · 编辑于 2 天前",
+      "apply": "正文强调 2027 年到岗，毕业年份为 2028 及以后。申请前核对研究方向和成果。",
+      "post": "case-dec-vip",
+      "resume": "image-review-dec-vlm",
+      "scope": "同行后训练，唯品会一面"
+    },
+    {
+      "company": "京东健康",
+      "title": "医疗大模型后训练与智能体实习",
+      "roles": [
+        "后训练",
+        "Agentic RL",
+        "基础模型"
+      ],
+      "city": "北京",
+      "requirements": "28 届硕博 · 6 个月以上 · 每周天数未写",
+      "work": "长上下文、多模态后训练和 RL 基础设施，涉及数据配比、指令合成、奖励建模与工具规划。",
+      "skills": "相关专业、NLP 基础、编程语言与深度学习框架。原帖列出一作论文及竞赛、项目经历要求，具体筛选口径需向团队确认。",
+      "date": "团队招募 · 6 天前",
+      "apply": "按原帖联系发布者，确认方向和名额。",
+      "post": "case-dec-rl",
+      "resume": "image-review-dec-vlm",
+      "scope": "同方向实习，字节跳动"
+    },
+    {
+      "company": "MiniMax",
+      "title": "统一多模态视觉系统实习线索",
+      "roles": [
+        "视觉算法",
+        "基础模型"
+      ],
+      "city": "城市未写",
+      "requirements": "实习及正式岗位并招 · 年级、到岗频次和周期未披露",
+      "work": "视觉理解与生成的统一建模，覆盖模型、数据和系统工程。原帖未拆分各子岗职责。",
+      "skills": "发帖人提及目标院校偏好。未见独立职位编号和统一硬门槛。",
+      "date": "内推线索 · 编辑于 12-10",
+      "apply": "原帖邮件或私信，先确认子方向及实习名额。",
+      "post": "case-dec-vision",
+      "resume": "image-review-dec-vlm",
+      "scope": "同行 VLM，面试公司未披露"
+    }
+  ]
+}

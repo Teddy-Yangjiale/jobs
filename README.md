@@ -6,6 +6,8 @@
 
 **[打开实习准备站](https://teddy-yangjiale.github.io/jobs/)**，浏览器直接使用。
 
+- [A 类近期招聘](https://teddy-yangjiale.github.io/jobs/#openings) · 2026-12-20 核读的 8 条小红书招聘线索，可按方向筛选，附近岗面经和匿名简历。实际名额请以团队和企业招聘系统为准。
+
 - [A 类面经地图](https://teddy-yangjiale.github.io/jobs/interview-map.html) · 从岗位总览进入，按公司和轮次查看题目、参考回答和快速练习。
 - [A 类简历项目库](https://teddy-yangjiale.github.io/jobs/resume-projects.html) · 浏览 100 份 OCR 试点简历和后续人工核读的简历。每份带匿名项目拆解和岗位模拟题。
 - [Agent 开发面经](https://teddy-yangjiale.github.io/jobs/interview-map.html#role=Agent%20%E5%BC%80%E5%8F%91)和 [Agent 开发简历项目](https://teddy-yangjiale.github.io/jobs/resume-projects.html#role=Agent%20%E5%BC%80%E5%8F%91)可直接打开。

@@ -14,6 +14,14 @@
   padding: clamp(22px, 4vw, 40px) clamp(16px, 3vw, 32px) 64px;
 }
 
+#openings { scroll-margin-top: 80px; }
+#openings summary { cursor: pointer; font-weight: 700; line-height: 1.6; }
+#openings p { line-height: 1.7; margin: 8px 0; }
+#openings .jobs-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr)); }
+#openings .role-card { min-width:0; overflow-wrap:anywhere; }
+#openings .job-meta { font-size:13px; opacity:.82; }
+#openings .job-req { font-weight:600; }
+#openings select { max-width:100%; padding:7px 12px; margin: 4px 0 16px; font:inherit; border-radius:8px; background:var(--surface); color:inherit; border:1px solid var(--line); }
 /* Hero */
 .hero {
   background: var(--surface);
@@ -455,6 +463,7 @@
         <p class="hero-sub">按「大类 → 领域分组 → 细分方向 → 资料视角」四级组织。先定位目标方向，再切换面经地图、匿名简历项目库或岗位 JD，所有页面均支持离线阅读。</p>
       </div>
       <div class="hero-quick">
+        <a class="btn" href="#openings">A 类 · 近期招聘</a>
         <a class="btn btn-primary" href="interview-map.html">A 类 · 技术面经</a>
         <a class="btn btn-soft" href="resume-projects.html">A 类 · 简历项目</a>
         <a class="btn" href="business-roles.html">B 类 · 产品与业务</a>
@@ -463,6 +472,12 @@
     <div id="kpi-grid" class="kpi-grid" aria-label="站点数据概览"></div>
   </section>
 
+  <details class="hero" id="openings">
+    <summary id="job-title">A 类近期招聘</summary>
+    <p class="job-meta">小红书原帖核读，时间为核对时页面所示。企业官网在招状态与剩余名额未复核。配套面经和匿名项目仅供同方向备考，未确认来自同一团队。</p>
+    <select id="job-filter" aria-label="筛选招聘方向"></select>
+    <div class="jobs-grid" id="job-list"></div>
+  </details>
   <div class="directory-bar">
     <div class="seg-tabs" role="tablist" aria-label="筛选岗位大类" id="cat-tabs">
       <button type="button" role="tab" data-filter="all" aria-pressed="true">全部方向 <span class="seg-count" id="count-all"></span></button>
@@ -500,6 +515,34 @@ const linkEl = (href, cls, text, external = false) => {
   return a;
 };
 
+const jobs = data.openings.jobs;
+const jobFilter = $('job-filter');
+const jobRoles = [...new Set(jobs.flatMap(j => j.roles))];
+jobFilter.add(new Option('全部招聘线索', ''));
+for (const role of jobRoles) jobFilter.add(new Option(role,role));
+$('job-title').textContent = `A 类近期招聘 · ${jobs.length} 条线索 · ${data.openings.checked} 核对`;
+function renderJobs() {
+  $('job-list').replaceChildren(...jobs.filter(j => !jobFilter.value || j.roles.includes(jobFilter.value)).map(j => {
+    const card = el('article','role-card');
+    const links = el('div','role-card-links');
+    links.append(linkEl('interview-map.html#post='+j.post,'card-link','近岗面经 →'),
+                 linkEl('resume-projects.html#case='+j.resume,'card-link card-link-secondary','匿名简历项目'));
+    card.append(el('span','job-meta',j.date), el('h3','role-card-title',j.company+' · '+j.title),
+        el('p','job-req',j.city+' · '+j.requirements), el('p','',j.work), el('p','',j.skills),
+        el('p','job-meta',j.apply),el('p','job-meta','配套面经 · '+j.scope),links);
+    return card;
+  }));
+}
+function showJobs(role = '') {
+  jobFilter.value = role;
+  renderJobs();
+  $('openings').open = true;
+  $('openings').scrollIntoView({block:'start'});
+}
+jobFilter.onchange = renderJobs;
+renderJobs();
+document.querySelector('a[href="#openings"]').onclick = () => showJobs();
+if (location.hash === '#openings') showJobs();
 const t = data.totals;
 $('count-all').textContent = t.roles;
 $('count-a').textContent = t.aRoles;
@@ -507,7 +550,7 @@ $('count-b').textContent = t.bRoles;
 
 const kpis = [
   { label: '覆盖细分方向', value: `${t.roles} 个`, detail: `A 类 ${t.aRoles} 技术 · B 类 ${t.bRoles} 产品业务` },
-  { label: 'A 类 · 技术面经', value: `${t.aQuestions.toLocaleString('zh-CN')} 题`, detail: `${t.aPosts} 篇结构化面经 · 含快速练习` },
+  { label: 'A 类 · 技术面经', value: `${t.aQuestions.toLocaleString('zh-CN')} 题`, detail: `${t.aPosts} 条面经记录 · 含快速练习` },
   { label: 'A 类 · 简历项目库', value: `${t.resumes} 份`, detail: `${t.projects} 段项目拆解 · ${t.simulations} 道模拟题` },
   { label: 'B 类 · 产品与业务', value: `${t.bJobs} 条 JD`, detail: `${t.bQuestions} 道详解 · ${t.bSourceNotes} 条摘记 · ${t.bProjects} 个项目` },
 ];
@@ -552,6 +595,12 @@ function renderACard(role) {
     linkEl(interviewUrl, 'card-link', '面经地图 →'),
     linkEl(resumeUrl, 'card-link card-link-secondary', '简历项目库')
   );
+  const nJobs = jobs.filter(j => j.roles.includes(role.name)).length;
+  if (nJobs) {
+    const link = linkEl('#openings', 'card-link card-link-secondary', '近期招聘 · '+nJobs);
+    link.onclick = () => showJobs(role.name);
+    actions.append(link);
+  }
   card.append(actions);
   return card;
 }

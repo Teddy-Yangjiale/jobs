@@ -754,6 +754,14 @@ pre code {
   padding: clamp(22px, 4vw, 40px) clamp(16px, 3vw, 32px) 64px;
 }
 
+#openings { scroll-margin-top: 80px; }
+#openings summary { cursor: pointer; font-weight: 700; line-height: 1.6; }
+#openings p { line-height: 1.7; margin: 8px 0; }
+#openings .jobs-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr)); }
+#openings .role-card { min-width:0; overflow-wrap:anywhere; }
+#openings .job-meta { font-size:13px; opacity:.82; }
+#openings .job-req { font-weight:600; }
+#openings select { max-width:100%; padding:7px 12px; margin: 4px 0 16px; font:inherit; border-radius:8px; background:var(--surface); color:inherit; border:1px solid var(--line); }
 /* Hero */
 .hero {
   background: var(--surface);
@@ -1195,6 +1203,7 @@ pre code {
         <p class="hero-sub">按「大类 → 领域分组 → 细分方向 → 资料视角」四级组织。先定位目标方向，再切换面经地图、匿名简历项目库或岗位 JD，所有页面均支持离线阅读。</p>
       </div>
       <div class="hero-quick">
+        <a class="btn" href="#openings">A 类 · 近期招聘</a>
         <a class="btn btn-primary" href="interview-map.html">A 类 · 技术面经</a>
         <a class="btn btn-soft" href="resume-projects.html">A 类 · 简历项目</a>
         <a class="btn" href="business-roles.html">B 类 · 产品与业务</a>
@@ -1203,6 +1212,12 @@ pre code {
     <div id="kpi-grid" class="kpi-grid" aria-label="站点数据概览"></div>
   </section>
 
+  <details class="hero" id="openings">
+    <summary id="job-title">A 类近期招聘</summary>
+    <p class="job-meta">小红书原帖核读，时间为核对时页面所示。企业官网在招状态与剩余名额未复核。配套面经和匿名项目仅供同方向备考，未确认来自同一团队。</p>
+    <select id="job-filter" aria-label="筛选招聘方向"></select>
+    <div class="jobs-grid" id="job-list"></div>
+  </details>
   <div class="directory-bar">
     <div class="seg-tabs" role="tablist" aria-label="筛选岗位大类" id="cat-tabs">
       <button type="button" role="tab" data-filter="all" aria-pressed="true">全部方向 <span class="seg-count" id="count-all"></span></button>
@@ -1222,7 +1237,7 @@ pre code {
     <div class="footer-links" id="footer-links"></div>
   </footer>
 </main>
-<script type="application/json" id="home-data">{"range":"2026.09.01 – 2026.12.07","businessChecked":"2026-12-16","repoUrl":"https://github.com/Teddy-Yangjiale/jobs","rawJobsUrl":"https://github.com/Teddy-Yangjiale/jobs/blob/main/reports/2026-09-01_to_2026-12-07-jobs.md","totals":{"roles":21,"aRoles":9,"bRoles":12,"aPosts":217,"aQuestions":2018,"resumes":103,"projects":249,"simulations":634,"bJobs":20,"bInterviews":47,"bQuestions":110,"bSourceNotes":204,"bProjects":43},"aGroups":[{"index":"01","name":"大模型与算法","roles":[{"name":"基础模型","summary":"预训练架构、Scaling、Attention 与长上下文机制","posts":16,"questions":32,"resumes":2,"simulations":12},{"name":"后训练","summary":"SFT、DPO / GRPO 对齐、合成数据与 Reward 评测","posts":29,"questions":274,"resumes":19,"simulations":120},{"name":"视觉算法","summary":"多模态感知、检测分割、生成模型与 3D 视觉","posts":18,"questions":122,"resumes":15,"simulations":94}]},{"index":"02","name":"Agent 与强化学习","roles":[{"name":"Agent 开发","summary":"工具调用、RAG、记忆规划与多 Agent 编排工程","posts":43,"questions":611,"resumes":40,"simulations":228},{"name":"Agentic RL","summary":"环境交互轨迹、工具使用强化学习与策略优化","posts":16,"questions":98,"resumes":10,"simulations":60}]},{"index":"03","name":"系统、算力与图形","roles":[{"name":"AI Infra","summary":"推理引擎、KV Cache、并行训练与显存通信优化","posts":61,"questions":741,"resumes":9,"simulations":42},{"name":"高性能计算","summary":"CUDA / Triton 算子、访存带宽与异构加速","posts":19,"questions":69,"resumes":7,"simulations":33},{"name":"图形渲染","summary":"实时渲染管线、PBR、光追与着色器优化","posts":7,"questions":47,"resumes":3,"simulations":18},{"name":"技术美术","summary":"DCC / 引擎管线工具、材质着色与性能优化","posts":8,"questions":24,"resumes":5,"simulations":27}]}],"bGroups":[{"index":"01","name":"产品与分析","roles":[{"id":"ai-product","name":"AI 产品经理","summary":"用需求和验收指标把模型能力接进实际工作流。优先准备任务拆解、Agent 评测和落地取舍。","jobs":2,"interviews":5,"questions":12,"projectQuestions":1,"projectCount":3,"sourceNotes":16},{"id":"product-manager","name":"产品经理（用户／平台／商业化）","summary":"同一方向包含 C 端体验、B 端平台和商业化产品。用需求证据和上线验证解释产品取舍。","jobs":2,"interviews":3,"questions":7,"projectQuestions":1,"projectCount":4,"sourceNotes":11},{"id":"data-analysis","name":"数据分析","summary":"用 SQL 和验证链查清数据是否真实变化，定位业务问题并提供后续检验办法。","jobs":1,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":5,"sourceNotes":20},{"id":"business-analysis","name":"商业分析","summary":"从业务目标、单位经济和决策约束出发，验证增长与利润机会。","jobs":2,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":4,"sourceNotes":14},{"id":"product-operations","name":"产品运营","summary":"看功能的使用和业务落地，准备用户反馈、运营动作、实验与版本协同。","jobs":1,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":3,"sourceNotes":18},{"id":"user-research","name":"用户研究","summary":"从决策问题反推招募、访谈和问卷，交付可行动的证据与局限。","jobs":1,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":3,"sourceNotes":19}]},{"index":"02","name":"电商与市场","roles":[{"id":"domestic-ecommerce","name":"国内电商运营","summary":"类目、品牌商家和平台运营。准备供给诊断、商家沟通、商品数据和活动复盘。","jobs":2,"interviews":3,"questions":8,"projectQuestions":1,"projectCount":3,"sourceNotes":20},{"id":"crossborder-ecommerce","name":"跨境电商运营","summary":"连接市场、商家供给和跨境履约。用本地化和贡献利润判断运营动作。","jobs":2,"interviews":4,"questions":10,"projectQuestions":1,"projectCount":4,"sourceNotes":16},{"id":"marketing-planning","name":"市场策划","summary":"以目标、人群、渠道和执行约束设计整合活动，再用增量和成本复盘。","jobs":1,"interviews":3,"questions":7,"projectQuestions":1,"projectCount":3,"sourceNotes":19},{"id":"social-media","name":"新媒体运营","summary":"围绕内容脚本、账号节奏、受众互动及转化迭代账号。","jobs":2,"interviews":4,"questions":8,"projectQuestions":1,"projectCount":3,"sourceNotes":19}]},{"index":"03","name":"供应链与采购","roles":[{"id":"supply-chain","name":"供应链管理","summary":"准备需求预测、库存与履约的联合决策。通过异常诊断解释成本和服务水平的取舍。","jobs":2,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":4,"sourceNotes":13},{"id":"procurement","name":"采购","summary":"围绕需求、寻源、总成本、合规和供应商履约准备案例。","jobs":2,"interviews":5,"questions":13,"projectQuestions":1,"projectCount":4,"sourceNotes":19}]}]}</script>
+<script type="application/json" id="home-data">{"range":"2026.09.01 – 2026.12.20","openings":{"checked":"2026-12-20","jobs":[{"company":"字节跳动","title":"Coding Agent 后训练与 RL 数据","roles":["后训练","Agentic RL","Agent 开发"],"city":"北京中关村","requirements":"28、29 届在校生 · 连续至少 6 个月 · 每周至少 4 天，课业期可协商","work":"从代码仓库的真实失败轨迹中挖掘难例，做 RL 数据配比、沙箱单测与自动评测，排查奖励漏洞。","skills":"Python、Linux、Git 和可复现实验。28 届看交付深度，29 届可用开源、竞赛或科研说明动手能力。","date":"组内直招 · 显示 3 天前","apply":"原帖私信说明届别和可实习时间。","post":"case-dec-rl","resume":"image-review-dec-vlm","scope":"同公司大模型近岗，未证实同组"},{"company":"LongCat","title":"具身大脑方向 VLM 实习生","roles":["视觉算法","后训练","基础模型"],"city":"城市未写","requirements":"相关专业本科及以上 · 每周 4 天以上 · 连续 6 个月以上","work":"做具身场景数据合成、模型训练、评测和算法落地，复现并改进视觉理解与推理方法。","skills":"能独立用 Python 训练、调试与评测。硕博、VLM 研究经历、相关论文或竞赛名次优先。","date":"带教者招募 · 编辑于 5 小时前","apply":"原帖邮箱投递或私信概述研究方向。","post":"case-dec-vision","resume":"image-review-dec-vlm","scope":"同行 VLM，面试公司未披露"},{"company":"京东云","title":"AI Infra 推理引擎与调度","roles":["AI Infra","高性能计算"],"city":"北京亦庄","requirements":"本科高年级、硕博在读 · 日常、暑期或 TGT · 周期未写","work":"基于 SGLang 或 vLLM 做优先级调度、分块预填充、PD 分离和 KV 管理，比较首字时间、逐字耗时及 GPU 效率。","skills":"计算机相关专业，Python 或 C++ 开发能力及 Linux 基础。CUDA、框架或系统性能优化经验加分。","date":"招聘图两页 · 12-10","apply":"原帖邮箱或私信，说明研究兴趣和可到岗时间。","post":"case-dec-shopee","resume":"image-review-dec-tier","scope":"同行推理调度，Shopee 日常实习"},{"company":"腾讯混元","title":"AI Infra 青云及日常实习","roles":["AI Infra","高性能计算","Agentic RL"],"city":"城市未写","requirements":"28 届及以后在校生 · 未写每周天数和周期","work":"同一招募涵盖六个方向。AI 系统自动优化、异构算力调度、分布式训练、推理框架与算子、压缩和软硬件协同、研发平台与 Agent 执行环境。","skills":"强调从模型、框架到硬件的系统分析。推理方向列有长上下文、KV Cache、通信优化及 Agentic RL 采样加速。","date":"腾讯青云计划发布 · 2 天前","apply":"按原帖指引检索「腾讯青云计划」，核对具体方向。","post":"case-dec-byteinfra","resume":"image-review-dec-schedule","scope":"同行推理实习，字节跳动"},{"company":"快手","title":"内部 Agent 开发实习继任","roles":["Agent 开发"],"city":"杭州","requirements":"未写届别、学历及实习周期","work":"开发接入内部业务流程的编码与交付工具，跟进任务从需求到交付的全过程。","skills":"发布者偏好已有相关实习的候选人，未核实为统一筛选门槛。","date":"实习生找继任 · 1 小时前","apply":"原帖私信，由发布者筛选后转交团队。","post":"case-dec-engineering","resume":"image-review-dec-replay","scope":"同方向跨场复盘，公司未披露"},{"company":"智元创新","title":"全模态大模型算法实习生","roles":["后训练","基础模型","视觉算法"],"city":"上海线下","requirements":"28 届及以后 · 相关专业硕博在读 · 至少 6 个月，1 年优先","work":"全模态 SFT、RL 对齐与在线蒸馏，参与数据打分、思维链合成、评测体系及具身交互实验。","skills":"招聘图写有 985/211、相关方向一作或共同一作顶会顶刊，或大厂长期或旗舰模型实习经历。","date":"正文与图 1–3 · 编辑于 2 天前","apply":"正文强调 2027 年到岗，毕业年份为 2028 及以后。申请前核对研究方向和成果。","post":"case-dec-vip","resume":"image-review-dec-vlm","scope":"同行后训练，唯品会一面"},{"company":"京东健康","title":"医疗大模型后训练与智能体实习","roles":["后训练","Agentic RL","基础模型"],"city":"北京","requirements":"28 届硕博 · 6 个月以上 · 每周天数未写","work":"长上下文、多模态后训练和 RL 基础设施，涉及数据配比、指令合成、奖励建模与工具规划。","skills":"相关专业、NLP 基础、编程语言与深度学习框架。原帖列出一作论文及竞赛、项目经历要求，具体筛选口径需向团队确认。","date":"团队招募 · 6 天前","apply":"按原帖联系发布者，确认方向和名额。","post":"case-dec-rl","resume":"image-review-dec-vlm","scope":"同方向实习，字节跳动"},{"company":"MiniMax","title":"统一多模态视觉系统实习线索","roles":["视觉算法","基础模型"],"city":"城市未写","requirements":"实习及正式岗位并招 · 年级、到岗频次和周期未披露","work":"视觉理解与生成的统一建模，覆盖模型、数据和系统工程。原帖未拆分各子岗职责。","skills":"发帖人提及目标院校偏好。未见独立职位编号和统一硬门槛。","date":"内推线索 · 编辑于 12-10","apply":"原帖邮件或私信，先确认子方向及实习名额。","post":"case-dec-vision","resume":"image-review-dec-vlm","scope":"同行 VLM，面试公司未披露"}]},"businessChecked":"2026-12-20","repoUrl":"https://github.com/Teddy-Yangjiale/jobs","rawJobsUrl":"https://github.com/Teddy-Yangjiale/jobs/blob/main/reports/2026-09-01_to_2026-12-07-jobs.md","totals":{"roles":21,"aRoles":9,"bRoles":12,"aPosts":225,"aQuestions":2100,"resumes":108,"projects":258,"simulations":655,"bJobs":20,"bInterviews":48,"bQuestions":114,"bSourceNotes":204,"bProjects":43},"aGroups":[{"index":"01","name":"大模型与算法","roles":[{"name":"基础模型","summary":"预训练架构、Scaling、Attention 与长上下文机制","posts":16,"questions":32,"resumes":2,"simulations":12},{"name":"后训练","summary":"SFT、DPO / GRPO 对齐、合成数据与 Reward 评测","posts":31,"questions":304,"resumes":20,"simulations":123},{"name":"视觉算法","summary":"多模态感知、检测分割、生成模型与 3D 视觉","posts":19,"questions":132,"resumes":16,"simulations":97}]},{"index":"02","name":"Agent 与强化学习","roles":[{"name":"Agent 开发","summary":"工具调用、RAG、记忆规划与多 Agent 编排工程","posts":45,"questions":636,"resumes":42,"simulations":234},{"name":"Agentic RL","summary":"环境交互轨迹、工具使用强化学习与策略优化","posts":16,"questions":98,"resumes":10,"simulations":60}]},{"index":"03","name":"系统、算力与图形","roles":[{"name":"AI Infra","summary":"推理引擎、KV Cache、并行训练与显存通信优化","posts":64,"questions":758,"resumes":11,"simulations":48},{"name":"高性能计算","summary":"CUDA / Triton 算子、访存带宽与异构加速","posts":19,"questions":69,"resumes":8,"simulations":36},{"name":"图形渲染","summary":"实时渲染管线、PBR、光追与着色器优化","posts":7,"questions":47,"resumes":3,"simulations":18},{"name":"技术美术","summary":"DCC / 引擎管线工具、材质着色与性能优化","posts":8,"questions":24,"resumes":5,"simulations":27}]}],"bGroups":[{"index":"01","name":"产品与分析","roles":[{"id":"ai-product","name":"AI 产品经理","summary":"用需求和验收指标把模型能力接进实际工作流。优先准备任务拆解、Agent 评测和落地取舍。","jobs":2,"interviews":6,"questions":16,"projectQuestions":1,"projectCount":3,"sourceNotes":16},{"id":"product-manager","name":"产品经理（用户／平台／商业化）","summary":"同一方向包含 C 端体验、B 端平台和商业化产品。用需求证据和上线验证解释产品取舍。","jobs":2,"interviews":3,"questions":7,"projectQuestions":1,"projectCount":4,"sourceNotes":11},{"id":"data-analysis","name":"数据分析","summary":"用 SQL 和验证链查清数据是否真实变化，定位业务问题并提供后续检验办法。","jobs":1,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":5,"sourceNotes":20},{"id":"business-analysis","name":"商业分析","summary":"从业务目标、单位经济和决策约束出发，验证增长与利润机会。","jobs":2,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":4,"sourceNotes":14},{"id":"product-operations","name":"产品运营","summary":"看功能的使用和业务落地，准备用户反馈、运营动作、实验与版本协同。","jobs":1,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":3,"sourceNotes":18},{"id":"user-research","name":"用户研究","summary":"从决策问题反推招募、访谈和问卷，交付可行动的证据与局限。","jobs":1,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":3,"sourceNotes":19}]},{"index":"02","name":"电商与市场","roles":[{"id":"domestic-ecommerce","name":"国内电商运营","summary":"类目、品牌商家和平台运营。准备供给诊断、商家沟通、商品数据和活动复盘。","jobs":2,"interviews":3,"questions":8,"projectQuestions":1,"projectCount":3,"sourceNotes":20},{"id":"crossborder-ecommerce","name":"跨境电商运营","summary":"连接市场、商家供给和跨境履约。用本地化和贡献利润判断运营动作。","jobs":2,"interviews":4,"questions":10,"projectQuestions":1,"projectCount":4,"sourceNotes":16},{"id":"marketing-planning","name":"市场策划","summary":"以目标、人群、渠道和执行约束设计整合活动，再用增量和成本复盘。","jobs":1,"interviews":3,"questions":7,"projectQuestions":1,"projectCount":3,"sourceNotes":19},{"id":"social-media","name":"新媒体运营","summary":"围绕内容脚本、账号节奏、受众互动及转化迭代账号。","jobs":2,"interviews":4,"questions":8,"projectQuestions":1,"projectCount":3,"sourceNotes":19}]},{"index":"03","name":"供应链与采购","roles":[{"id":"supply-chain","name":"供应链管理","summary":"准备需求预测、库存与履约的联合决策。通过异常诊断解释成本和服务水平的取舍。","jobs":2,"interviews":4,"questions":9,"projectQuestions":1,"projectCount":4,"sourceNotes":13},{"id":"procurement","name":"采购","summary":"围绕需求、寻源、总成本、合规和供应商履约准备案例。","jobs":2,"interviews":5,"questions":13,"projectQuestions":1,"projectCount":4,"sourceNotes":19}]}]}</script>
 <script>
 'use strict';
 const data = JSON.parse(document.getElementById('home-data').textContent);
@@ -1240,6 +1255,34 @@ const linkEl = (href, cls, text, external = false) => {
   return a;
 };
 
+const jobs = data.openings.jobs;
+const jobFilter = $('job-filter');
+const jobRoles = [...new Set(jobs.flatMap(j => j.roles))];
+jobFilter.add(new Option('全部招聘线索', ''));
+for (const role of jobRoles) jobFilter.add(new Option(role,role));
+$('job-title').textContent = `A 类近期招聘 · ${jobs.length} 条线索 · ${data.openings.checked} 核对`;
+function renderJobs() {
+  $('job-list').replaceChildren(...jobs.filter(j => !jobFilter.value || j.roles.includes(jobFilter.value)).map(j => {
+    const card = el('article','role-card');
+    const links = el('div','role-card-links');
+    links.append(linkEl('interview-map.html#post='+j.post,'card-link','近岗面经 →'),
+                 linkEl('resume-projects.html#case='+j.resume,'card-link card-link-secondary','匿名简历项目'));
+    card.append(el('span','job-meta',j.date), el('h3','role-card-title',j.company+' · '+j.title),
+        el('p','job-req',j.city+' · '+j.requirements), el('p','',j.work), el('p','',j.skills),
+        el('p','job-meta',j.apply),el('p','job-meta','配套面经 · '+j.scope),links);
+    return card;
+  }));
+}
+function showJobs(role = '') {
+  jobFilter.value = role;
+  renderJobs();
+  $('openings').open = true;
+  $('openings').scrollIntoView({block:'start'});
+}
+jobFilter.onchange = renderJobs;
+renderJobs();
+document.querySelector('a[href="#openings"]').onclick = () => showJobs();
+if (location.hash === '#openings') showJobs();
 const t = data.totals;
 $('count-all').textContent = t.roles;
 $('count-a').textContent = t.aRoles;
@@ -1247,7 +1290,7 @@ $('count-b').textContent = t.bRoles;
 
 const kpis = [
   { label: '覆盖细分方向', value: `${t.roles} 个`, detail: `A 类 ${t.aRoles} 技术 · B 类 ${t.bRoles} 产品业务` },
-  { label: 'A 类 · 技术面经', value: `${t.aQuestions.toLocaleString('zh-CN')} 题`, detail: `${t.aPosts} 篇结构化面经 · 含快速练习` },
+  { label: 'A 类 · 技术面经', value: `${t.aQuestions.toLocaleString('zh-CN')} 题`, detail: `${t.aPosts} 条面经记录 · 含快速练习` },
   { label: 'A 类 · 简历项目库', value: `${t.resumes} 份`, detail: `${t.projects} 段项目拆解 · ${t.simulations} 道模拟题` },
   { label: 'B 类 · 产品与业务', value: `${t.bJobs} 条 JD`, detail: `${t.bQuestions} 道详解 · ${t.bSourceNotes} 条摘记 · ${t.bProjects} 个项目` },
 ];
@@ -1292,6 +1335,12 @@ function renderACard(role) {
     linkEl(interviewUrl, 'card-link', '面经地图 →'),
     linkEl(resumeUrl, 'card-link card-link-secondary', '简历项目库')
   );
+  const nJobs = jobs.filter(j => j.roles.includes(role.name)).length;
+  if (nJobs) {
+    const link = linkEl('#openings', 'card-link card-link-secondary', '近期招聘 · '+nJobs);
+    link.onclick = () => showJobs(role.name);
+    actions.append(link);
+  }
   card.append(actions);
   return card;
 }

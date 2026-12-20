@@ -1770,6 +1770,7 @@ window.addEventListener('hashchange', () => {
 
 $('method').append(created('p', '', '重点题依据可见原文、原帖存档或标注出处的公开整理，按原轮次展示。参考回答由本项目编写，面试时请结合个人真实项目经历与实测数据作答。'));
 if (data.anonymized) {
+  $('related-reports').append(link('A 类近期招聘', 'index.html#openings'));
   $('search').placeholder = '搜索公司、岗位或题目…';
   $('access-filter').style.display = 'none';
   $('related-reports').append(link('A 类原始岗位表 (GitHub) ↗', RAW_JOBS_REPORT_URL));

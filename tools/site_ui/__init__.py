@@ -109,6 +109,17 @@ def build_home_data(root: Path = ROOT) -> dict:
         (root / "tools" / "business_roles" / "roles.json").read_text(encoding="utf-8")
     )
     resumes = extract_resume_dataset(root / "reports" / "resume-projects.html")
+    openings = json.loads((root / "tools/site_ui/tech-openings.json").read_text(encoding="utf-8"))
+    post_ids = {a["id"] for a in interviews["articles"]}
+    case_ids = {c["id"] for c in resumes["cases"]}
+    seen = set()
+    for job in openings["jobs"]:
+        key = (job["company"], job["title"])
+        if key in seen or not job["roles"] or set(job["roles"]) - set(interviews["roles"]):
+            raise ValueError(f"Duplicate or unclassified opening: {key}")
+        if job["post"] not in post_ids or job["resume"] not in case_ids:
+            raise ValueError(f"Missing preparation material: {key}")
+        seen.add(key)
 
     a_role_stats = {}
     for role in interviews["roles"]:
@@ -175,6 +186,7 @@ def build_home_data(root: Path = ROOT) -> dict:
 
     return {
         "range": interviews.get("range", ""),
+        "openings": openings,
         "businessChecked": business.get("checked", ""),
         "repoUrl": REPO_URL,
         "rawJobsUrl": RAW_JOBS_REPORT_URL,
