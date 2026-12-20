@@ -1,6 +1,1032 @@
 {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "jobs": [
+    {
+      "company": "Adobe Research",
+      "title": "AdobeVLM 暑研（转述）",
+      "roles": [
+        "视觉算法",
+        "Agent 开发",
+        "后训练",
+        "基础模型"
+      ],
+      "city": "未注明",
+      "requirements": "2027 暑期，另有全职，重视机器学习或视觉方向论文",
+      "work": "参与大规模视觉语言模型 SFT、RL 或智能体系统研究",
+      "skills": "VLM、Agent",
+      "date": "12 月 21 日核读 · 页面 12-20 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-9",
+      "resume": "image-review-wave-3",
+      "scope": "跨域泛化与训练显存"
+    },
+    {
+      "company": "小红书",
+      "title": "交互式视频生成",
+      "roles": [
+        "视觉算法",
+        "Agent 开发",
+        "后训练"
+      ],
+      "city": "未注明",
+      "requirements": "熟悉深度学习，有生成、世界模型或 Agent 研究，独立演示项目加分",
+      "work": "可选流式生成与少步蒸馏、交互世界模型、代码与视频生成融合",
+      "skills": "动作控制、少步蒸馏",
+      "date": "12 月 21 日核读 · 页面 12-20 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-19",
+      "resume": "image-review-wave-4",
+      "scope": "驾驶轨迹和端到端建模"
+    },
+    {
+      "company": "炽光时代",
+      "title": "智能体全栈开发",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "深圳南山",
+      "requirements": "未列出勤和学历，提到表现好可转正",
+      "work": "开发结合大模型、检索增强和多智能体协作的应用",
+      "skills": "RAG、多智能体",
+      "date": "12 月 21 日核读 · 页面 12-20 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-2",
+      "resume": "image-review-wave-2",
+      "scope": "并行状态合并与大工具返回"
+    },
+    {
+      "company": "字节跳动",
+      "title": "TikTok 生成式搜索算法",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "北京",
+      "requirements": "本硕博均可，每周至少 4 天、半年以上，熟悉 Python 或 C++",
+      "work": "结合意图、语义召回与排序优化生成式搜索，用 SFT 和 GRPO 对齐搜索 Agent",
+      "skills": "检索排序、GRPO",
+      "date": "12 月 21 日核读 · 页面 12-19 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-14",
+      "resume": "image-review-wave-5",
+      "scope": "多模态分类奖励"
+    },
+    {
+      "company": "未具名团队",
+      "title": "短视频生态多模态识别",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "未注明",
+      "requirements": "28 届及以后在读硕博，尽快到岗，掌握 CLIP、ViT 与训练框架",
+      "work": "融合视频图像文本，微调低质、优质和重复内容标签，核对数据一致性和准召率",
+      "skills": "多模态分类、内容治理",
+      "date": "12 月 21 日核读 · 页面 12-19 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-13",
+      "resume": "image-review-wave-11",
+      "scope": "工业品细粒度识别"
+    },
+    {
+      "company": "字节跳动",
+      "title": "Agent RL 环境与数据合成",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "北京",
+      "requirements": "线下连续至少 4 个月，每周至少 4 天",
+      "work": "合成复杂任务沙盒、构造长程轨迹，设计能检验用户交付结果的验证器",
+      "skills": "沙盒、结果奖励",
+      "date": "12 月 21 日核读 · 页面 12-19 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-26",
+      "resume": "image-review-wave-6",
+      "scope": "权限负例与版本准出"
+    },
+    {
+      "company": "Efflora",
+      "title": "垂直模型研究实习",
+      "roles": [
+        "后训练"
+      ],
+      "city": "杭州",
+      "requirements": "全职及实习，后训练、智能体或安全研究背景，有竞赛和开源经历优先",
+      "work": "面向专业场景建设训练集和模型评测基准，研究 SFT 与 RL 的适用范围",
+      "skills": "数据质量、独立评测",
+      "date": "12 月 21 日核读 · 页面 12-19 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-26",
+      "resume": "image-review-wave-6",
+      "scope": "权限负例与版本准出"
+    },
+    {
+      "company": "未具名初创",
+      "title": "仿真与具身智能研究",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "北京",
+      "requirements": "无学历硬门槛，期望 3 个月以上，需 Python 和 PyTorch，可跨方向",
+      "work": "用物理仿真生成数据，以模仿学习或强化学习研究灵巧操作，做真机迁移与评测",
+      "skills": "VLA、仿真迁移",
+      "date": "12 月 21 日核读 · 页面 12-19 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-19",
+      "resume": "image-review-wave-4",
+      "scope": "驾驶轨迹和端到端建模"
+    },
+    {
+      "company": "上海AI实验室",
+      "title": "科研智能体后训练",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "未注明",
+      "requirements": "硕士及以上，能用 Python 和 PyTorch 等框架独立调参，半年以上优先",
+      "work": "训练任务规划、纠错和多轮轨迹，比较 SFT、RL 与在线策略蒸馏对自动科研的影响",
+      "skills": "轨迹质量、长程评测",
+      "date": "12 月 21 日核读 · 页面 12-18 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-24",
+      "resume": "image-review-wave-6",
+      "scope": "蒸馏配额和学生行为"
+    },
+    {
+      "company": "阶跃星辰",
+      "title": "Step 推理对齐与代码算法",
+      "roles": [
+        "后训练",
+        "基础模型"
+      ],
+      "city": "北京",
+      "requirements": "接受长期实习、校招及社招，未注明学历硬门槛",
+      "work": "研究 SFT 与 RL 的数据比例和规模扩展，用可执行代码及单测筛选样本，迭代代码奖励模型",
+      "skills": "数据配比、单测奖励",
+      "date": "12 月 21 日核读 · 页面 12-18 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-10",
+      "resume": "image-review-wave-6",
+      "scope": "监督转强化与偏好损失"
+    },
+    {
+      "company": "未具名大厂",
+      "title": "主动式智能体与搜索策略",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "未注明",
+      "requirements": "需端到端编码智能体使用经验和机器学习背景，重视结果验证",
+      "work": "用真实用户行为反馈优化主动式 Agent 和搜索策略",
+      "skills": "主动触发、策略学习",
+      "date": "12 月 21 日核读 · 编辑于 12-18 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-18",
+      "resume": "image-review-wave-5",
+      "scope": "编程助手记忆压缩"
+    },
+    {
+      "company": "智己汽车",
+      "title": "智驾视觉语言算法（转述）",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "上海",
+      "requirements": "正文未列学历及出勤，需要向官方核对",
+      "work": "基于实车路测数据做环境理解和道路感知迭代，验证 VLM 在驾驶场景的表现",
+      "skills": "路况理解、实车数据",
+      "date": "12 月 21 日核读 · 页面 12-17 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-19",
+      "resume": "image-review-wave-1",
+      "scope": "驾驶轨迹和端到端建模"
+    },
+    {
+      "company": "未具名团队",
+      "title": "音视频数据与生成评测",
+      "roles": [
+        "视觉算法",
+        "后训练"
+      ],
+      "city": "深圳",
+      "requirements": "27 / 28 届本硕博，会 Python、Linux 和基础 SQL，音视频、批处理或批量推理至少一项",
+      "work": "抽帧切镜并对齐音轨，用 VLM 标动作和对白，构建偏好对，盲测跨镜头一致性与音画同步",
+      "skills": "FFmpeg、偏好数据",
+      "date": "12 月 21 日核读 · 页面 12-16 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-21",
+      "resume": "image-review-wave-11",
+      "scope": "视频证据与幻觉"
+    },
+    {
+      "company": "未具名团队",
+      "title": "基础模型自我改进",
+      "roles": [
+        "后训练",
+        "基础模型",
+        "AI Infra"
+      ],
+      "city": "上海",
+      "requirements": "线下，重点面向 28 届硕博，需要能讲清完整训练实验",
+      "work": "设计后训练目标，验证奖励增长能否迁移到真实能力，定位实验吞吐瓶颈",
+      "skills": "对照实验、训练效率",
+      "date": "12 月 21 日核读 · 编辑于 12-16 左右（相对时间换算）",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-20",
+      "resume": "image-review-wave-6",
+      "scope": "强化学习参数敏感性"
+    },
+    {
+      "company": "字节跳动",
+      "title": "抖音多模态搜索",
+      "roles": [
+        "视觉算法",
+        "Agent 开发",
+        "后训练",
+        "Agentic RL"
+      ],
+      "city": "北京 / 杭州",
+      "requirements": "限 28 届，期望研究成果或相关实习经历",
+      "work": "研究视觉记忆存储、检索相关性和规划器动态编排，用端到端 RL 优化体验",
+      "skills": "多模态检索、规划",
+      "date": "12 月 21 日核读 · 编辑于 12-11",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-18",
+      "resume": "image-review-wave-5",
+      "scope": "编程助手记忆压缩"
+    },
+    {
+      "company": "AxisX",
+      "title": "强化学习环境研究工程",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "远程",
+      "requirements": "必须有环境、基准、合成数据或智能体实战，熟练 Python，能独立复现实验",
+      "work": "建设可执行的任务环境和结果验证器，排查奖励投机和数据泄漏",
+      "skills": "Verifier、环境设计",
+      "date": "12 月 21 日核读 · 页面 12-11",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-10",
+      "resume": "image-review-wave-6",
+      "scope": "监督转强化与偏好损失"
+    },
+    {
+      "company": "Apple",
+      "title": "视频推理与摄影智能 · 200670629",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "北京",
+      "requirements": "线下全职至少半年，在读硕博或优秀本科，熟悉 Python 和 PyTorch，有视频、多模态或美学经验",
+      "work": "做长视频因果推理、构图和精选评测，压缩视觉 token 并探索蒸馏和端侧量化",
+      "skills": "长视频、端侧推理",
+      "date": "12 月 21 日核读 · 页面 12-10",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-16",
+      "resume": "image-review-wave-1",
+      "scope": "视频帧率与视觉预算"
+    },
+    {
+      "company": "未具名团队",
+      "title": "视频生成自动评测",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "未注明",
+      "requirements": "计算机或机器学习相关背景，熟悉深度学习，LLM 或 VLM 经验优先",
+      "work": "复现开源视频生成指标，分析其适用范围并撰写自动评测技术报告",
+      "skills": "视频质量、指标复现",
+      "date": "12 月 21 日核读 · 编辑于 12-10",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-1",
+      "resume": "image-review-wave-1",
+      "scope": "裁判一致性与线上追踪"
+    },
+    {
+      "company": "未具名初创",
+      "title": "个人智能体开发",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "远程",
+      "requirements": "专业和年级不限，有作品优先，具体时长待确认",
+      "work": "参与个人智能体产品从方案到反馈迭代，另有产品实习方向",
+      "skills": "应用原型、反馈迭代",
+      "date": "12 月 21 日核读 · 页面 12-10",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-18",
+      "resume": "image-review-wave-7",
+      "scope": "编程助手记忆压缩"
+    },
+    {
+      "company": "小红书",
+      "title": "社区治理算法",
+      "roles": [
+        "视觉算法",
+        "后训练"
+      ],
+      "city": "北京 / 杭州 / 上海优先",
+      "requirements": "硕士及以上，半年以上，熟悉 Python、SQL，掌握 LLM、VLM 或 RL 至少一项",
+      "work": "处理社区风险内容，用多模态理解结合 RAG、智能体和 SFT 或 GRPO",
+      "skills": "内容理解、风险评估",
+      "date": "12 月 21 日核读 · 页面 12-09",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-14",
+      "resume": "image-review-wave-11",
+      "scope": "多模态分类奖励"
+    },
+    {
+      "company": "小红书",
+      "title": "多模态内容理解智能体",
+      "roles": [
+        "Agent 开发",
+        "后训练",
+        "视觉算法",
+        "Agentic RL"
+      ],
+      "city": "上海",
+      "requirements": "实习限 28 届，尽快入职，相关经验或顶会至少一项，工程经历加分",
+      "work": "搭建内容理解 Agent 系统并探索自进化与智能体强化学习",
+      "skills": "内容理解、Agentic RL",
+      "date": "12 月 21 日核读 · 编辑于 12-09",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-23",
+      "resume": "image-review-wave-1",
+      "scope": "运维诊断与重规划"
+    },
+    {
+      "company": "腾讯混元",
+      "title": "青云创作智能体（转发）",
+      "roles": [
+        "视觉算法",
+        "Agent 开发"
+      ],
+      "city": "未注明",
+      "requirements": "至少半年，能用 Python 独立完成实验，数据工程或评测经验加分",
+      "work": "从图文视频数据、创作 Agent 工作流与 RL 适配、创作基准三条线择一深入",
+      "skills": "多模态生成、评测",
+      "date": "12 月 21 日核读 · 页面 12-08",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-27",
+      "resume": "image-review-wave-3",
+      "scope": "三维场景工具验证"
+    },
+    {
+      "company": "HoYoverse",
+      "title": "可控视频生成",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "未注明",
+      "requirements": "欢迎相关项目或研究经验，正文未列其他硬性要求",
+      "work": "研究轨迹、镜头、姿态与参考图控制，改进时序稳定性和自然运动",
+      "skills": "运动控制、视频生成",
+      "date": "12 月 21 日核读 · 页面 12-08",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-21",
+      "resume": "image-review-wave-1",
+      "scope": "视频证据与幻觉"
+    },
+    {
+      "company": "蚂蚁集团",
+      "title": "内容安全多模态后训练 RI",
+      "roles": [
+        "视觉算法",
+        "后训练"
+      ],
+      "city": "杭州 / 上海",
+      "requirements": "非应届，每周 4 天、至少 3 个月，熟悉多模态算法，论文优先",
+      "work": "在内容安全场景研究多模态模型后训练，侧重研究验证与论文产出",
+      "skills": "视觉语言、后训练",
+      "date": "12 月 21 日核读 · 页面 12-07",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-14",
+      "resume": "image-review-wave-11",
+      "scope": "多模态分类奖励"
+    },
+    {
+      "company": "Google XR",
+      "title": "长视频研究暑期实习（转述）",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "未注明",
+      "requirements": "2027 暑期，博士优先，重视视觉或机器学习顶会论文",
+      "work": "研究长视频中的人物理解，融合注视、声音和语言，探索后训练与端侧高效模型",
+      "skills": "时序推理、多传感融合",
+      "date": "12 月 21 日核读 · 页面 12-06",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-16",
+      "resume": "image-review-wave-1",
+      "scope": "视频帧率与视觉预算"
+    },
+    {
+      "company": "未具名多模态团队",
+      "title": "游戏智能体 Harness 工程",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "上海",
+      "requirements": "实习，欢迎附作品和项目，未披露出勤门槛",
+      "work": "联通游戏环境与模型，实现交互功能并跟进测试交付",
+      "skills": "环境接口、交付测试",
+      "date": "12 月 21 日核读 · 编辑于 12-06",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-27",
+      "resume": "image-review-wave-7",
+      "scope": "三维场景工具验证"
+    },
+    {
+      "company": "美团",
+      "title": "LongCat 健康智能体",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "未注明",
+      "requirements": "北斗或日常实习，相关专业本硕博，熟悉 Python 和 PyTorch，相关科研优先",
+      "work": "研究继续预训练、SFT 与 RL，围绕多轮工具调用合成数据、设计验证器和评测",
+      "skills": "长程推理、奖励",
+      "date": "12 月 21 日核读 · 编辑于 12-05",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-10",
+      "resume": "image-review-wave-6",
+      "scope": "监督转强化与偏好损失"
+    },
+    {
+      "company": "淘宝",
+      "title": "主搜 Agentic Search",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "杭州",
+      "requirements": "28 届、可半年以上优先，有搜索排序或大模型对齐经验加分",
+      "work": "从意图理解到搜索策略优化，设计多维模型裁判评估排序效果",
+      "skills": "意图理解、LLM 评测",
+      "date": "12 月 21 日核读 · 编辑于 12-05",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-6",
+      "resume": "image-review-wave-5",
+      "scope": "推荐点踩与线上回放"
+    },
+    {
+      "company": "滴滴国际化",
+      "title": "信贷场景模型后训练",
+      "roles": [
+        "后训练",
+        "Agent 开发"
+      ],
+      "city": "上海 / 北京",
+      "requirements": "在读硕博，3 至 6 个月，28 / 29 届优先，能独立优化 Transformer",
+      "work": "合成领域数据，用 SFT 和可验证奖励优化推理，探索自动化实验与特征工程",
+      "skills": "RLVR、自进化",
+      "date": "12 月 21 日核读 · 页面 12-04",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-22",
+      "resume": "image-review-wave-6",
+      "scope": "偏好算法选型"
+    },
+    {
+      "company": "中电信人工智能公司",
+      "title": "长视频理解 Agent",
+      "roles": [
+        "视觉算法",
+        "Agent 开发"
+      ],
+      "city": "上海",
+      "requirements": "帖列 211 硕士及以上，每周 5 天、连续半年，熟悉 Python、VLM，LangGraph 加分",
+      "work": "让模型规划视觉工具调用，从长视频选出时序证据，复盘多步推理的失败案例",
+      "skills": "视频证据、工具编排",
+      "date": "12 月 21 日核读 · 页面 12-03",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-16",
+      "resume": "image-review-wave-1",
+      "scope": "视频帧率与视觉预算"
+    },
+    {
+      "company": "百度",
+      "title": "工作效能平台科研实习",
+      "roles": [
+        "后训练"
+      ],
+      "city": "深圳",
+      "requirements": "全职优先，需研究设计与写作能力，日常实习无转正",
+      "work": "围绕 Agent 后训练提出研究问题、跑模型实验并整理论文",
+      "skills": "研究设计、智能体对齐",
+      "date": "12 月 21 日核读 · 页面 12-02",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-24",
+      "resume": "image-review-wave-6",
+      "scope": "蒸馏配额和学生行为"
+    },
+    {
+      "company": "达摩院",
+      "title": "医疗 VLM 中期训练",
+      "roles": [
+        "视觉算法",
+        "Agent 开发"
+      ],
+      "city": "未注明",
+      "requirements": "AI 或医学方向在读硕博，掌握 C++ 或 Python 及深度学习框架，相关论文优先",
+      "work": "探索多模态影像表征与生成对齐，研究医疗任务中的模型规划和执行",
+      "skills": "跨模态对齐、中期训练",
+      "date": "12 月 21 日核读 · 页面 12-02",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-15",
+      "resume": "image-review-wave-3",
+      "scope": "图像分块和序列对齐"
+    },
+    {
+      "company": "滴滴",
+      "title": "自进化智能体算法",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "未注明",
+      "requirements": "本硕博均可，连续 3 个月以上优先，重视 Python 或 Go、竞赛及开源经历",
+      "work": "把规划、记忆、工具调用与长上下文串联，用合成数据和 GRPO 改进任务执行",
+      "skills": "记忆、数据合成",
+      "date": "12 月 21 日核读 · 编辑于 12-01",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-24",
+      "resume": "image-review-wave-6",
+      "scope": "蒸馏配额和学生行为"
+    },
+    {
+      "company": "科大讯飞",
+      "title": "多模态与智能体安全评测",
+      "roles": [
+        "Agent 开发",
+        "视觉算法"
+      ],
+      "city": "合肥 / 广州",
+      "requirements": "本科及以上，至少 3 个月，熟悉 Python，有应用、视觉训练或内容安全相关项目",
+      "work": "建设图文难例集与自动回归，验证工具权限、风险召回和误拦率",
+      "skills": "权限校验、回归评测",
+      "date": "12 月 21 日核读 · 编辑于 12-01",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-26",
+      "resume": "image-review-wave-8",
+      "scope": "权限负例与版本准出"
+    },
+    {
+      "company": "未具名团队",
+      "title": "巡检机器人云端 Agent",
+      "roles": [
+        "Agent 开发",
+        "视觉算法"
+      ],
+      "city": "北京 / 线上",
+      "requirements": "可沟通全职或项目合作，要求异步多模型、轨迹分析、数据库及容器部署",
+      "work": "复核端侧上报图像，联动设备知识库、日志和工单，按风险优化巡检路线，车载控制由其他团队负责",
+      "skills": "异常复核、RAG",
+      "date": "12 月 21 日核读 · 页面 11-30",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-29",
+      "resume": "image-review-wave-1",
+      "scope": "故障诊断图和假设管理"
+    },
+    {
+      "company": "小红书",
+      "title": "生成式回答与信息核验",
+      "roles": [
+        "后训练",
+        "Agent 开发"
+      ],
+      "city": "上海",
+      "requirements": "硕士及以上在读，需训练对齐及检索增强研究或实践",
+      "work": "改进站内笔记检索和可追溯回答，做 SFT 数据合版、奖励优化、工具核验与自动评估",
+      "skills": "生成式搜索、事实核验",
+      "date": "12 月 21 日核读 · 编辑于 11-29",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-1",
+      "resume": "image-review-wave-5",
+      "scope": "裁判一致性与线上追踪"
+    },
+    {
+      "company": "小米",
+      "title": "视觉理解与界面智能体",
+      "roles": [
+        "视觉算法",
+        "Agent 开发"
+      ],
+      "city": "未注明",
+      "requirements": "相关专业在读，至少 3 个月，每周 4 至 5 天可谈，GUI 经历、嵌入训练加分",
+      "work": "研究界面操作、视觉美学和图文交互的联合嵌入表示",
+      "skills": "GUI Agent、多模态表征",
+      "date": "12 月 21 日核读 · 编辑于 11-29",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-15",
+      "resume": "image-review-wave-3",
+      "scope": "图像分块和序列对齐"
+    },
+    {
+      "company": "阿里巴巴",
+      "title": "Token Foundry 多模态研究",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "杭州",
+      "requirements": "2027 年 11 月后毕业的硕博，要求独立一作 CCF-A",
+      "work": "研究视频语义理解与多模态长期记忆，具体训练阶段未披露",
+      "skills": "视频理解、长期记忆",
+      "date": "12 月 21 日核读 · 编辑于 11-27",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-16",
+      "resume": "image-review-wave-1",
+      "scope": "视频帧率与视觉预算"
+    },
+    {
+      "company": "小米",
+      "title": "视频智能剪辑 Agent",
+      "roles": [
+        "Agent 开发",
+        "后训练",
+        "视觉算法"
+      ],
+      "city": "未注明",
+      "requirements": "硕士及以上，需 Python 与另一门强类型语言、Agent 框架实战、MCP 及视觉经验",
+      "work": "从素材理解、高光筛选到叙事编排，结合微调推理、异步编排和服务追踪",
+      "skills": "多模态剪辑、MCP",
+      "date": "12 月 21 日核读 · 编辑于 11-27",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-16",
+      "resume": "image-review-wave-1",
+      "scope": "视频帧率与视觉预算"
+    },
+    {
+      "company": "腾讯微信",
+      "title": "电商搜索智能体算法",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "未注明",
+      "requirements": "相关专业，需 Python 和 PyTorch 经验，熟悉大模型、检索或推荐，电商经历加分",
+      "work": "改进电商搜索链路、Agent 架构和模型训练",
+      "skills": "电商搜索、RAG",
+      "date": "12 月 21 日核读 · 页面 11-27",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-25",
+      "resume": "image-review-wave-2",
+      "scope": "电商实时报价与退款"
+    },
+    {
+      "company": "百度",
+      "title": "MEG 健康视频理解",
+      "roles": [
+        "视觉算法",
+        "后训练"
+      ],
+      "city": "未注明",
+      "requirements": "硕博在读，半年以上，有推理链、SFT 和 RL 基础与经验",
+      "work": "面向医疗视频解读做垂直多模态模型后训练",
+      "skills": "视频解读、SFT",
+      "date": "12 月 21 日核读 · 页面 11-26",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-21",
+      "resume": "image-review-wave-1",
+      "scope": "视频证据与幻觉"
+    },
+    {
+      "company": "阿里 DreamX",
+      "title": "智能创作与推理加速",
+      "roles": [
+        "视觉算法",
+        "Agent 开发",
+        "后训练",
+        "AI Infra"
+      ],
+      "city": "北京",
+      "requirements": "每周 4 至 5 天，至少一篇一作 A 类会议论文，原帖标注含 AI 生成内容",
+      "work": "从创作智能体规划、可控生成与主体一致性、少步蒸馏量化三个方向中选一",
+      "skills": "DiT、可控生成",
+      "date": "12 月 21 日核读 · 页面 11-23",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-21",
+      "resume": "image-review-wave-3",
+      "scope": "视频证据与幻觉"
+    },
+    {
+      "company": "米哈游",
+      "title": "角色扮演模型对齐",
+      "roles": [
+        "后训练"
+      ],
+      "city": "北京",
+      "requirements": "帖中对非应届与校招的表述有歧义，需确认，相关经验优先",
+      "work": "围绕对话和角色扮演做后训练，提及 RL、在线策略蒸馏和模型合版",
+      "skills": "角色一致性、OPD",
+      "date": "12 月 21 日核读 · 页面 11-20",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-17",
+      "resume": "image-review-wave-6",
+      "scope": "偏好优化的退化检查"
+    },
+    {
+      "company": "Kimi",
+      "title": "金融智能体算法",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "未注明",
+      "requirements": "28 届及以后，每周至少 4 天、4 个月以上，需 Python 和智能体 SFT 或 RL 经验",
+      "work": "生产专业任务轨迹，建设基准并用 GRPO 或 DAPO 迭代金融任务能力",
+      "skills": "Agent 评测、DAPO",
+      "date": "12 月 21 日核读 · 编辑于 11-19",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-28",
+      "resume": "image-review-wave-6",
+      "scope": "预订变更与补偿"
+    },
+    {
+      "company": "未具名团队",
+      "title": "生产力 Agent 的 MoE 强化学习",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL",
+        "AI Infra"
+      ],
+      "city": "北京",
+      "requirements": "线下每周至少 4 天、连续至少 3 个月，本科以上在读，硕博优先，需懂专家路由与策略优化",
+      "work": "分析采样、奖励、优势与更新，定位专家模型的训练不稳及吞吐瓶颈",
+      "skills": "MoE、PPO",
+      "date": "12 月 21 日核读 · 页面 11-18",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-9",
+      "resume": "image-review-wave-6",
+      "scope": "跨域泛化与训练显存"
+    },
+    {
+      "company": "未具名团队",
+      "title": "视频生成与编辑",
+      "roles": [
+        "视觉算法",
+        "后训练"
+      ],
+      "city": "深圳",
+      "requirements": "线下每周至少 4 天、半年以上，本硕博在读，要求扩散生成方向一作，帖中含 ECCV",
+      "work": "清洗视频数据，验证生成和编辑模型的训练策略及 SFT、RL、OPD",
+      "skills": "扩散模型、编辑",
+      "date": "12 月 21 日核读 · 编辑于 11-17",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-21",
+      "resume": "image-review-wave-3",
+      "scope": "视频证据与幻觉"
+    },
+    {
+      "company": "腾讯 IEG",
+      "title": "ARC Lab 游戏多模态研究",
+      "roles": [
+        "视觉算法",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "北京 / 深圳 / 上海",
+      "requirements": "线下至少半年，要求相关顶会顶刊一作，开源成果加分",
+      "work": "研究复杂游戏场景理解、动作决策、交互世界模型或多智能体协作",
+      "skills": "VLA、世界模型",
+      "date": "12 月 21 日核读 · 编辑于 11-16",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-19",
+      "resume": "image-review-wave-4",
+      "scope": "驾驶轨迹和端到端建模"
+    },
+    {
+      "company": "Lumina 相关团队",
+      "title": "多模态语料与基模理解",
+      "roles": [
+        "视觉算法",
+        "基础模型",
+        "AI Infra"
+      ],
+      "city": "上海",
+      "requirements": "实习及全职，需 PyTorch、分布式训练和多模态研究基础，优秀论文优先",
+      "work": "用智能体挖掘与标注训练语料，评估质量，或改进理解基座的数据管线和训练效率",
+      "skills": "合成标注、分布式训练",
+      "date": "12 月 21 日核读 · 编辑于 11-13",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-15",
+      "resume": "image-review-wave-11",
+      "scope": "图像分块和序列对齐"
+    },
+    {
+      "company": "Kimi",
+      "title": "编程智能体强化学习",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "北京",
+      "requirements": "线下每周至少 4 天，精通至少两门编程语言和一个计算机领域，能设计可验证环境",
+      "work": "定位编码缺陷，构建内部基准，清洗题目和轨迹，完成监督与强化训练后的回归",
+      "skills": "代码基准、环境合成",
+      "date": "12 月 21 日核读 · 页面 11-11",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-20",
+      "resume": "image-review-wave-6",
+      "scope": "强化学习参数敏感性"
+    },
+    {
+      "company": "美团",
+      "title": "M17 视觉代码与强化学习",
+      "roles": [
+        "后训练",
+        "视觉算法",
+        "Agentic RL",
+        "基础模型",
+        "AI Infra"
+      ],
+      "city": "北京",
+      "requirements": "线下优先，要求 PPO 或 GRPO、在线蒸馏、模型训练与 PyTorch，视觉代码经验加分",
+      "work": "用单测与渲染做可验证奖励，研究多教师蒸馏及训练熵坍缩，优化分布式 RL",
+      "skills": "RLVR、视觉代码",
+      "date": "12 月 21 日核读 · 页面 11-06",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-20",
+      "resume": "image-review-wave-6",
+      "scope": "强化学习参数敏感性"
+    },
+    {
+      "company": "米哈游",
+      "title": "投放智能体算法",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "未注明",
+      "requirements": "线下至少 4 个月，每周至少 4 天，要求写过或深改工具调用循环，能用 Python 定位问题",
+      "work": "为投放业务开发 Agent，强调调用失败原因与代码改写能力",
+      "skills": "工具循环、故障诊断",
+      "date": "12 月 21 日核读 · 页面 11-05",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-5",
+      "resume": "image-review-wave-7",
+      "scope": "取消信号和最小循环"
+    },
+    {
+      "company": "小红书",
+      "title": "社区智能体研发",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "北京优先",
+      "requirements": "本科及以上，需了解编码助手原理，搭过智能体和评测集加分",
+      "work": "社区 Agent 开发，重视模型能力边界和框架应用，正文提及沙盒与 LangGraph",
+      "skills": "评测集、工具调用",
+      "date": "12 月 21 日核读 · 编辑于 11-03",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-18",
+      "resume": "image-review-wave-7",
+      "scope": "编程助手记忆压缩"
+    },
+    {
+      "company": "字节跳动",
+      "title": "Mira / Dot 智能体运行框架",
+      "roles": [
+        "Agent 开发"
+      ],
+      "city": "深圳 / 上海",
+      "requirements": "线下长期，半年以上优先，需读懂运行框架代码，有项目或贡献加分",
+      "work": "探索智能体应用形态，重点关注 Harness 的代码实现和工程能力",
+      "skills": "Harness、框架开发",
+      "date": "12 月 21 日核读 · 编辑于 11-02",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-5",
+      "resume": "image-review-wave-7",
+      "scope": "取消信号和最小循环"
+    },
+    {
+      "company": "小米",
+      "title": "流式视频理解与三维重建",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "未注明",
+      "requirements": "研究实习，关注空间智能，正文未列学历与时长",
+      "work": "在连续视频中联合建模语义和几何，探索 MoT 架构并完成训练验证",
+      "skills": "连续感知、三维重建",
+      "date": "12 月 21 日核读 · 页面 11-02",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-16",
+      "resume": "image-review-wave-1",
+      "scope": "视频帧率与视觉预算"
+    },
+    {
+      "company": "小红书",
+      "title": "社区搜索 Agent",
+      "roles": [
+        "Agent 开发",
+        "后训练",
+        "Agentic RL"
+      ],
+      "city": "未注明",
+      "requirements": "重视搜索算法基础和工程实践，正文未列时长",
+      "work": "探索智能体检索、推理与端到端强化学习，用用户反馈改进搜索任务",
+      "skills": "搜索策略、Agentic RL",
+      "date": "12 月 21 日核读 · 页面 10-31",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-1",
+      "resume": "image-review-wave-5",
+      "scope": "裁判一致性与线上追踪"
+    },
+    {
+      "company": "腾讯视频",
+      "title": "代码世界模型与全能视频研究",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "深圳 / 北京",
+      "requirements": "相关专业本硕博，有视频、三维或数据研究项目，半年以上优先",
+      "work": "建设多参考视频集，探索用代码控制主体、运动与镜头，评估编辑的一致性",
+      "skills": "视频编辑、多参考生成",
+      "date": "12 月 21 日核读 · 页面 10-19",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-16",
+      "resume": "image-review-wave-3",
+      "scope": "视频帧率与视觉预算"
+    },
+    {
+      "company": "商汤研究院",
+      "title": "原生 CAD 多模态模型",
+      "roles": [
+        "视觉算法"
+      ],
+      "city": "上海 / 北京 / 深圳",
+      "requirements": "全职实习，需预训练、SFT、RL 及工程图解析写回和文档视觉经验",
+      "work": "将线弧、图层、标注序列化，比较矢量和渲染双通道，检查 DXF 写回与几何闭合",
+      "skills": "矢量表示、图纸问答",
+      "date": "12 月 21 日核读 · 页面 10-14",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-15",
+      "resume": "image-review-wave-3",
+      "scope": "图像分块和序列对齐"
+    },
+    {
+      "company": "通义实验室",
+      "title": "记忆与技能自进化研究",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "北京 / 杭州",
+      "requirements": "博士为主，优秀硕士可投",
+      "work": "设计长程多工具环境和基准，研究延迟奖励归因、技能迁移及在线蒸馏",
+      "skills": "信用分配、OPD",
+      "date": "12 月 21 日核读 · 编辑于 09-18",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-24",
+      "resume": "image-review-wave-4",
+      "scope": "蒸馏配额和学生行为"
+    },
+    {
+      "company": "Dots",
+      "title": "通用基座后训练",
+      "roles": [
+        "后训练",
+        "基础模型"
+      ],
+      "city": "未注明",
+      "requirements": "偏好搜索、生活或工作智能体项目，未硬性要求论文数量",
+      "work": "提高基座在搜索和实际工作任务中的能力上限，正文未展开训练框架",
+      "skills": "搜索智能体、基座",
+      "date": "12 月 21 日核读 · 编辑于 09-16",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-18",
+      "resume": "image-review-wave-5",
+      "scope": "编程助手记忆压缩"
+    },
+    {
+      "company": "美团",
+      "title": "LongCat 搜索 Agent 后训练",
+      "roles": [
+        "后训练",
+        "Agent 开发",
+        "Agentic RL"
+      ],
+      "city": "北京 / 上海",
+      "requirements": "有训练或工程实践，搜索、评测或强化学习经验优先",
+      "work": "围绕本地生活的实时约束合成任务，用奖励模型和策略优化训练工具调用与检索规划",
+      "skills": "GRPO、检索规划",
+      "date": "12 月 21 日核读 · 页面 09-01",
+      "apply": "招聘帖线索，需确认团队与开放状态。",
+      "post": "case-wave-10",
+      "resume": "image-review-wave-6",
+      "scope": "监督转强化与偏好损失"
+    },
     {
       "company": "字节跳动",
       "title": "Coding Agent 后训练与 RL 数据",

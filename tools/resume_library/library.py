@@ -23,7 +23,7 @@ ROLES = (
     "技术美术", "图形渲染", "AI Infra", "高性能计算",
 )
 PILOT_TARGET = 100
-STATUS = {"explicit": "简历明写", "inferred": "分析推断", "unknown": "资料未说明"}
+STATUS = {"explicit": "材料明写", "inferred": "分析推断", "unknown": "资料未说明"}
 PROJECT_KINDS = ("个人项目", "课程项目", "科研经历", "实习经历", "竞赛经历", "开源经历", "其他经历")
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".bmp", ".tif", ".tiff"}
 CONTACT = re.compile(
@@ -224,7 +224,10 @@ def public_case(record, review, pages):
     partial = re.fullmatch(r"(发布于|编辑于) (\d{2})-\d{2}", partial_date)
     case["partialDate"] = f"{partial[1]} {int(partial[2])} 月" if partial else ""
     if pages is None:
-        case["source"] = "小红书简历图片 · 网页人工核读"
+        case["source"] = {
+            "body": "小红书求职帖正文 · 项目自述",
+            "mixed": "小红书简历配图与正文 · 人工核读",
+        }.get(review.get("evidence_type"), "小红书简历图片 · 网页人工核读")
     else:
         case["source"] = "小红书简历图片" if record.get("url") else "本地简历图片"
     case["projects"] = []

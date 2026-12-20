@@ -1,5 +1,5 @@
 {
-  "range": "2026.09.01 – 2026.12.20",
+  "range": "2026.09.01 – 2026.12.21",
   "roles": [
     "基础模型",
     "后训练",
@@ -13,6 +13,1117 @@
   ],
   "anonymized": true,
   "articles": [
+    {
+      "id": "case-wave-1",
+      "role": "Agent 开发",
+      "company": "深圳初创",
+      "stage": "实习·轮次未披露",
+      "level": "明确实习",
+      "title": "Agent 开发 · 裁判一致性与线上追踪",
+      "date": "2026-12",
+      "dateLabel": "页面 12-16 左右（相对时间换算）",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何确认给检索智能体打分的模型可靠，修一个坏例又怎样避免拖累整体？",
+          "round": "实习·轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "上线后的追踪记录要留哪些字段？",
+          "round": "实习·轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-2",
+      "role": "Agent 开发",
+      "company": "百度",
+      "stage": "二面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 并行状态合并与大工具返回",
+      "date": "2026-12",
+      "dateLabel": "页面 12-18 左右（相对时间换算）",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "LangGraph 两个并行子任务如何合并状态，字段冲突怎么解决？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "工具返回内容特别大时，怎么送进模型？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-3",
+      "role": "Agent 开发",
+      "company": "华为",
+      "stage": "一面·整理帖",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 工作流选型与编辑距离",
+      "date": "2026-12",
+      "dateLabel": "页面 12-05",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面经整理 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "任务流是怎么编排的，为什么选择 LangGraph 或 LangChain？",
+          "round": "一面·整理帖",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "怎样计算两个单词之间的编辑距离？",
+          "round": "一面·整理帖",
+          "lane": "算法与代码",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-4",
+      "role": "Agent 开发",
+      "company": "字节跳动",
+      "stage": "一面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 扫描件解析故障",
+      "date": "2026-12",
+      "dateLabel": "页面 12-19 左右（相对时间换算）",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "扫描 PDF 在切块之前就解析失败，RAG 链路怎么救？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-5",
+      "role": "Agent 开发",
+      "company": "字节跳动",
+      "stage": "一面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 取消信号和最小循环",
+      "date": "2026-11",
+      "dateLabel": "页面 11-20",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "用户中途按停止，模型流和工具请求怎么取消，什么结果无法撤销？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "最小 Agent 循环要存哪些状态，如何判断结束？",
+          "round": "一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-6",
+      "role": "Agent 开发",
+      "company": "未具名团队",
+      "stage": "一面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 推荐点踩与线上回放",
+      "date": "2026-10",
+      "dateLabel": "页面 10-30",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "电商推荐 Agent 线下正常，上线后点踩高怎么查？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-7",
+      "role": "Agent 开发",
+      "company": "长鑫",
+      "stage": "实习一面",
+      "level": "明确实习",
+      "title": "Agent 开发 · 新闻数据和压测",
+      "date": "2026-12",
+      "dateLabel": "编辑于 12-03",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "新闻项目的数据从哪来，做过怎样的压测？",
+          "round": "实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-8",
+      "role": "Agent 开发",
+      "company": "美团",
+      "stage": "研发·轮次未披露",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 并发上限与背压",
+      "date": "2026-12",
+      "dateLabel": "页面 12-18 左右（相对时间换算）",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "下游模型未限流，线程池满了以后怎么处理新任务？",
+          "round": "研发·轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "线程数达到上限后，要怎样估算并发规模？",
+          "round": "研发·轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-9",
+      "role": "后训练",
+      "company": "记忆张量",
+      "stage": "算法实习·轮次未注明",
+      "level": "明确实习",
+      "title": "后训练 · 跨域泛化与训练显存",
+      "date": "2026-09",
+      "dateLabel": "页面 09-26",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "在 A 集分别做 SFT 与 GRPO，换到 B、C 测试时 SFT 就一定更差吗？",
+          "round": "算法实习·轮次未注明",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "同一视觉任务做 GRPO 和 SFT，显存差别主要在哪？",
+          "round": "算法实习·轮次未注明",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-10",
+      "role": "后训练",
+      "company": "阿里巴巴",
+      "stage": "一面·匿名投稿",
+      "level": "明确实习",
+      "title": "后训练 · 监督转强化与偏好损失",
+      "date": "2026-09",
+      "dateLabel": "编辑于 09-21",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 匿名投稿 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何判断 SFT 可以切到 RL，为什么组内分数相同时优势会消失？",
+          "round": "一面·匿名投稿",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "DPO 的目标如何构造？",
+          "round": "一面·匿名投稿",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-11",
+      "role": "后训练",
+      "company": "未具名团队",
+      "stage": "轮次未披露",
+      "level": "招聘类型未注明",
+      "title": "后训练 · 低秩适配和偏好训练",
+      "date": "2026-11",
+      "dateLabel": "页面 11-19",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何比较 PEFT 和 LoRA 的训练、推理差异，DPO 是否有损失函数？",
+          "round": "轮次未披露",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-12",
+      "role": "后训练",
+      "company": "美团",
+      "stage": "秋招近岗·轮次未注明",
+      "level": "校招近岗",
+      "title": "后训练 · 冷启动与低秩微调",
+      "date": "2026-11",
+      "dateLabel": "页面 11-19",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "为什么先做 SFT 再做 RL，能否跳过 SFT 直接强化学习？",
+          "round": "秋招近岗·轮次未注明",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "为什么使用 LoRA 而非全参数微调？",
+          "round": "秋招近岗·轮次未注明",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-13",
+      "role": "视觉算法",
+      "company": "得物",
+      "stage": "研究实习·轮次未注明",
+      "level": "明确实习",
+      "title": "视觉算法 · 工业品细粒度识别",
+      "date": "2026-09",
+      "dateLabel": "页面 09-25",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "工业品一级二级标签不均衡，细分类差异又小，怎么训练？",
+          "round": "研究实习·轮次未注明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "ViT 相对 CNN 在图像任务中有什么特点？",
+          "round": "研究实习·轮次未注明",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-14",
+      "role": "后训练",
+      "company": "字节跳动",
+      "stage": "多模态内容理解实习·轮次未注明",
+      "level": "明确实习",
+      "title": "后训练 · 多模态分类奖励",
+      "date": "2026-09",
+      "dateLabel": "页面 09-25",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "分类任务用 SFT 和 GRPO 有什么区别，GRPO 的优势在哪里？",
+          "round": "多模态内容理解实习·轮次未注明",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-15",
+      "role": "视觉算法",
+      "company": "未具名基模公司",
+      "stage": "一面",
+      "level": "招聘类型未注明",
+      "title": "视觉算法 · 图像分块和序列对齐",
+      "date": "2026-10",
+      "dateLabel": "页面 10-31",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "常见多模态模型如何把图片切分，如何组织图文输入和输出？",
+          "round": "一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-16",
+      "role": "视觉算法",
+      "company": "腾讯 WXG",
+      "stage": "日常实习一面",
+      "level": "明确实习",
+      "title": "视觉算法 · 视频帧率与视觉预算",
+      "date": "2026-10",
+      "dateLabel": "页面 10-22",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "视频怎样输入模型，如何选帧率，给定 256×256 图片能直接算 token 吗？",
+          "round": "日常实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "请讲一轮 GRPO 的训练流程。",
+          "round": "日常实习一面",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-17",
+      "role": "后训练",
+      "company": "快手",
+      "stage": "10 月 21 日一面",
+      "level": "招聘类型未注明",
+      "title": "后训练 · 偏好优化的退化检查",
+      "date": "2026-11",
+      "dateLabel": "页面 11-02",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "为什么只在这个模块做 DPO，怎么判断有效并检查其他能力退化？",
+          "round": "10 月 21 日一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-18",
+      "role": "Agent 开发",
+      "company": "美团",
+      "stage": "多模态算法二面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 编程助手记忆压缩",
+      "date": "2026-12",
+      "dateLabel": "页面 12-09",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "编程助手如何压缩和存储记忆，读回后注入上下文的什么位置？",
+          "round": "多模态算法二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-19",
+      "role": "视觉算法",
+      "company": "智元",
+      "stage": "日常实习一面",
+      "level": "明确实习",
+      "title": "视觉算法 · 驾驶轨迹和端到端建模",
+      "date": "2026-11",
+      "dateLabel": "页面 11-28",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "智驾为什么用端到端 VLA，输出轨迹的方案如何比较？",
+          "round": "日常实习一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-20",
+      "role": "后训练",
+      "company": "北京未具名团队",
+      "stage": "实习·轮次未披露",
+      "level": "明确实习",
+      "title": "后训练 · 强化学习参数敏感性",
+      "date": "2026-11",
+      "dateLabel": "页面 11-20",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "你的更新方法相比 GRPO 改了什么，收益是不是只在某个超参数下出现？",
+          "round": "实习·轮次未披露",
+          "lane": "原理与基础",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-21",
+      "role": "视觉算法",
+      "company": "普渡机器人",
+      "stage": "秋招近岗一面",
+      "level": "校招近岗",
+      "title": "视觉算法 · 视频证据与幻觉",
+      "date": "2026-09",
+      "dateLabel": "页面 09-11",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "图像和视频描述的推理依据怎样设计，怎么防止理由里也出现幻觉？",
+          "round": "秋招近岗一面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-22",
+      "role": "后训练",
+      "company": "字节跳动",
+      "stage": "算法实习一面",
+      "level": "明确实习",
+      "title": "后训练 · 偏好算法选型",
+      "date": "2026-11",
+      "dateLabel": "页面 11-16",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "项目为什么选 DPO，有什么代价，跟其他偏好优化方法怎么比？",
+          "round": "算法实习一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-23",
+      "role": "Agent 开发",
+      "company": "小红书",
+      "stage": "AI 全栈一面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 运维诊断与重规划",
+      "date": "2026-12",
+      "dateLabel": "页面 12-19 左右（相对时间换算）",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "运维智能体为何重复调用工具，ReAct 和计划后重规划怎么选？",
+          "round": "AI 全栈一面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-24",
+      "role": "后训练",
+      "company": "未具名团队",
+      "stage": "轮次未披露",
+      "level": "招聘类型未注明",
+      "title": "后训练 · 蒸馏配额和学生行为",
+      "date": "2026-11",
+      "dateLabel": "页面 11-30",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "选教师和划分数据配额后，为什么还要看学生行为，不能只看教师的 RL 曲线？",
+          "round": "轮次未披露",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-25",
+      "role": "Agent 开发",
+      "company": "虾皮",
+      "stage": "12 月 18 日二面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 电商实时报价与退款",
+      "date": "2026-12",
+      "dateLabel": "页面 12-19 左右（相对时间换算）",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "多站点电商智能体如何避免旧价格，大促限流时怎么降级？",
+          "round": "12 月 18 日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "退款工具超时，怎样处理部分成功和重试？",
+          "round": "12 月 18 日二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-26",
+      "role": "Agent 开发",
+      "company": "字节跳动",
+      "stage": "开发二面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 权限负例与版本准出",
+      "date": "2026-12",
+      "dateLabel": "页面 12-17 左右（相对时间换算）",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "端到端评测只有正例够吗，权限维度怎样设版本准出条件？",
+          "round": "开发二面",
+          "lane": "项目与实验",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-27",
+      "role": "Agent 开发",
+      "company": "字节跳动",
+      "stage": "二面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 三维场景工具验证",
+      "date": "2026-10",
+      "dateLabel": "页面 10-19",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "如何调用工具生成三维环境，并验证它符合用户要求？",
+          "round": "二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
+    {
+      "id": "case-wave-28",
+      "role": "Agent 开发",
+      "company": "字节跳动",
+      "stage": "开发二面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 预订变更与补偿",
+      "date": "2026-11",
+      "dateLabel": "页面 11-28",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "培训人数从 80 改为 120，场地已锁，报价和已付订金怎么处理？",
+          "round": "开发二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        },
+        {
+          "recordId": 2,
+          "text": "已付订金但设备供应商无法履约，先找替代还是取消场地？",
+          "round": "开发二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 2,
+        "shortlist": [
+          1,
+          2
+        ],
+        "counts": {
+          "paraphrase": 2
+        }
+      }
+    },
+    {
+      "id": "case-wave-29",
+      "role": "Agent 开发",
+      "company": "字节跳动",
+      "stage": "开发二面",
+      "level": "招聘类型未注明",
+      "title": "Agent 开发 · 故障诊断图和假设管理",
+      "date": "2026-09",
+      "dateLabel": "页面 09-10",
+      "platform": "小红书",
+      "evidence": "小红书正文 · 面试复盘 · 选题转述",
+      "discovery": "内置浏览器原帖核对",
+      "summary": "选读原帖中的代表问题。回答与工程验证方法由本站整理。",
+      "questions": [
+        {
+          "recordId": 1,
+          "text": "由 TraceId 生成故障报告的图怎么执行，连续三个假设被否定后怎么办？",
+          "round": "开发二面",
+          "lane": "系统与场景",
+          "auditState": "paraphrase"
+        }
+      ],
+      "audit": {
+        "date": "2026-12-21",
+        "mode": "live_original",
+        "before": 0,
+        "new": 1,
+        "shortlist": [
+          1
+        ],
+        "counts": {
+          "paraphrase": 1
+        }
+      }
+    },
     {
       "role": "基础模型",
       "company": "字节",

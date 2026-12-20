@@ -15,6 +15,18 @@
 }
 
 #openings { scroll-margin-top: 80px; }
+#updates { scroll-margin-top:80px; }
+#updates summary { cursor:pointer; font-weight:700; line-height:1.6; }
+#updates p { line-height:1.65; margin:10px 0; }
+.update-controls { display:flex; flex-wrap:wrap; gap:10px; }
+.update-controls select, .update-controls input { min-width:0; max-width:100%; padding:9px; border:1px solid var(--line); border-radius:9px; color:inherit; background:var(--surface); font:inherit; }
+.update-controls input { flex:1 1 210px; }
+#update-list { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); margin:12px 0; }
+#update-list article { border:1px solid var(--line); border-radius:14px; padding:16px; overflow-wrap:anywhere; display:flex; flex-direction:column; align-items:flex-start; }
+#update-list h3 { font-size:17px; margin:8px 0 0; }
+#update-list small { line-height:1.55; opacity:.82; }
+#update-list .role-card-links { margin-top:auto; padding-top:8px; }
+#update-more[hidden] { display:none; }
 #openings summary { cursor: pointer; font-weight: 700; line-height: 1.6; }
 #openings p { line-height: 1.7; margin: 8px 0; }
 #openings .jobs-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr)); }
@@ -463,6 +475,7 @@
         <p class="hero-sub">按「大类 → 领域分组 → 细分方向 → 资料视角」四级组织。先定位目标方向，再切换面经地图、匿名简历项目库或岗位 JD，所有页面均支持离线阅读。</p>
       </div>
       <div class="hero-quick">
+        <a class="btn btn-primary" href="#updates" id="update-link">A 类 · 本期新增</a>
         <a class="btn" href="#openings">A 类 · 近期招聘</a>
         <a class="btn btn-primary" href="interview-map.html">A 类 · 技术面经</a>
         <a class="btn btn-soft" href="resume-projects.html">A 类 · 简历项目</a>
@@ -472,6 +485,22 @@
     <div id="kpi-grid" class="kpi-grid" aria-label="站点数据概览"></div>
   </section>
 
+  <details class="hero" id="updates">
+    <summary id="update-summary">A 类 · 本期新增</summary>
+    <p>按小红书原帖去重，选题转述。面经含本站参考回答，项目含模拟追问。招聘只核读帖子，未核实剩余名额。日期以页面显示为准，未标年份的按本轮时间窗口整理。</p>
+    <div class="update-controls">
+      <select id="update-role" aria-label="筛选专题方向">
+        <option value="">全部方向</option><option value="post">后训练</option><option value="vision">多模态 / 视觉</option><option value="agent">Agent 开发</option>
+      </select>
+      <select id="update-type" aria-label="筛选资料类型">
+        <option value="">全部资料</option><option>面经</option><option>项目</option><option>招聘</option>
+      </select>
+      <input type="search" id="update-query" placeholder="搜公司、技术或题目" aria-label="搜索本期内容">
+    </div>
+    <p id="update-count" role="status"></p>
+    <div id="update-list"></div>
+    <button type="button" class="btn" id="update-more">加载更多</button>
+  </details>
   <details class="hero" id="openings">
     <summary id="job-title">A 类近期招聘</summary>
     <p class="job-meta">小红书原帖核读，时间为核对时页面所示。企业官网在招状态与剩余名额未复核。配套面经和匿名项目仅供同方向备考，未确认来自同一团队。</p>
@@ -523,16 +552,73 @@ for (const role of jobRoles) jobFilter.add(new Option(role,role));
 $('job-title').textContent = `A 类近期招聘 · ${jobs.length} 条线索 · ${data.openings.checked} 核对`;
 function renderJobs() {
   $('job-list').replaceChildren(...jobs.filter(j => !jobFilter.value || j.roles.includes(jobFilter.value)).map(j => {
+    return jobCard(j);
+  }));
+}
+function jobCard(j) {
     const card = el('article','role-card');
     const links = el('div','role-card-links');
+    const matched = data.updates.projects.find(x=>x.id===j.resume);
+    const roleParam = matched ? '&role='+encodeURIComponent(matched.roles[0]) : '';
     links.append(linkEl('interview-map.html#post='+j.post,'card-link','近岗面经 →'),
-                 linkEl('resume-projects.html#case='+j.resume,'card-link card-link-secondary','匿名简历项目'));
+                 linkEl('resume-projects.html#case='+j.resume+roleParam,'card-link card-link-secondary','匿名简历项目'));
     card.append(el('span','job-meta',j.date), el('h3','role-card-title',j.company+' · '+j.title),
         el('p','job-req',j.city+' · '+j.requirements), el('p','',j.work), el('p','',j.skills),
         el('p','job-meta',j.apply),el('p','job-meta','配套面经 · '+j.scope),links);
     return card;
-  }));
 }
+const items = [
+  ...data.updates.interviews.map(x => ({...x, type:'面经', url:'interview-map.html#post='+x.id})),
+  ...data.updates.projects.map(x => ({...x, type:'项目', url:'resume-projects.html#case='+x.id+'&role='+encodeURIComponent(x.roles[0])})),
+  ...jobs.filter(j=>j.post.startsWith('case-wave-')).map(j=>({...j,type:'招聘'}))
+];
+$('update-link').textContent += ' '+items.length+' 篇';
+$('update-summary').textContent = '12 月 21 日 · A 类新增 '+items.length+' 篇';
+let visibleUpdates = 9;
+const updateTopics={post:'后训练',vision:'视觉算法',agent:'Agent 开发'};
+const crossTopics={
+  'image-review-wave-1':['后训练'],'image-review-wave-3':['后训练'],
+  'image-review-wave-11':['视觉算法'],'image-review-wave-4':['视觉算法'],
+  'case-wave-9':['视觉算法'],'case-wave-14':['视觉算法'],'case-wave-18':['视觉算法']
+};
+function renderUpdates() {
+  const role=updateTopics[$('update-role').value], type=$('update-type').value, term=$('update-query').value.trim().toLowerCase();
+  const filtered=items.filter(x=>(!role || x.roles.includes(role) || crossTopics[x.id]?.includes(role)) &&
+    [x.company,x.title,x.text,x.meta,x.city,x.work,x.skills,x.requirements,...x.roles].join(' ').toLowerCase().includes(term));
+  const rows=filtered.filter(x=>!type || x.type===type);
+  $('update-count').textContent = ['面经','项目','招聘'].map(t=>t+' '+filtered.filter(x=>x.type===t).length).join(' · ')+
+    (rows.length ? '　已显示 '+Math.min(visibleUpdates,rows.length)+' / '+rows.length : '　没有符合条件的资料');
+  $('update-list').replaceChildren(...rows.slice(0,visibleUpdates).map(x=>{
+    if(x.type==='招聘') return jobCard(x);
+    const card=el('article'), links=el('div','role-card-links');
+    links.append(linkEl(x.url,'card-link',x.type==='面经'?'打开题目和回答 →':'查看项目与模拟题 →'));
+    card.append(el('small','',x.type+' · '+x.roles.join(' / ')+' · '+x.meta),el('h3','',x.title),el('p','',x.text),links);
+    return card;
+  }));
+  $('update-more').hidden = visibleUpdates>=rows.length;
+}
+for(const id of ['update-role','update-type','update-query']) $(id).oninput=()=>{
+  visibleUpdates=9;
+  const key=$('update-role').value;
+  history.replaceState(null,'','#updates'+(key?'-'+key:''));
+  renderUpdates();
+};
+$('update-more').onclick=()=>{visibleUpdates+=9;renderUpdates()};
+function openUpdates(){
+  $('updates').open=true;
+  $('updates').scrollIntoView({block:'start'});
+}
+function restoreUpdateTopic(){
+  const key=location.hash.split('-')[1];
+  $('update-role').value=Object.hasOwn(updateTopics,key)?key:'';
+  renderUpdates();
+}
+restoreUpdateTopic();
+$('update-link').onclick=openUpdates;
+if(location.hash.startsWith('#updates')) openUpdates();
+window.addEventListener('hashchange',()=>{
+  if(location.hash.startsWith('#updates')){restoreUpdateTopic();openUpdates()}
+});
 function showJobs(role = '') {
   jobFilter.value = role;
   renderJobs();
